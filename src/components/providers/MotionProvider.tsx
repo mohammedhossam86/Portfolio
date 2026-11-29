@@ -13,7 +13,7 @@ import { Check } from "lucide-react";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 
 export const REVEAL_VIEWPORT = { once: true, amount: "some" as const };
-export const REVEAL_TRANSITION = { duration: 0.3, ease: "easeOut" as const };
+export const REVEAL_TRANSITION = { duration: 0.25, ease: "easeOut" as const };
 
 interface CommandPaletteContextValue {
   isOpen: boolean;

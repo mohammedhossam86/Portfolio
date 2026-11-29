@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, Terminal } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Terminal } from "lucide-react";
 import { heroData } from "@/data/hero";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -19,7 +19,9 @@ const TERMINAL_TABS: { id: TerminalTab; label: string }[] = [
 
 function KineticHeroName({ name }: { name: string }) {
   const [isHovered, setIsHovered] = useState(false);
+  const [isTouchPlaying, setIsTouchPlaying] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const touchTimerRef = useRef<number | null>(null);
   const wordTokens = name.split(" ").map((word, wordIdx, allWords) => ({
     word,
     wordIdx,
@@ -27,6 +29,42 @@ function KineticHeroName({ name }: { name: string }) {
       .slice(0, wordIdx)
       .reduce((acc, w) => acc + w.length + 1, 0),
   }));
+
+  const triggerTouchRoll = useCallback(() => {
+    if (shouldReduceMotion) return;
+    if (touchTimerRef.current !== null) {
+      window.clearTimeout(touchTimerRef.current);
+    }
+    setIsTouchPlaying(false);
+    requestAnimationFrame(() => {
+      setIsTouchPlaying(true);
+      touchTimerRef.current = window.setTimeout(() => {
+        setIsTouchPlaying(false);
+        touchTimerRef.current = null;
+      }, name.length * 15 + 320);
+    });
+  }, [name.length, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      shouldReduceMotion ||
+      !window.matchMedia("(hover: none)").matches
+    ) {
+      return;
+    }
+
+    const startTimer = window.setTimeout(() => {
+      triggerTouchRoll();
+    }, 350);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (touchTimerRef.current !== null) {
+        window.clearTimeout(touchTimerRef.current);
+      }
+    };
+  }, [shouldReduceMotion, triggerTouchRoll]);
 
   return (
     <div
@@ -36,7 +74,17 @@ function KineticHeroName({ name }: { name: string }) {
         }
       }}
       onPointerLeave={() => setIsHovered(false)}
-      className="slot-roll-trigger relative inline-block cursor-default"
+      onClick={() => {
+        if (
+          typeof window !== "undefined" &&
+          window.matchMedia("(hover: none)").matches
+        ) {
+          triggerTouchRoll();
+        }
+      }}
+      className={`slot-roll-trigger relative inline-block cursor-default ${
+        isTouchPlaying ? "slot-roll-playing" : ""
+      }`}
     >
       <AnimatePresence>
         {isHovered && !shouldReduceMotion && (
@@ -128,12 +176,49 @@ function RoleRotator({ roles }: { roles: string[] }) {
 
 function DeveloperTerminalCard() {
   const [activeTab, setActiveTab] = useState<TerminalTab>("profile");
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const { open: openCommandPalette } = useCommandPalette();
+  const activeTabLabel =
+    TERMINAL_TABS.find((t) => t.id === activeTab)?.label ?? "profile.json";
 
   return (
     <div className="surface-card overflow-hidden">
-      {/* Terminal Top Bar */}
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
+      {/* Mobile Collapsible Trigger (< lg) */}
+      <button
+        type="button"
+        onClick={() => setIsMobileExpanded((prev) => !prev)}
+        aria-expanded={isMobileExpanded}
+        aria-label={
+          isMobileExpanded
+            ? "Collapse developer terminal"
+            : "Expand developer terminal"
+        }
+        className="tactile-press lg:hidden w-full flex items-center justify-between gap-3 px-4 py-3 bg-[var(--color-bg-tertiary)] text-left font-mono text-xs cursor-pointer"
+      >
+        <span className="flex items-center gap-2 min-w-0">
+          <Terminal
+            size={13}
+            aria-hidden="true"
+            className="text-[var(--color-accent)] shrink-0"
+          />
+          <span className="text-[var(--color-text-primary)] font-medium truncate">
+            ~/mohammed-hossam
+          </span>
+          <span className="text-[var(--color-text-muted)] truncate">
+            · Inspect {activeTabLabel}
+          </span>
+        </span>
+        <ChevronDown
+          size={14}
+          aria-hidden="true"
+          className={`text-[var(--color-text-muted)] shrink-0 transition-transform duration-200 ${
+            isMobileExpanded ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {/* Desktop Terminal Top Bar (lg+) */}
+      <div className="hidden lg:flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)]">
           <Terminal
             size={13}
@@ -154,6 +239,15 @@ function DeveloperTerminalCard() {
           </button>
         </Magnetic>
       </div>
+
+      {/* Collapsible Content on Mobile, Always Open on Desktop */}
+      <div
+        className={
+          isMobileExpanded
+            ? "block border-t border-[var(--color-border)] lg:border-t-0"
+            : "hidden lg:block"
+        }
+      >
 
       {/* File Switcher Tabs */}
       <div
@@ -342,6 +436,7 @@ function DeveloperTerminalCard() {
           Quick jump (Ctrl+K)
         </button>
       </div>
+      </div>
     </div>
   );
 }
@@ -374,7 +469,7 @@ export default function HeroSection() {
               <Magnetic className="block w-full sm:inline-block sm:w-auto">
                 <a
                   href="#projects"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+                  className="tactile-press group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
                 >
                   <span>View Projects</span>
                   <ArrowRight
@@ -390,7 +485,7 @@ export default function HeroSection() {
                   href={resumeUrl}
                   download="Mohammed_Hossam_CV.pdf"
                   aria-label="Download CV"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
+                  className="tactile-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
                 >
                   <Download size={15} aria-hidden="true" />
                   <span>Download CV</span>

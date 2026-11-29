@@ -39,17 +39,17 @@ export default function AboutSection() {
             transition={REVEAL_TRANSITION}
             className="lg:col-span-4"
           >
-            <div className="surface-card overflow-hidden">
-              <div className="relative w-full aspect-[4/5] overflow-hidden bg-zinc-900">
+            <div className="surface-card overflow-hidden flex items-center gap-3.5 p-3 lg:block lg:p-0">
+              <div className="relative w-20 h-20 rounded-xl lg:rounded-none lg:w-full lg:h-auto lg:aspect-[4/5] shrink-0 overflow-hidden bg-zinc-900">
                 <Image
                   src={aboutData.avatarUrl}
                   alt={aboutData.name}
                   fill
-                  sizes="(max-width: 1024px) 90vw, 380px"
+                  sizes="(max-width: 1024px) 80px, 380px"
                   className="object-cover object-top"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3">
+                <div className="hidden lg:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent pointer-events-none" />
+                <div className="hidden lg:block absolute bottom-3 left-3">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 border border-white/15 font-mono text-xs text-white">
                     <MapPin size={12} aria-hidden="true" className="text-orange-400" />
                     <span>{aboutData.location}</span>
@@ -57,18 +57,24 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-[var(--color-border)] bg-[var(--color-bg-tertiary)] flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-semibold text-sm text-[var(--color-text-primary)]">
+              <div className="flex-1 min-w-0 lg:p-4 lg:border-t lg:border-[var(--color-border)] lg:bg-[var(--color-bg-tertiary)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 lg:gap-2">
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm text-[var(--color-text-primary)] truncate">
                     {aboutData.name}
                   </h3>
-                  <p className="text-xs font-mono text-[var(--color-text-muted)] mt-0.5">
+                  <p className="text-xs font-mono text-[var(--color-text-muted)] mt-0.5 truncate">
                     {aboutData.title}
                   </p>
                 </div>
-                <span className="text-xs font-mono text-[var(--color-accent)] shrink-0">
-                  Class of 2026
-                </span>
+                <div className="flex items-center gap-3 lg:block shrink-0">
+                  <span className="lg:hidden inline-flex items-center gap-1 text-[11px] font-mono text-[var(--color-text-muted)]">
+                    <MapPin size={11} aria-hidden="true" className="text-[var(--color-accent)]" />
+                    <span>{aboutData.location}</span>
+                  </span>
+                  <span className="text-xs font-mono text-[var(--color-accent)] shrink-0">
+                    Class of 2026
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>

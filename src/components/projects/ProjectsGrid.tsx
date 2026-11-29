@@ -61,7 +61,7 @@ export default function ProjectsGrid() {
           />
 
           <LayoutGroup id="projects-categories">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible no-scrollbar snap-x pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -72,7 +72,7 @@ export default function ProjectsGrid() {
                       setSelectedCategory(cat.id);
                       setShowAllProjects(false);
                     }}
-                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                    className={`tactile-press shrink-0 snap-start relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                       isSelected
                         ? "border-transparent text-white dark:text-zinc-950"
                         : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"

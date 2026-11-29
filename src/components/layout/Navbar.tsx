@@ -5,10 +5,10 @@ import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { navItems } from "@/data/site";
 import { NavItem } from "@/types";
 import { useCurrentTheme } from "@/hooks/useCurrentTheme";
-import { useCommandPalette } from "@/components/providers/MotionProvider";
+import { useCommandPalette, useToast } from "@/components/providers/MotionProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { scrollToSection, toggleDocumentTheme } from "@/lib/theme";
-import { Menu, X, Sun, Moon, Download, Mail, Search } from "lucide-react";
+import { Menu, X, Sun, Moon, Download, Search, Copy, Gamepad2 } from "lucide-react";
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 
@@ -18,10 +18,12 @@ const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("#hero");
   const [isVisible, setIsVisible] = useState(true);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
+  const [showFloatingPill, setShowFloatingPill] = useState(false);
   const [brandLabel, setBrandLabel] = useState(FULL_BRAND);
   const theme = useCurrentTheme();
   const { open: openCommandPalette } = useCommandPalette();
+  const { showToast } = useToast();
   const lastScrollY = useRef(0);
   const scrambleTimerRef = useRef<number | null>(null);
 
@@ -88,12 +90,14 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const heroEl = document.getElementById("hero");
+      const heroThreshold = heroEl ? Math.max(320, heroEl.offsetHeight - 120) : 420;
+      setShowFloatingPill(currentScrollY > heroThreshold);
 
       if (currentScrollY < 40) {
         setIsVisible(true);
       } else if (currentScrollY > lastScrollY.current + 5) {
         setIsVisible(false);
-        setIsMobileMenuOpen(false);
       } else if (currentScrollY < lastScrollY.current - 6) {
         setIsVisible(true);
       }
@@ -101,9 +105,21 @@ export default function Navbar() {
       lastScrollY.current = currentScrollY;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isBottomSheetOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsBottomSheetOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isBottomSheetOpen]);
 
   useEffect(() => {
     const sectionIds = ["hero", ...navItems.map((item) => item.href.replace("#", ""))];
@@ -137,10 +153,19 @@ export default function Navbar() {
       e.preventDefault();
       scrollToSection(href);
       setActiveSection(href);
-      setIsMobileMenuOpen(false);
+      setIsBottomSheetOpen(false);
     },
     []
   );
+
+  const handleCopyEmail = useCallback(() => {
+    navigator.clipboard?.writeText("mohammedhossam343@gmail.com").catch(() => {});
+    showToast("Copied to clipboard");
+    setIsBottomSheetOpen(false);
+  }, [showToast]);
+
+  const activeNavLabel =
+    navItems.find((item) => item.href === activeSection)?.label ?? "Top";
 
   return (
     <>
@@ -242,12 +267,12 @@ export default function Navbar() {
 
             <button
               type="button"
-              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              onClick={() => setIsBottomSheetOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              aria-expanded={isMobileMenuOpen}
-              className="md:hidden flex items-center justify-center w-8 h-8 rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer"
+              aria-expanded={isBottomSheetOpen}
+              className="tactile-press md:hidden flex items-center justify-center w-8 h-8 rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer"
             >
-              {isMobileMenuOpen ? (
+              {isBottomSheetOpen ? (
                 <X size={15} aria-hidden="true" />
               ) : (
                 <Menu size={15} aria-hidden="true" />
@@ -257,34 +282,90 @@ export default function Navbar() {
         </nav>
       </motion.header>
 
+      {/* Floating Bottom Pill Trigger (mobile only, after scrolling past Hero) */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {showFloatingPill && !isBottomSheetOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 md:hidden pb-[env(safe-area-inset-bottom)]"
+          >
+            <button
+              type="button"
+              onClick={() => setIsBottomSheetOpen(true)}
+              aria-label={`Open navigation menu (current section: ${activeNavLabel})`}
+              className="tactile-press inline-flex items-center gap-2.5 pl-3.5 pr-3 py-2 rounded-full border border-stone-200 dark:border-zinc-700/80 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md shadow-lg text-xs font-mono text-stone-900 dark:text-zinc-100 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0"
+              />
+              <span className="font-semibold max-w-[140px] truncate">
+                {activeNavLabel}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px bg-stone-200 dark:bg-zinc-700"
+              />
+              <span className="inline-flex items-center gap-1 text-[var(--color-accent)] font-medium">
+                <Menu size={13} aria-hidden="true" />
+                <span>Menu</span>
+              </span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile Bottom Sheet Navigation */}
+      <AnimatePresence>
+        {isBottomSheetOpen && (
           <>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={() => setIsMobileMenuOpen(false)}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsBottomSheetOpen(false)}
               className="fixed inset-0 z-40 bg-black/60 md:hidden"
             />
 
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed top-16 left-3 right-3 z-50 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121215] shadow-xl p-4 md:hidden max-h-[82vh] overflow-y-auto"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 380, damping: 36 }}
+              drag="y"
+              dragConstraints={{ top: 0 }}
+              dragElastic={{ top: 0, bottom: 0.35 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 70 || info.velocity.y > 400) {
+                  setIsBottomSheetOpen(false);
+                }
+              }}
+              className="fixed bottom-0 inset-x-0 z-50 rounded-t-2xl border-t border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#121215] shadow-2xl px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] md:hidden max-h-[85vh] overflow-y-auto"
             >
+              {/* Drag Handle */}
+              <div className="flex justify-center pb-3">
+                <span
+                  aria-hidden="true"
+                  className="w-10 h-1 rounded-full bg-stone-300 dark:bg-zinc-700"
+                />
+              </div>
+
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-stone-200 dark:border-zinc-800">
                 <span className="font-mono text-xs uppercase tracking-wider text-stone-700 dark:text-zinc-300 font-semibold">
                   Navigation
                 </span>
                 <button
                   type="button"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setIsBottomSheetOpen(false)}
                   aria-label="Close navigation menu"
-                  className="p-1.5 rounded-lg text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white cursor-pointer"
+                  className="tactile-press p-1.5 rounded-lg text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white cursor-pointer"
                 >
                   <X size={16} aria-hidden="true" />
                 </button>
@@ -293,10 +374,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  setIsMobileMenuOpen(false);
+                  setIsBottomSheetOpen(false);
                   openCommandPalette();
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 mb-3 rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 font-mono text-xs cursor-pointer"
+                className="tactile-press w-full flex items-center justify-between px-3 py-2.5 mb-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 font-mono text-xs cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <Search size={13} aria-hidden="true" />
@@ -305,8 +386,9 @@ export default function Navbar() {
                 <span className="text-[11px] text-stone-600 dark:text-zinc-400">⌘K</span>
               </button>
 
+              {/* 8 Numbered Section Links */}
               <div className="grid grid-cols-2 gap-2 mb-4">
-                {navItems.map((item: NavItem) => {
+                {navItems.map((item: NavItem, idx: number) => {
                   const isActive = activeSection === item.href;
 
                   return (
@@ -314,44 +396,87 @@ export default function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href)}
-                      className={`p-2.5 rounded-lg border text-xs font-mono transition-colors truncate ${
+                      className={`tactile-press flex items-center gap-2 p-2.5 rounded-xl border text-xs font-mono transition-colors truncate ${
                         isActive
                           ? "border-stone-300 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 text-stone-900 dark:text-white font-semibold"
                           : "border-stone-200 dark:border-zinc-800 bg-stone-50/70 dark:bg-zinc-900/50 text-stone-700 dark:text-zinc-300 hover:border-stone-300 dark:hover:border-zinc-700"
                       }`}
                     >
-                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className={
+                          isActive
+                            ? "text-[var(--color-accent)]"
+                            : "text-stone-500 dark:text-zinc-500"
+                        }
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="truncate">{item.label}</span>
                     </a>
                   );
                 })}
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-3 border-t border-stone-200 dark:border-zinc-800">
-                <a
-                  href="/cv.pdf"
-                  download="Mohammed_Hossam_CV.pdf"
-                  aria-label="Download CV"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 font-mono text-xs font-semibold transition-colors"
-                >
-                  <Download size={13} aria-hidden="true" />
-                  <span>Download CV</span>
-                </a>
-                <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, "#contact")}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 font-mono text-xs font-semibold transition-colors"
-                >
-                  <Mail size={13} aria-hidden="true" />
-                  <span>Contact</span>
-                </a>
+              {/* Quick Actions Row */}
+              <div className="pt-3 border-t border-stone-200 dark:border-zinc-800">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-500 mb-2">
+                  Quick Actions
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 font-mono text-xs font-medium cursor-pointer"
+                  >
+                    <Copy size={13} aria-hidden="true" className="text-[var(--color-accent)]" />
+                    <span>Copy Email</span>
+                  </button>
+                  <a
+                    href="/cv.pdf"
+                    download="Mohammed_Hossam_CV.pdf"
+                    aria-label="Download CV"
+                    onClick={() => setIsBottomSheetOpen(false)}
+                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 font-mono text-xs font-semibold transition-colors"
+                  >
+                    <Download size={13} aria-hidden="true" />
+                    <span>Download CV</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleToggleTheme}
+                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 font-mono text-xs font-medium cursor-pointer"
+                  >
+                    {theme === "dark" ? (
+                      <>
+                        <Sun size={13} aria-hidden="true" className="text-amber-400" />
+                        <span>Light Mode</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon size={13} aria-hidden="true" className="text-[#c2410c]" />
+                        <span>Dark Mode</span>
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href="#arcade"
+                    onClick={(e) => handleNavClick(e, "#arcade")}
+                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-900 dark:text-zinc-100 font-mono text-xs font-medium"
+                  >
+                    <Gamepad2 size={13} aria-hidden="true" className="text-[var(--color-accent)]" />
+                    <span>Jump to Arcade</span>
+                  </a>
+                </div>
               </div>
 
+              {/* Social Profiles */}
               <div className="flex items-center justify-center gap-4 mt-4 pt-3 border-t border-stone-200 dark:border-zinc-800 text-stone-700 dark:text-zinc-300">
                 <a
                   href="https://github.com/mohammedhossam86"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-stone-900 dark:hover:text-white transition-colors"
+                  className="tactile-press p-2 rounded-lg hover:text-stone-900 dark:hover:text-white transition-colors"
                   aria-label="GitHub Profile"
                 >
                   <FaGithub size={16} role={undefined} aria-hidden="true" />
@@ -360,7 +485,7 @@ export default function Navbar() {
                   href="https://gitlab.com/mohammedhossam86"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors"
+                  className="tactile-press p-2 rounded-lg hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors"
                   aria-label="GitLab Profile"
                 >
                   <FaGitlab size={16} role={undefined} aria-hidden="true" />
@@ -369,7 +494,7 @@ export default function Navbar() {
                   href="https://www.linkedin.com/in/mohammed-hossam-6705a1302/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-[#0A66C2] transition-colors"
+                  className="tactile-press p-2 rounded-lg hover:text-[#0A66C2] transition-colors"
                   aria-label="LinkedIn Profile"
                 >
                   <FaLinkedinIn size={16} role={undefined} aria-hidden="true" />
@@ -378,7 +503,7 @@ export default function Navbar() {
                   href="https://leetcode.com/u/mohammedhossam86/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:text-[#FFA116] transition-colors"
+                  className="tactile-press p-2 rounded-lg hover:text-[#FFA116] transition-colors"
                   aria-label="LeetCode Profile"
                 >
                   <SiLeetcode size={16} role={undefined} aria-hidden="true" />

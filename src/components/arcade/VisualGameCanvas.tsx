@@ -313,12 +313,12 @@ export default function VisualGameCanvas() {
         role="region"
         aria-label="Pathfinding grid board"
         tabIndex={0}
-        className="w-full flex-1 p-4 sm:p-6 bg-[var(--color-bg-primary)] flex flex-col items-center justify-center select-none overflow-x-auto min-h-[280px] touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        className="w-full flex-1 p-3 max-[400px]:p-2 sm:p-6 bg-[var(--color-bg-primary)] flex flex-col items-center justify-center select-none overflow-x-auto min-h-[280px] touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
       >
-        <div className="inline-block border border-[var(--color-border)] rounded-xl p-3 sm:p-4 bg-[var(--color-bg-secondary)]">
-          <div className="flex flex-col gap-1.5 sm:gap-2">
+        <div className="inline-block border border-[var(--color-border)] rounded-xl p-2.5 max-[400px]:p-2 sm:p-4 bg-[var(--color-bg-secondary)]">
+          <div className="flex flex-col gap-1 sm:gap-2">
             {grid.map((row, r) => (
-              <div key={r} className="flex gap-1.5 sm:gap-2 justify-center">
+              <div key={r} className="flex gap-1 sm:gap-2 justify-center">
                 {row.map((cell, c) => {
                   const isJerry = r === ratPos[0] && c === ratPos[1];
                   const isTom = r === catPos[0] && c === catPos[1];
@@ -329,7 +329,7 @@ export default function VisualGameCanvas() {
                   return (
                     <div
                       key={`${r}-${c}`}
-                      className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-sm sm:text-base font-bold transition-transform duration-150 ${
+                      className={`w-8 h-8 max-[400px]:w-7 max-[400px]:h-7 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-sm max-[400px]:text-xs sm:text-base font-bold transition-transform duration-150 ${
                         isJerry
                           ? "bg-emerald-500/15 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 scale-105 z-10"
                           : isTom

@@ -7,8 +7,9 @@ import {
   useSyncExternalStore,
   type PointerEvent,
 } from "react";
+import { motion } from "framer-motion";
 import { navItems, socialLinks } from "@/data/site";
-import { SocialLink, SocialPlatform } from "@/types";
+import { SocialLink } from "@/types";
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { Mail, FileDown, ArrowUp, Clock } from "lucide-react";
@@ -16,10 +17,11 @@ import { type IconType } from "react-icons";
 import { type LucideIcon } from "lucide-react";
 import { useCommandPalette } from "@/components/providers/MotionProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { BrandSocialLink, type BrandPlatform } from "@/components/ui/BrandSocialLink";
 import { ArrowSwapIcon, HairlineText } from "@/components/ui/MotionLinkParts";
 import { scrollToSection } from "@/lib/theme";
 
-const platformIconMap: Record<SocialPlatform, IconType | LucideIcon> = {
+const platformIconMap: Record<BrandPlatform, IconType | LucideIcon> = {
   github: FaGithub,
   gitlab: FaGitlab,
   linkedin: FaLinkedinIn,
@@ -154,31 +156,42 @@ export default function Footer() {
               <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)] mb-4">
                 Connect
               </h2>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {socialLinks.map((link: SocialLink) => {
-                  const Icon = platformIconMap[link.platform];
-                  const isExternal = link.platform !== "cv";
-                  const linkProps = isExternal
-                    ? { target: "_blank" as const, rel: "noopener noreferrer" }
-                    : { download: true as const };
+                  if (link.platform === "cv") {
+                    const Icon = platformIconMap["cv"];
+                    return (
+                      <li key="cv">
+                        <a
+                          href="/cv.pdf"
+                          download="Mohammed_Hossam_CV.pdf"
+                          aria-label={link.label}
+                          className="group inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                        >
+                          <Icon size={13} role={undefined} aria-hidden="true" />
+                          <HairlineText>Download CV</HairlineText>
+                          <ArrowSwapIcon
+                            size={11}
+                            className="text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]"
+                          />
+                        </a>
+                      </li>
+                    );
+                  }
+
+                  const Icon = platformIconMap[link.platform as BrandPlatform];
+                  const isExternal = link.platform !== "email";
 
                   return (
                     <li key={link.platform}>
-                      <a
+                      <BrandSocialLink
+                        platform={link.platform as BrandPlatform}
                         href={link.url}
-                        {...linkProps}
-                        aria-label={link.label}
-                        className="group inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
-                      >
-                        <Icon size={13} role={undefined} aria-hidden="true" />
-                        <HairlineText>
-                          {link.label.replace(" Profile", "").replace("Send Email", "Email")}
-                        </HairlineText>
-                        <ArrowSwapIcon
-                          size={11}
-                          className="text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]"
-                        />
-                      </a>
+                        label={link.label}
+                        icon={Icon}
+                        iconSize={13}
+                        isExternal={isExternal}
+                      />
                     </li>
                   );
                 })}
@@ -217,9 +230,16 @@ export default function Footer() {
           onPointerLeave={handleWordmarkPointerLeave}
           className="relative select-none pt-1 pb-2 overflow-hidden"
         >
-          <div className="pointer-events-none font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-base)]">
+          {/* Scroll-driven reveal on touch/mobile (non-hover devices) */}
+          <motion.div
+            initial={{ opacity: 0.3, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="pointer-events-none font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-base)]"
+          >
             MOHAMMED HOSSAM
-          </div>
+          </motion.div>
           <div className="wordmark-spotlight-lit pointer-events-none absolute inset-x-0 top-1 pb-2 font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-lit)]">
             MOHAMMED HOSSAM
           </div>

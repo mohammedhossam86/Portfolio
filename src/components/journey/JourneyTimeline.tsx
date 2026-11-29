@@ -202,7 +202,7 @@ export default function JourneyTimeline() {
         {/* Category Filter Tabs */}
         {viewMode === "cards" && (
           <LayoutGroup id="journey-categories">
-            <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-4">
+            <div className="mt-8 flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar snap-x border-b border-[var(--color-border)] pb-4 -mx-1 px-1 sm:mx-0 sm:px-0">
               {categories.map((cat) => {
                 const Icon = cat.icon;
                 const count =
@@ -216,7 +216,7 @@ export default function JourneyTimeline() {
                     type="button"
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                    className={`tactile-press shrink-0 snap-start relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                       isSelected
                         ? "border-transparent text-white dark:text-zinc-950"
                         : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"

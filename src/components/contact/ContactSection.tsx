@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollHairline } from "@/components/ui/ScrollHairline";
+import { BrandSocialLink } from "@/components/ui/BrandSocialLink";
 import {
   REVEAL_VIEWPORT,
   REVEAL_TRANSITION,
@@ -161,47 +162,35 @@ export default function ContactSection() {
           </div>
 
           {/* Social Links */}
-          <div className="pt-5 border-t border-[var(--color-border)] flex flex-wrap items-center justify-center gap-5 text-xs font-mono text-[var(--color-text-secondary)]">
-            <a
+          <div className="pt-5 border-t border-[var(--color-border)] flex flex-wrap items-center justify-center gap-5">
+            <BrandSocialLink
+              platform="linkedin"
               href="https://www.linkedin.com/in/mohammed-hossam-6705a1302/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
-            >
-              <FaLinkedinIn size={13} role={undefined} aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-            <a
+              label="LinkedIn Profile"
+              icon={FaLinkedinIn}
+              iconSize={13}
+            />
+            <BrandSocialLink
+              platform="github"
               href="https://github.com/mohammedhossam86"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
-            >
-              <FaGithub size={13} role={undefined} aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-            <a
+              label="GitHub Profile"
+              icon={FaGithub}
+              iconSize={13}
+            />
+            <BrandSocialLink
+              platform="gitlab"
               href="https://gitlab.com/mohammedhossam86"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitLab Profile"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
-            >
-              <FaGitlab size={13} role={undefined} aria-hidden="true" />
-              <span>GitLab</span>
-            </a>
-            <a
+              label="GitLab Profile"
+              icon={FaGitlab}
+              iconSize={13}
+            />
+            <BrandSocialLink
+              platform="leetcode"
               href="https://leetcode.com/u/mohammedhossam86/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LeetCode Profile"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
-            >
-              <SiLeetcode size={13} role={undefined} aria-hidden="true" />
-              <span>LeetCode</span>
-            </a>
+              label="LeetCode Profile"
+              icon={SiLeetcode}
+              iconSize={13}
+            />
           </div>
         </motion.div>
       </div>

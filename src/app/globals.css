@@ -335,3 +335,74 @@ body {
     animation: none;
   }
 }
+
+/* ─── BrandSocialLink ───────────────────────────────────────────────────────── */
+
+/* Theme-aware brand color via dark/light class on <html> */
+html.dark  .brand-link { --brand-color: var(--brand-dark); }
+html.light .brand-link { --brand-color: var(--brand-light); }
+/* Default (light) */
+.brand-link { --brand-color: var(--brand-light); }
+
+/* SVG ring trace animation */
+.brand-link-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  fill: none;
+}
+
+.brand-link:hover .brand-link-trace,
+.brand-link:focus-visible .brand-link-trace,
+.brand-link:active .brand-link-trace {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-link-trace {
+    transition: none;
+  }
+}
+
+/* ─── No-scrollbar (swipeable filter strips) ────────────────────────────────── */
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Slot-roll tap-to-replay on touch devices ──────────────────────────────── */
+
+.slot-roll-playing .slot-roll-primary {
+  transform: translate3d(0, -100%, 0);
+  transition: transform var(--char-delay, 0ms) ease,
+              transform 160ms cubic-bezier(0.4, 0, 0.2, 1) var(--char-delay, 0ms);
+}
+
+.slot-roll-playing .slot-roll-secondary {
+  transform: translate3d(0, 0, 0);
+  transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1) var(--char-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-roll-playing .slot-roll-primary  { transform: none !important; }
+  .slot-roll-playing .slot-roll-secondary { display: none !important; }
+}
+
+/* ─── Global touch polish ───────────────────────────────────────────────────── */
+
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactile-press {
+  transition: transform 100ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
