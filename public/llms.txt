@@ -1,17 +1,17 @@
 # Mohammed Hossam
 
-> Software Engineer specializing in backend architecture, distributed systems, competitive programming, and LLM code evaluation. Computer Science graduate (Class of 2026) based in Cairo, Egypt.
+> Software Engineer specializing in backend architecture, reliable APIs, real-time systems, competitive programming, and LLM code evaluation. Computer Science graduate (Suez Canal University '26) based in Port Said, Egypt.
 
 ## Summary
 
 - **Role:** Backend & AI Software Engineer
-- **Location:** Cairo, Egypt
-- **Education:** B.Sc. in Computer Science (Class of 2026)
-- **Focus Areas:** Node.js, TypeScript, Python, C++, Go, REST APIs, Microservices, PostgreSQL, MongoDB, Docker, CI/CD, and RLHF/Code Evaluation
+- **Location:** Port Said, Egypt
+- **Education:** B.Sc. in Computer Science (Suez Canal University, Class of 2026)
+- **Focus Areas:** TypeScript, JavaScript, Python, C++, SQL, Node.js, Express, FastAPI, Socket.IO, MongoDB, PostgreSQL, MySQL, Docker, Linux, REST APIs, Microservices, System Design, and RLHF/Code Evaluation
 
 ## Experience
 
-- **AI Trainer & Code Evaluator — Outlier & Alignerr (2023 – Present):** Design and benchmark algorithmic tasks in Python and C++, evaluate LLM code generation edge cases, and review reasoning correctness.
+- **AI Code Evaluator — Scale AI & Outlier (2023 – Present):** Remote software engineering & AI code evaluation work: design and benchmark algorithmic tasks in Python and C++, evaluate LLM code generation edge cases, and review reasoning correctness.
 - **STEM & Robotics Instructor — Discovery Academy for Science & Technology (2026 – Present):** Teach algorithms and robotics, supervise graduation projects, and coached student teams to 3rd Place in the Champions Coach Code Challenge.
 
 ## Selected Projects
@@ -28,7 +28,7 @@
 
 ## Competitive Programming & Teaching
 
-- 4x ECPC Contestant (2023–2025 Qualifications and 2025 National Finals)
+- 4x ECPC Contestant (2023–2025 Qualifications and 2025 National Finals) — ICPC profile: https://icpc.global/ICPCID/8UMT8IX522S6
 - 2,500+ algorithmic problems solved across Codeforces and LeetCode
 - 200+ students mentored across recorded problem-solving sessions (Loops, Arrays, Strings, Prefix Sums)
 

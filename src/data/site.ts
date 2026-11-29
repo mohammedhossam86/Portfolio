@@ -5,7 +5,7 @@ import { SiteMetadata, NavItem, SocialLink } from "@/types";
 export const siteMetadata: SiteMetadata = {
   title: "Mohammed Hossam — Backend & AI Engineer",
   description:
-    "Software Engineer specializing in backend architecture, distributed systems, algorithmic problem solving, and LLM code evaluation. GitLab core contributor and 4x ECPC contestant.",
+    "Software Engineer specializing in backend architecture, distributed systems, algorithmic problem solving, and LLM code evaluation. GitLab core contributor and 4× ECPC contestant.",
   url: "https://mohammedhossam.dev",
   ogImage: "/images/profile.jpg",
   author: "Mohammed Hossam",

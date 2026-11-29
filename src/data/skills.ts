@@ -3,17 +3,14 @@ import { SkillGroup } from "@/types";
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
-    title: "LANGUAGES",
+    title: "CORE LANGUAGES",
     dotColor: "#38bdf8", // Sky blue
     items: [
+      { name: "TypeScript", iconName: "SiTypescript", color: "#3178C6" },
+      { name: "JavaScript", iconName: "SiJavascript", color: "#F7DF1E" },
       { name: "Python", iconName: "SiPython", color: "#3776AB" },
       { name: "C++", iconName: "SiCplusplus", color: "#00599C" },
-      { name: "JavaScript", iconName: "SiJavascript", color: "#F7DF1E" },
-      { name: "TypeScript", iconName: "SiTypescript", color: "#3178C6" },
-      { name: "Go", iconName: "SiGo", color: "#00ADD8" },
       { name: "SQL", iconName: "SiPostgresql", color: "#4169E1" },
-      { name: "C", iconName: "SiC", color: "#A8B9CC" },
-      { name: "Java", iconName: "FaJava", color: "#ED8B00" },
       { name: "HTML5", iconName: "SiHtml5", color: "#E34F26" },
       { name: "CSS3", iconName: "SiCss", color: "#1572B6" },
     ],
@@ -25,12 +22,11 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Node.js", iconName: "SiNodedotjs", color: "#339933" },
       { name: "Express", iconName: "SiExpress" },
-      { name: "NestJS", iconName: "SiNestjs", color: "#E0234E" },
+      { name: "FastAPI", iconName: "SiFastapi", color: "#009688" },
+      { name: "Socket.IO", iconName: "TbWaveSine", color: "#019EF7" },
       { name: "REST APIs", iconName: "TbApi", color: "#38bdf8" },
       { name: "Microservices", iconName: "TbTopologyComplex", color: "#a855f7" },
-      { name: "Dist. Systems", iconName: "TbNetwork", color: "#c084fc" },
       { name: "System Design", iconName: "TbCpu", color: "#22d3ee" },
-      { name: "Optimization", iconName: "TbGauge", color: "#4ade80" },
     ],
   },
   {
@@ -38,8 +34,8 @@ export const skillGroups: SkillGroup[] = [
     title: "DATABASES",
     dotColor: "#f43f5e", // Rose/Red
     items: [
-      { name: "PostgreSQL", iconName: "SiPostgresql", color: "#4169E1" },
       { name: "MongoDB", iconName: "SiMongodb", color: "#47A248" },
+      { name: "PostgreSQL / SQL", iconName: "SiPostgresql", color: "#4169E1" },
       { name: "MySQL", iconName: "SiMysql", color: "#4479A1" },
     ],
   },
@@ -59,39 +55,26 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "cloud-devops",
-    title: "CLOUD & DEVOPS",
-    dotColor: "#06b6d4", // Cyan
-    items: [
-      { name: "Docker", iconName: "SiDocker", color: "#2496ED" },
-      { name: "CI / CD", iconName: "SiGitlab", color: "#FC6D26" },
-      { name: "Linux", iconName: "SiLinux", color: "#FCC624" },
-      { name: "Bash", iconName: "SiGnubash", color: "#4EAA25" },
-      { name: "GitHub Actions", iconName: "SiGithubactions", color: "#2088FF" },
-    ],
-  },
-  {
     id: "frameworks",
     title: "FRAMEWORKS",
     dotColor: "#10b981", // Emerald
     items: [
       { name: "Next.js", iconName: "SiNextdotjs" },
       { name: "React", iconName: "SiReact", color: "#61DAFB" },
-      { name: "FastAPI", iconName: "SiFastapi", color: "#009688" },
-      { name: "Django", iconName: "SiDjango", color: "#15803d" },
     ],
   },
   {
     id: "tools",
-    title: "DEVELOPER TOOLS",
-    dotColor: "#f97316", // Orange
+    title: "DEVOPS & TOOLS",
+    dotColor: "#06b6d4", // Cyan
     items: [
+      { name: "Docker", iconName: "SiDocker", color: "#2496ED" },
+      { name: "Linux", iconName: "SiLinux", color: "#FCC624" },
       { name: "Git", iconName: "SiGit", color: "#F05032" },
       { name: "GitHub", iconName: "SiGithub" },
       { name: "GitLab", iconName: "SiGitlab", color: "#FC6D26" },
       { name: "Postman", iconName: "SiPostman", color: "#FF6C37" },
       { name: "VS Code", iconName: "TbBrandVscode", color: "#007ACC" },
-      { name: "Jest", iconName: "SiJest", color: "#C21325" },
     ],
   },
 ];

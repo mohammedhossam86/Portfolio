@@ -18,28 +18,32 @@ const jetbrainsMono = JetBrains_Mono({
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.add('dark');}}catch(_){}})();`;
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://portfolio-ten-rust-lla33lzdp5.vercel.app";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${siteMetadata.url}/#website`,
-      url: siteMetadata.url,
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: siteMetadata.title,
       description: siteMetadata.description,
       inLanguage: "en",
     },
     {
       "@type": "Person",
-      "@id": `${siteMetadata.url}/#person`,
+      "@id": `${SITE_URL}/#person`,
       name: siteMetadata.author,
-      url: siteMetadata.url,
-      image: `${siteMetadata.url}/images/profile.jpg`,
+      url: SITE_URL,
+      image: `${SITE_URL}/images/profile.jpg`,
       jobTitle: "Backend & AI Software Engineer",
       description: siteMetadata.description,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Cairo",
+        addressLocality: "Port Said",
         addressCountry: "EG",
       },
       sameAs: [
@@ -50,12 +54,20 @@ const jsonLd = {
       ],
       knowsAbout: [
         "Backend Engineering",
-        "Distributed Systems",
-        "Node.js",
         "TypeScript",
+        "JavaScript",
         "Python",
         "C++",
-        "Algorithms",
+        "SQL",
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "MongoDB",
+        "PostgreSQL",
+        "Socket.IO",
+        "Docker",
+        "System Design",
+        "REST APIs",
         "LLM Code Evaluation",
       ],
     },
@@ -65,28 +77,26 @@ const jsonLd = {
 // ─── SEO Metadata ────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || siteMetadata.url || "https://mohammedhossam.dev"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: siteMetadata.title,
   description: siteMetadata.description,
   authors: [{ name: siteMetadata.author }],
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
-    url: siteMetadata.url,
+    url: SITE_URL,
     siteName: siteMetadata.title,
-    images: [siteMetadata.ogImage],
+    images: [`${SITE_URL}${siteMetadata.ogImage}`],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: siteMetadata.title,
     description: siteMetadata.description,
-    images: [siteMetadata.ogImage],
+    images: [`${SITE_URL}${siteMetadata.ogImage}`],
   },
 };
 

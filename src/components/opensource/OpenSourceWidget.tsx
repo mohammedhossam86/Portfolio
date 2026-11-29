@@ -19,28 +19,71 @@ import {
 } from "lucide-react";
 import { FaGitlab } from "react-icons/fa";
 
+interface GitlabTelemetry {
+  status: "loading" | "ok" | "fallback" | "error";
+  count: number;
+  latencyMs: number | null;
+  fromCache: boolean;
+}
+
 export default function OpenSourceWidget() {
   const [mrs, setMrs] = useState<GitLabMergeRequest[]>(fallbackGitLabMRs);
+  const [telemetry, setTelemetry] = useState<GitlabTelemetry>({
+    status: "loading",
+    count: fallbackGitLabMRs.length,
+    latencyMs: null,
+    fromCache: false,
+  });
   const [isExpanded, setIsExpanded] = useState(true);
   const [filter, setFilter] = useState<"all" | "merged" | "closed">("merged");
   const [visibleCount, setVisibleCount] = useState(3);
   const [expandedMrId, setExpandedMrId] = useState<number | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadMRs() {
+      const t0 = performance.now();
       try {
-        const res = await fetch("/api/gitlab");
+        const res = await fetch("/api/gitlab", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
+            if (cancelled) return;
             setMrs(data);
+            setTelemetry({
+              status: "ok",
+              count: data.length,
+              latencyMs: Math.max(1, Math.round(performance.now() - t0)),
+              fromCache: res.headers.get("x-nextjs-cache") === "HIT",
+            });
+            return;
           }
         }
+        if (!cancelled) {
+          setTelemetry({
+            status: "fallback",
+            count: fallbackGitLabMRs.length,
+            latencyMs: Math.max(1, Math.round(performance.now() - t0)),
+            fromCache: false,
+          });
+        }
       } catch {
-        // Keep fallback data
+        if (!cancelled) {
+          setTelemetry({
+            status: "error",
+            count: fallbackGitLabMRs.length,
+            latencyMs: null,
+            fromCache: false,
+          });
+        }
       }
     }
     loadMRs();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const toggleMrDetails = (id: number) => {
@@ -144,14 +187,14 @@ export default function OpenSourceWidget() {
           </div>
 
           <div className="surface-card p-4 flex items-center gap-3 min-w-0">
-            <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 shrink-0">
+            <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-400 shrink-0">
               <CheckCircle2 size={18} aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-[var(--color-text-muted)] font-mono block">
                 Production Merged
               </span>
-              <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400 truncate block">
+              <span className="text-sm font-bold text-emerald-800 dark:text-emerald-400 truncate block">
                 {mergedCount} Merged MRs
               </span>
             </div>
@@ -171,6 +214,32 @@ export default function OpenSourceWidget() {
             </div>
           </div>
         </motion.div>
+
+        {/* API Telemetry Strip (fixed height — zero CLS) */}
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center gap-2.5 h-10 px-3.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] mb-6 overflow-hidden whitespace-nowrap"
+        >
+          <span className="shrink-0">
+            {telemetry.status === "loading" ? (
+              <span aria-hidden="true" className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent)]" />
+            ) : telemetry.status === "ok" || telemetry.status === "fallback" ? (
+              <CheckCircle2 size={13} aria-hidden="true" className="text-emerald-600 dark:text-emerald-400" />
+            ) : (
+              <XCircle size={13} aria-hidden="true" className="text-rose-600 dark:text-rose-400" />
+            )}
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-[var(--color-text-secondary)] truncate">
+            {telemetry.status === "loading"
+              ? "GET /api/gitlab · pending…"
+              : telemetry.status === "ok"
+              ? `GET /api/gitlab · 200 OK · ${telemetry.count} records · ${telemetry.latencyMs}ms${telemetry.fromCache ? " · from cache" : ""}`
+              : telemetry.status === "fallback"
+              ? `GET /api/gitlab · 200 OK · ${telemetry.count} records · static snapshot · ${telemetry.latencyMs}ms`
+              : "GET /api/gitlab · offline · static snapshot"}
+          </span>
+        </div>
 
         {/* Filter Tabs */}
         {isExpanded && (
@@ -271,7 +340,7 @@ export default function OpenSourceWidget() {
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {isMerged ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30">
                             <CheckCircle2 size={11} aria-hidden="true" />
                             <span>Merged</span>
                           </span>

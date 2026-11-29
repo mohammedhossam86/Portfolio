@@ -20,22 +20,22 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
-  Car,
+  GitFork,
 } from "lucide-react";
 
-const JourneyWorld = dynamic(() => import("./JourneyWorld"), {
+const CareerTreeView = dynamic(() => import("./CareerTreeView"), {
   ssr: false,
   loading: () => (
     <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      <div className="h-[680px] sm:h-[780px] rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] flex items-center justify-center font-mono text-xs text-[var(--color-text-muted)]">
-        Loading interactive rover view...
+      <div className="h-[420px] rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] flex items-center justify-center font-mono text-xs text-[var(--color-text-muted)]">
+        Rendering career tree...
       </div>
     </div>
   ),
 });
 
 export default function JourneyTimeline() {
-  const [viewMode, setViewMode] = useState<"drive" | "cards">("cards");
+  const [viewMode, setViewMode] = useState<"tree" | "cards">("cards");
   const [selectedCategory, setSelectedCategory] = useState<string>("work");
   const [selectedMilestone, setSelectedMilestone] = useState<JourneyMilestone | null>(null);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
@@ -147,7 +147,7 @@ export default function JourneyTimeline() {
             label="Experience & Milestones"
             icon={Compass}
             title="Experience & Timeline"
-            description="Work history, competitive programming milestones, and education. Switch to the interactive Rover view to browse milestones along a timeline."
+            description="Work history, competitive programming milestones, and education. Switch to Tree View to traverse my career with DFS/BFS and year range queries."
             noMargin
           />
 
@@ -177,14 +177,14 @@ export default function JourneyTimeline() {
 
               <button
                 type="button"
-                onClick={() => setViewMode("drive")}
+                onClick={() => setViewMode("tree")}
                 className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                  viewMode === "drive"
+                  viewMode === "tree"
                     ? "text-white dark:text-zinc-950"
                     : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 }`}
               >
-                {viewMode === "drive" && (
+                {viewMode === "tree" && (
                   <motion.span
                     layoutId="journey-view-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
@@ -192,8 +192,8 @@ export default function JourneyTimeline() {
                     className="absolute inset-0 rounded-lg bg-[#c2410c] dark:bg-zinc-100"
                   />
                 )}
-                <Car size={14} aria-hidden="true" className="relative z-10" />
-                <span className="relative z-10">Rover View</span>
+                <GitFork size={14} aria-hidden="true" className="relative z-10" />
+                <span className="relative z-10">Tree View</span>
               </button>
             </div>
           </LayoutGroup>
@@ -249,13 +249,9 @@ export default function JourneyTimeline() {
         )}
       </div>
 
-      {viewMode === "drive" ? (
+      {viewMode === "tree" ? (
         <div className="relative w-full">
-          <JourneyWorld
-            milestones={journeyMilestones}
-            onInspectMilestone={openModal}
-            isModalOpen={selectedMilestone !== null}
-          />
+          <CareerTreeView onInspectMilestone={openModal} />
         </div>
       ) : (
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -290,7 +286,7 @@ export default function JourneyTimeline() {
                           </span>
                           {isAiTrainer && (
                             <span className="px-2 py-1 rounded-md bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[11px] font-mono font-medium text-[var(--color-text-secondary)] truncate">
-                              Outlier &amp; Alignerr
+                              Scale AI &amp; Outlier
                             </span>
                           )}
                           {isDiscovery && (
@@ -367,6 +363,9 @@ export default function JourneyTimeline() {
             className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 sm:p-6 select-none"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Milestone photos"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}

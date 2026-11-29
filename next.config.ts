@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
+    optimizePackageImports: ["lucide-react", "react-icons", "framer-motion"],
   },
   images: {
     remotePatterns: [

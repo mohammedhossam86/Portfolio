@@ -407,7 +407,7 @@ export default function Navbar() {
                         className={
                           isActive
                             ? "text-[var(--color-accent)]"
-                            : "text-stone-500 dark:text-zinc-500"
+                            : "text-stone-600 dark:text-zinc-400"
                         }
                       >
                         {String(idx + 1).padStart(2, "0")}
@@ -420,7 +420,7 @@ export default function Navbar() {
 
               {/* Quick Actions Row */}
               <div className="pt-3 border-t border-stone-200 dark:border-zinc-800">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-500 mb-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-stone-600 dark:text-zinc-400 mb-2">
                   Quick Actions
                 </p>
                 <div className="grid grid-cols-2 gap-2">

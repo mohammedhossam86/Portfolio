@@ -2,8 +2,6 @@
 
 import {
   useCallback,
-  useEffect,
-  useState,
   useSyncExternalStore,
   type PointerEvent,
 } from "react";
@@ -12,13 +10,14 @@ import { navItems, socialLinks } from "@/data/site";
 import { SocialLink } from "@/types";
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { Mail, FileDown, ArrowUp, Clock } from "lucide-react";
+import { Mail, FileDown, ArrowUp } from "lucide-react";
 import { type IconType } from "react-icons";
 import { type LucideIcon } from "lucide-react";
 import { useCommandPalette } from "@/components/providers/MotionProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { BrandSocialLink, type BrandPlatform } from "@/components/ui/BrandSocialLink";
 import { ArrowSwapIcon, HairlineText } from "@/components/ui/MotionLinkParts";
+import { LiveClock } from "@/components/layout/LiveClock";
 import { scrollToSection } from "@/lib/theme";
 
 const platformIconMap: Record<BrandPlatform, IconType | LucideIcon> = {
@@ -34,35 +33,13 @@ const emptySubscribe = () => () => {};
 const getYearSnapshot = () => new Date().getFullYear();
 const getYearServerSnapshot = () => 2026;
 
-const CAIRO_TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Africa/Cairo",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
-
 export default function Footer() {
   const currentYear = useSyncExternalStore(
     emptySubscribe,
     getYearSnapshot,
     getYearServerSnapshot
   );
-  const [cairoTime, setCairoTime] = useState("--:--:-- EET");
   const { open: openCommandPalette } = useCommandPalette();
-
-  useEffect(() => {
-    const updateClock = () => {
-      setCairoTime(`${CAIRO_TIME_FORMATTER.format(new Date())} Cairo (EET)`);
-    };
-
-    const rafId = requestAnimationFrame(updateClock);
-    const interval = window.setInterval(updateClock, 1000);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.clearInterval(interval);
-    };
-  }, []);
 
   const handleWordmarkPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -198,10 +175,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-[var(--color-border)] flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)] tabular-nums">
-              <Clock size={12} aria-hidden="true" className="text-[var(--color-accent)] shrink-0" />
-              <span>{cairoTime}</span>
-            </div>
+            <LiveClock />
           </div>
         </div>
 

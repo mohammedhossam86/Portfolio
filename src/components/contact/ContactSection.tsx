@@ -91,7 +91,7 @@ export default function ContactSection() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)]">
               <MapPin size={13} aria-hidden="true" className="text-[var(--color-accent)]" />
-              <span>Cairo, Egypt</span>
+              <span>Port Said, Egypt</span>
             </div>
           </div>
 
@@ -114,7 +114,7 @@ export default function ContactSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.7 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"
+                    className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400"
                   >
                     <Check size={14} aria-hidden="true" />
                     <span>Copied</span>

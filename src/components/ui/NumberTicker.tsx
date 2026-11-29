@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface NumberTickerProps {
@@ -34,16 +34,23 @@ export function NumberTicker({
   durationMs = 800,
   className,
 }: NumberTickerProps) {
-  const [display, setDisplay] = useState(value);
+  const displayRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const el = displayRef.current;
+    if (!el) return;
+
     const parsed = parseMetric(value);
-    if (!parsed) return;
+    if (!parsed) {
+      el.textContent = value;
+      return;
+    }
 
     if (
       typeof window === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+      el.textContent = value;
       return;
     }
 
@@ -62,17 +69,20 @@ export function NumberTicker({
         ? NUMBER_FORMATTER.format(current)
         : String(current);
 
-      setDisplay(`${parsed.prefix}${formatted}${parsed.suffix}`);
+      el.textContent = `${parsed.prefix}${formatted}${parsed.suffix}`;
 
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setDisplay(value);
+        el.textContent = value;
       }
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      el.textContent = value;
+    };
   }, [value, durationMs]);
 
   return (
@@ -83,7 +93,9 @@ export function NumberTicker({
       >
         {value}
       </span>
-      <span className="col-start-1 row-start-1">{display}</span>
+      <span ref={displayRef} className="col-start-1 row-start-1">
+        {value}
+      </span>
     </span>
   );
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LayoutGroup, motion } from "framer-motion";
 import { projects } from "@/data/projects";
-import { Project } from "@/types";
+import { Project, ProjectStatus } from "@/types";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ScrollHairline } from "@/components/ui/ScrollHairline";
@@ -135,6 +135,54 @@ export default function ProjectsGrid() {
   );
 }
 
+const STATUS_META: Record<
+  ProjectStatus,
+  { code: string; label: string; dotClass: string; badgeClass: string }
+> = {
+  live: {
+    code: "200",
+    label: "LIVE",
+    dotClass: "bg-emerald-500",
+    badgeClass:
+      "border-emerald-700 text-emerald-900 dark:border-emerald-400/60 dark:text-emerald-300",
+  },
+  shipped: {
+    code: "201",
+    label: "SHIPPED",
+    dotClass: "bg-sky-500",
+    badgeClass:
+      "border-sky-700/80 text-sky-900 dark:border-sky-400/60 dark:text-sky-300",
+  },
+  building: {
+    code: "102",
+    label: "BUILDING",
+    dotClass: "bg-amber-500",
+    badgeClass:
+      "border-amber-800 text-amber-900 dark:border-amber-400/60 dark:text-amber-300",
+  },
+  planned: {
+    code: "202",
+    label: "QUEUED",
+    dotClass: "bg-zinc-400",
+    badgeClass:
+      "border-zinc-600 text-zinc-700 dark:border-zinc-500/70 dark:text-zinc-300",
+  },
+};
+
+function StatusBadge({ status }: { status: ProjectStatus }) {
+  const meta = STATUS_META[status];
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border bg-[var(--color-bg-tertiary)] font-mono text-[11px] font-semibold tabular-nums ${meta.badgeClass}`}
+    >
+      <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full ${meta.dotClass}`} />
+      <span>
+        {meta.code} {meta.label}
+      </span>
+    </span>
+  );
+}
+
 interface ProjectCardProps {
   project: Project;
   isFeatured?: boolean;
@@ -142,6 +190,8 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project, isFeatured = false, index = 0 }: ProjectCardProps) {
+  const isBlueprint = project.status === "building" || project.status === "planned";
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 10 }}
@@ -150,72 +200,122 @@ function ProjectCard({ project, isFeatured = false, index = 0 }: ProjectCardProp
       transition={{ ...REVEAL_TRANSITION, delay: Math.min(index * 0.04, 0.16) }}
       className={isFeatured ? "md:col-span-2" : ""}
     >
-      <SpotlightCard
-        featuredBeam={Boolean(isFeatured)}
-        className="h-full"
-        innerClassName="p-6 flex flex-col justify-between"
-      >
-        <div>
-          <div className="flex items-center justify-between gap-3 mb-3">
-            {isFeatured ? (
+      {isBlueprint ? (
+        <div className="dashed-blueprint-card h-full">
+          <SpotlightCard className="h-full" innerClassName="p-6 flex flex-col justify-between opacity-95">
+            <ProjectCardBody
+              project={project}
+              isFeatured={isFeatured}
+              hideRepoLink={project.status === "planned" && !project.liveUrl}
+            />
+          </SpotlightCard>
+        </div>
+      ) : (
+        <SpotlightCard
+          featuredBeam={Boolean(isFeatured)}
+          className="h-full"
+          innerClassName="p-6 flex flex-col justify-between"
+        >
+          <ProjectCardBody project={project} isFeatured={isFeatured} />
+        </SpotlightCard>
+      )}
+    </motion.article>
+  );
+}
+
+interface ProjectCardBodyProps {
+  project: Project;
+  isFeatured?: boolean;
+  hideRepoLink?: boolean;
+}
+
+function ProjectCardBody({ project, isFeatured = false, hideRepoLink = false }: ProjectCardBodyProps) {
+  return (
+    <>
+      <div>
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <StatusBadge status={project.status} />
+            {isFeatured && (
               <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--color-bg-tertiary)] text-[var(--color-accent)] border border-[var(--color-border)]">
                 Featured
               </span>
-            ) : (
-              <span />
             )}
-            <span className="text-xs font-mono text-[var(--color-text-muted)] uppercase tracking-wider">
-              {project.category}
+          </div>
+          <span className="text-xs font-mono text-[var(--color-text-muted)] uppercase tracking-wider">
+            {project.category}
+          </span>
+        </div>
+
+        <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text-primary)] mb-2">
+          {project.title}
+        </h3>
+
+        <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed mb-5">
+          {project.description}
+        </p>
+
+        {project.id === "mindmate-alzheimer" && (
+          <div className="mb-5">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
+              System flow
+            </div>
+            <div className="bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg px-3 py-2 overflow-x-auto text-[11px] font-mono text-[var(--color-text-secondary)] whitespace-nowrap">
+              <span>ESP32 Sensor → Node.js API (Socket.IO) ⇄ FastAPI (Face Recognition) → MongoDB</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div>
+        {project.status === "planned" && project.stageNote && (
+          <div className="mb-4 text-[11px] font-mono text-[var(--color-text-muted)] tabular-nums">
+            {project.stageNote}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {project.techStack.map((t) => (
+            <span key={t} className="tech-chip">
+              {t}
             </span>
-          </div>
-
-          <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text-primary)] mb-2">
-            {project.title}
-          </h3>
-
-          <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed mb-5">
-            {project.description}
-          </p>
+          ))}
         </div>
 
-        <div>
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.techStack.map((t) => (
-              <span key={t} className="tech-chip">
-                {t}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3 pt-4 border-t border-[var(--color-border)]">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target={project.liveUrl.startsWith("#") ? "_self" : "_blank"}
-                rel={project.liveUrl.startsWith("#") ? undefined : "noopener noreferrer"}
-                aria-label={`Live Demo — ${project.title}`}
-                className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold font-mono transition-colors"
-              >
-                <HairlineText>Live Demo</HairlineText>
-                <ArrowSwapIcon size={12} />
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Source Code — ${project.title}`}
-                className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors"
-              >
-                <FaGithub size={12} role={undefined} aria-hidden="true" />
-                <HairlineText>Source Code</HairlineText>
-                <ArrowSwapIcon size={11} />
-              </a>
-            )}
-          </div>
+        <div className="flex items-center gap-3 pt-4 border-t border-[var(--color-border)]">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target={project.liveUrl.startsWith("#") ? "_self" : "_blank"}
+              rel={project.liveUrl.startsWith("#") ? undefined : "noopener noreferrer"}
+              aria-label={`Live Demo — ${project.title}`}
+              className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold font-mono transition-colors"
+            >
+              <HairlineText>Live Demo</HairlineText>
+              <ArrowSwapIcon size={12} />
+            </a>
+          )}
+          {project.repoUrl && !hideRepoLink && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Source Code — ${project.title}`}
+              className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors"
+            >
+              <FaGithub size={12} role={undefined} aria-hidden="true" />
+              <HairlineText>Source Code</HairlineText>
+              <ArrowSwapIcon size={11} />
+            </a>
+          )}
+          {project.status === "planned" && (
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-semibold font-mono">
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+              <span>Status: Architecture Spec</span>
+            </span>
+          )}
         </div>
-      </SpotlightCard>
-    </motion.article>
+      </div>
+    </>
   );
 }

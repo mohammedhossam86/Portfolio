@@ -73,12 +73,16 @@ export type ProjectCategory =
   | "tool"
   | "other";
 
+export type ProjectStatus = "live" | "shipped" | "building" | "planned";
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   longDescription?: string;
   category: ProjectCategory;
+  status: ProjectStatus; // HTTP-lifecycle inspired delivery status
+  stageNote?: string; // shown for building/planned (blueprint) projects
   techStack: string[]; // e.g. ["Node.js", "Express", "MongoDB"]
   imageUrl: string;
   previewVideoUrl?: string; // short WebM/MP4 loop for hover preview
@@ -219,6 +223,7 @@ export interface AboutData {
   avatarUrl: string;
   bio: string[];
   pills: string[];
+  icpcProfileUrl?: string;
   stats?: {
     label: string;
     value: string;

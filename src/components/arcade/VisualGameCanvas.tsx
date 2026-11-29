@@ -7,6 +7,7 @@ import {
   GameState,
   PathfindingAlgorithm,
   manhattanDistance,
+  findPath,
 } from "./tomJerryEngine";
 import {
   RefreshCw,
@@ -20,6 +21,8 @@ import {
   Bot,
   Cpu,
   Network,
+  Timer,
+  X,
 } from "lucide-react";
 
 const ALGORITHM_LABELS: Record<PathfindingAlgorithm, string> = {
@@ -27,6 +30,16 @@ const ALGORITHM_LABELS: Record<PathfindingAlgorithm, string> = {
   dijkstra: "Dijkstra",
   bfs: "BFS",
 };
+
+const BENCHMARK_ORDER: PathfindingAlgorithm[] = ["astar", "dijkstra", "bfs"];
+
+interface AlgoBenchmark {
+  algorithm: PathfindingAlgorithm;
+  label: string;
+  nodesVisited: number;
+  pathSteps: number;
+  timeMs: number;
+}
 
 export default function VisualGameCanvas() {
   const [level, setLevel] = useState<GameLevel>(0);
@@ -42,6 +55,7 @@ export default function VisualGameCanvas() {
   }, [game]);
 
   const [gameState, setGameState] = useState<GameState>(() => game.getState());
+  const [benchmarks, setBenchmarks] = useState<AlgoBenchmark[] | null>(null);
 
   const resetGame = useCallback(
     (lvl: GameLevel, algo: PathfindingAlgorithm = algorithm) => {
@@ -51,9 +65,37 @@ export default function VisualGameCanvas() {
       setLevel(lvl);
       setAlgorithm(algo);
       setGameState(g.getState());
+      setBenchmarks(null);
     },
     [algorithm]
   );
+
+  const runBenchmarks = useCallback(() => {
+    const g = gameRef.current;
+    if (!g) return;
+    const { ratPos, exitPos, height, width, obstacles, catPos } = g.getState();
+
+    const catKey = `${catPos[0]},${catPos[1]}`;
+    const activeObstacles = [
+      ...obstacles.filter((o) => `${o[0]},${o[1]}` !== catKey),
+      catPos,
+    ];
+
+    const results: AlgoBenchmark[] = BENCHMARK_ORDER.map((algo) => {
+      const t0 = performance.now();
+      const result = findPath(ratPos, exitPos, height, width, activeObstacles, algo);
+      const t1 = performance.now();
+      return {
+        algorithm: algo,
+        label: ALGORITHM_LABELS[algo],
+        nodesVisited: result.nodesExplored,
+        pathSteps: result.path.length,
+        timeMs: Math.max(0.01, Math.round((t1 - t0) * 100) / 100),
+      };
+    });
+
+    setBenchmarks(results);
+  }, []);
 
   const handleAlgorithmChange = (algo: PathfindingAlgorithm) => {
     setAlgorithm(algo);
@@ -275,12 +317,22 @@ export default function VisualGameCanvas() {
               {lastTomPath.length} steps
             </strong>
           </span>
+          <button
+            type="button"
+            onClick={runBenchmarks}
+            aria-label="Benchmark all algorithms on the current grid state"
+            title="Run A*, Dijkstra & BFS on the current grid"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors font-semibold cursor-pointer"
+          >
+            <Timer size={12} aria-hidden="true" />
+            <span>Benchmark All</span>
+          </button>
         </div>
       </div>
 
       {/* Win / Loss Banners */}
       {status === "won" && (
-        <div className="w-full px-5 py-3 bg-emerald-500/15 border-b border-emerald-500/30 text-emerald-700 dark:text-emerald-300 flex items-center justify-between text-xs sm:text-sm font-semibold">
+        <div className="w-full px-5 py-3 bg-emerald-500/15 border-b border-emerald-500/30 text-emerald-800 dark:text-emerald-300 flex items-center justify-between text-xs sm:text-sm font-semibold">
           <span className="flex items-center gap-2">
             <Trophy size={16} aria-hidden="true" />
             Jerry escaped in {moves} moves against {algorithm.toUpperCase()}!
@@ -296,7 +348,7 @@ export default function VisualGameCanvas() {
       )}
 
       {status === "lost" && (
-        <div className="w-full px-5 py-3 bg-rose-500/15 border-b border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-center justify-between text-xs sm:text-sm font-semibold">
+        <div className="w-full px-5 py-3 bg-rose-500/15 border-b border-rose-500/30 text-rose-800 dark:text-rose-300 flex items-center justify-between text-xs sm:text-sm font-semibold">
           <span>Caught! Tom used {algorithm.toUpperCase()} to intercept Jerry.</span>
           <button
             type="button"
@@ -363,6 +415,70 @@ export default function VisualGameCanvas() {
           Move Jerry to the Exit before Tom intercepts him. Tom recomputes routes each turn using {ALGORITHM_LABELS[algorithm]}.
         </p>
       </div>
+
+      {/* Benchmark Comparison Table */}
+      {benchmarks && (
+        <div className="w-full border-t border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-4 sm:px-5 py-3 overflow-x-auto">
+          <div className="flex items-center justify-between gap-3 min-w-[420px] max-w-full">
+            <span className="text-[11px] font-mono font-semibold text-[var(--color-text-secondary)]">
+              benchmark: current grid state
+            </span>
+            <button
+              type="button"
+              onClick={() => setBenchmarks(null)}
+              aria-label="Clear benchmark results"
+              className="p-1 rounded-md border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
+            >
+              <X size={12} aria-hidden="true" />
+            </button>
+          </div>
+          <table className="w-full mt-2 text-left min-w-[420px]">
+            <caption className="sr-only">
+              Pathfinding algorithm benchmark: nodes visited, path steps, and execution time
+            </caption>
+            <thead>
+              <tr className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
+                <th scope="col" className="py-1 pr-4 font-semibold">Algorithm</th>
+                <th scope="col" className="py-1 pr-4 font-semibold text-right">Nodes Visited</th>
+                <th scope="col" className="py-1 pr-4 font-semibold text-right">Path Steps</th>
+                <th scope="col" className="py-1 font-semibold text-right">Time (ms)</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono text-[11px] tabular-nums text-[var(--color-text-secondary)]">
+              {(() => {
+                const bestNodes = Math.min(...benchmarks.map((b) => b.nodesVisited));
+                return benchmarks.map((b) => {
+                  const isBest = b.nodesVisited === bestNodes;
+                  return (
+                    <tr
+                      key={b.algorithm}
+                      className={`border-t border-[var(--color-border)] ${
+                        isBest
+                          ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+                          : ""
+                      }`}
+                    >
+                      <td className="py-1.5 pr-4 font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          {b.label}
+                          {isBest && (
+                            <span className="px-1 py-px rounded bg-emerald-700 text-white dark:bg-emerald-400 dark:text-zinc-950 text-[9px] font-bold">
+                              MOST EFFICIENT
+                            </span>
+                          )}
+                        </span>
+                      </td>
+                      <td className="py-1.5 pr-4 text-right">{b.nodesVisited}</td>
+                      <td className="py-1.5 pr-4 text-right">{b.pathSteps}</td>
+                      <td className="py-1.5 text-right">{b.timeMs.toFixed(2)}</td>
+                    </tr>
+                  );
+                });
+              })()}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {/* Controls & Touch D-Pad */}
       <div className="w-full border-t border-[var(--color-border)] bg-[var(--color-bg-tertiary)] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">

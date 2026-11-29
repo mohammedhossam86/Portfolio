@@ -4,7 +4,7 @@ export const heroData: HeroData = {
   name: "Mohammed Hossam",
   headline: "Backend Engineer & AI Evaluator",
   tagline:
-    "Software engineer building scalable backend services, low-latency APIs, and code evaluation benchmarks for LLMs. GitLab core contributor and 4x ECPC contestant.",
+    "Software engineer building scalable backend services, low-latency APIs, and code evaluation benchmarks for LLMs. GitLab core contributor and 4× ECPC contestant.",
   roles: [
     "Backend Engineer",
     "AI & RLHF Code Evaluator",

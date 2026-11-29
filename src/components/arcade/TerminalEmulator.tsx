@@ -202,7 +202,7 @@ export default function TerminalEmulator() {
               onClick={() => resetGame(0)}
               className={`px-2.5 py-0.5 rounded-md transition-colors ${
                 level === 0
-                  ? "bg-emerald-500 text-white dark:bg-emerald-500/20 dark:text-emerald-400 font-bold shadow-xs"
+                  ? "bg-emerald-700 text-white dark:bg-emerald-500/20 dark:text-emerald-400 font-bold shadow-xs"
                   : "text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
@@ -212,7 +212,7 @@ export default function TerminalEmulator() {
               onClick={() => resetGame(1)}
               className={`px-2.5 py-0.5 rounded-md transition-colors ${
                 level === 1
-                  ? "bg-amber-500 text-white dark:bg-amber-500/20 dark:text-amber-400 font-bold shadow-xs"
+                  ? "bg-amber-700 text-white dark:bg-amber-500/20 dark:text-amber-400 font-bold shadow-xs"
                   : "text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
@@ -222,7 +222,7 @@ export default function TerminalEmulator() {
               onClick={() => resetGame(2)}
               className={`px-2.5 py-0.5 rounded-md transition-colors ${
                 level === 2
-                  ? "bg-rose-500 text-white dark:bg-rose-500/20 dark:text-rose-400 font-bold shadow-xs"
+                  ? "bg-rose-700 text-white dark:bg-rose-500/20 dark:text-rose-400 font-bold shadow-xs"
                   : "text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"
               }`}
             >
@@ -262,7 +262,7 @@ export default function TerminalEmulator() {
           </span>
           <span className="hidden sm:inline text-stone-300 dark:text-slate-600">|</span>
           <span className="hidden sm:inline">
-            Nodes Checked: <strong className="text-amber-600 dark:text-cyan-400">{gameState.nodesExplored}</strong>
+            Nodes Checked: <strong className="text-amber-700 dark:text-cyan-400">{gameState.nodesExplored}</strong>
           </span>
         </div>
 
@@ -301,7 +301,7 @@ export default function TerminalEmulator() {
             }}
             className={`px-2 py-0.5 rounded transition-colors ${
               gameState.algorithm === "bfs"
-                ? "bg-emerald-600 text-white dark:bg-emerald-500/20 dark:text-emerald-300 font-bold"
+                ? "bg-emerald-700 text-white dark:bg-emerald-500/20 dark:text-emerald-300 font-bold"
                 : "text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white"
             }`}
           >
@@ -311,17 +311,17 @@ export default function TerminalEmulator() {
 
         <div className="flex items-center gap-2">
           {status === "won" && (
-            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 dark:text-emerald-400 font-bold">
               🎉 JERRY ESCAPED!
             </span>
           )}
           {status === "lost" && (
-            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-400 font-bold">
+            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-800 dark:text-rose-400 font-bold">
               💥 TOM CAUGHT JERRY!
             </span>
           )}
           {status === "playing" && (
-            <span className="px-2 py-0.5 rounded bg-orange-500/10 text-orange-600 dark:bg-cyan-500/10 dark:text-cyan-400 font-semibold">
+            <span className="px-2 py-0.5 rounded bg-orange-500/10 text-[#9a3412] dark:bg-cyan-500/10 dark:text-cyan-400 font-semibold">
               ⚡ {gameState.algorithm.toUpperCase()} PATHFINDING ACTIVE
             </span>
           )}
@@ -369,7 +369,7 @@ export default function TerminalEmulator() {
         </div>
 
         {/* Legend */}
-        <p className="mt-4 text-xs text-stone-500 dark:text-slate-400 text-center max-w-md">
+        <p className="mt-4 text-xs text-stone-600 dark:text-slate-400 text-center max-w-md">
           Jerry (🐭) must escape to Exit (🚪) before Tom (🐱) catches him. Tom calculates routes in real-time via {gameState.algorithm.toUpperCase()}.
         </p>
 

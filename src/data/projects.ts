@@ -11,6 +11,7 @@ export const projects: Project[] = [
     description:
       "Full-stack graduation platform linking a Node.js REST API with an AI face recognition service (RetinaFace + ResNet50) and ESP32 hardware for real-time patient tracking and caregiver alerts.",
     category: "graduation",
+    status: "live",
     techStack: [
       "Node.js",
       "TypeScript",
@@ -33,6 +34,7 @@ export const projects: Project[] = [
     description:
       "Production-grade backend system with a 3-tier Role-Based Access Control (RBAC) architecture, complete order lifecycle management, and strict server-side price validation.",
     category: "backend",
+    status: "shipped",
     techStack: [
       "Node.js",
       "Express",
@@ -51,8 +53,10 @@ export const projects: Project[] = [
     id: "codesync",
     title: "CodeSync — Real-Time Collaborative Workspace",
     description:
-      "Real-time collaborative developer platform featuring bidirectional WebSockets communication, live document sync, and Joi payload validation.",
+      "In-design real-time collaborative developer workspace: bidirectional WebSockets communication, live document sync, and Joi payload validation over a documented Socket.IO event protocol.",
     category: "backend",
+    status: "planned",
+    stageNote: "stage: architecture & websocket protocol spec",
     techStack: [
       "TypeScript",
       "Node.js",
@@ -72,6 +76,7 @@ export const projects: Project[] = [
     description:
       "Interactive 2D game comparing BFS, Dijkstra, and A* search algorithms in real-time. Features dynamic obstacle generation, step-by-step path visualizer, and playable browser CLI terminal.",
     category: "game",
+    status: "live",
     techStack: ["Python", "Algorithms", "A* Search", "Dijkstra", "BFS", "TypeScript"],
     imageUrl: "/images/projects/tom-jerry.png",
     repoUrl: "https://github.com/mohammedhossam86/Tom-Jerry",
@@ -85,6 +90,7 @@ export const projects: Project[] = [
     description:
       "Full-stack content publishing platform with role-based admin authentication, real-time article search, and complete CRUD editorial workflows.",
     category: "backend",
+    status: "shipped",
     techStack: [
       "Node.js",
       "Express",
@@ -106,6 +112,7 @@ export const projects: Project[] = [
     description:
       "Scalable URL shortening microservice featuring instant 302 redirects, click analytics tracking, and a clean MVC architecture with MongoDB.",
     category: "backend",
+    status: "shipped",
     techStack: ["Node.js", "Express", "MongoDB", "EJS", "MVC"],
     imageUrl: "/images/projects/url-shortener.png",
     repoUrl: "https://github.com/mohammedhossam86/Url-Shourtner",

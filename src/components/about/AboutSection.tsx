@@ -6,7 +6,7 @@ import { aboutData } from "@/data/about";
 import { DiscoveryAcademyIcon } from "@/components/ui/BrandIcons";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
-import { User, MapPin, Mail } from "lucide-react";
+import { User, MapPin, Mail, Trophy } from "lucide-react";
 
 export default function AboutSection() {
   return (
@@ -26,7 +26,7 @@ export default function AboutSection() {
             label="About"
             icon={User}
             title="Software & Backend Engineer"
-            description="Focused on reliable backend services, clean data models, and algorithmic problem solving."
+            description="Backend software engineer focused on reliable APIs, real-time systems, and algorithmic problem solving."
           />
         </motion.div>
 
@@ -98,6 +98,17 @@ export default function AboutSection() {
                 Highlights
               </h3>
               <div className="flex flex-wrap gap-2">
+                {aboutData.icpcProfileUrl && (
+                  <a
+                    href={aboutData.icpcProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-accent)] hover:border-[var(--color-border-hover)] transition-colors"
+                  >
+                    <Trophy size={14} aria-hidden="true" />
+                    <span>ICPC Profile — 4× ECPC</span>
+                  </a>
+                )}
                 {aboutData.pills.map((pill, idx) => {
                   const isDiscovery = pill.includes("Discovery Academy");
 

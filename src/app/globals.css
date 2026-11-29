@@ -20,8 +20,8 @@
   --color-bg-tertiary: #18181b;    /* zinc-900 elevated chips/surfaces */
 
   --color-text-primary: #f4f4f5;   /* zinc-100 */
-  --color-text-secondary: #a1a1aa; /* zinc-400 */
-  --color-text-muted: #9ca3af;     /* gray-400 (>= 6.5:1 on #121215) */
+  --color-text-secondary: #d4d4d8; /* zinc-300 */
+  --color-text-muted: #a1a1aa;     /* zinc-400 (>= 7.0:1 on #18181b and #121215) */
 
   --color-border: rgba(39, 39, 42, 0.8); /* zinc-800/80 */
   --color-border-hover: #52525b;         /* zinc-600 */
@@ -56,9 +56,9 @@ html.light {
   --color-border: #e7e5e4;         /* stone-200 */
   --color-border-hover: #d6d3d1;   /* stone-300 */
 
-  --color-accent: #c2410c;         /* orange-700 (>= 5.1:1 on white/stone-50) */
+  --color-accent: #b03a0b;         /* dark rust-orange (>= 5.0:1 across white/stone-100/tinted badges) */
   --color-accent-solid: #c2410c;   /* orange-700 (WCAG AA with white text) */
-  --color-primary: #c2410c;
+  --color-primary: #b03a0b;
   --color-primary-light: #c2410c;
 
   --color-dot-grid: rgba(28, 25, 23, 0.11);
@@ -191,6 +191,35 @@ body {
   .spotlight-card::before {
     display: none;
   }
+}
+
+/* Career Tree canvas: subtle dot-grid like the hero, no mask (full-bleed panel) */
+.tree-canvas {
+  background-image: radial-gradient(var(--color-dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Tree node keyboard focus ring (pure stroke — nothing reflowed) */
+.tree-node:focus-visible .tree-node-ring {
+  stroke: var(--color-accent);
+}
+
+.tree-node:focus-visible {
+  outline: none;
+}
+
+/* Blueprint / early-stage project cards: dashed spec border + soft weight */
+.dashed-blueprint-card {
+  border: 1.5px dashed var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.dashed-blueprint-card .spotlight-card {
+  border-color: transparent;
+}
+
+.dashed-blueprint-card .spotlight-card:hover {
+  border-color: transparent;
 }
 
 /* GPU-composited border beam (strictly transform-only, no @property animation) */

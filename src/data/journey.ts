@@ -15,11 +15,11 @@ export const journeyMilestones: JourneyMilestone[] = [
   {
     id: "ai-trainer",
     date: "2023-02 - Present",
-    title: "AI Trainer & Code Evaluator — Outlier & Alignerr",
+    title: "AI Code Evaluator — Scale AI & Outlier",
     description:
-      "Design and benchmark complex algorithmic tasks in Python and C++ for LLM training and RLHF. Audit generated code for edge-case correctness, complexity, and reasoning accuracy.",
+      "Remote software engineering & AI code evaluation work: design and benchmark complex algorithmic tasks in Python and C++ for LLM training and RLHF, and audit generated code for edge-case correctness, complexity, and reasoning accuracy.",
     category: "work",
-    tags: ["Outlier", "Alignerr", "RLHF", "Code Evaluation"],
+    tags: ["Scale AI", "Outlier", "RLHF", "Code Evaluation"],
   },
   {
     id: "ecpc-qual-2023",

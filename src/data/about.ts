@@ -3,20 +3,19 @@ import { AboutData } from "@/types";
 export const aboutData: AboutData = {
   name: "Mohammed Hossam",
   title: "Backend & AI Software Engineer",
-  location: "Cairo, Egypt",
+  location: "Port Said, Egypt",
   avatarUrl: "/images/profile.jpg",
   bio: [
-    "I am a Computer Science graduate (Class of 2026) focused on backend engineering, distributed systems, and algorithmic problem solving. My core work centers on Node.js, TypeScript, Python, and C++ services designed for reliability and clean API contracts.",
-    "Since early 2023, I have worked as a freelance AI Trainer and Code Evaluator with Outlier and Alignerr—authoring algorithmic benchmarks in Python and C++, auditing code-generation edge cases, and evaluating model reasoning.",
-    "Outside client work, I have authored 37+ merge requests to GitLab's core repository (gitlab-org/gitlab) and teach algorithms and robotics at Discovery Academy, where I coached student teams to 3rd Place in the Champions Coach Code Challenge.",
+    "I'm a Computer Science graduate (Suez Canal University '26) based in Port Said, Egypt, focused on Backend Software Engineering. Rooted in competitive programming (C++, 4× ECPC), I build reliable APIs and real-time systems with Node.js, TypeScript, Python, FastAPI, MongoDB, SQL, and Docker—backed by 37+ GitLab core MRs and remote software engineering & AI code evaluation work with Scale AI and Outlier.",
+    "Outside building backend systems, I teach programming, problem solving, and robotics at Discovery Academy. I'm currently looking for a full-time Backend Software Engineering role where strong CS fundamentals, clean system design, and real ownership matter.",
   ],
   pills: [
-    "Backend & Distributed Systems",
-    "Computer Science Graduate (Class of 2026)",
-    "Outlier & Alignerr AI Evaluator",
+    "Backend & Real-Time Systems",
+    "CS Graduate (Suez Canal University '26)",
+    "Scale AI & Outlier — AI Code Evaluation",
     "GitLab Core Contributor (37+ MRs)",
-    "4x ECPC Contestant",
     "STEM & Robotics Instructor — Discovery Academy",
     "2,500+ Problems Solved",
   ],
+  icpcProfileUrl: "https://icpc.global/ICPCID/8UMT8IX522S6",
 };

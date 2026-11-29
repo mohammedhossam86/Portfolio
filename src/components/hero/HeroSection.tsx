@@ -312,7 +312,7 @@ function DeveloperTerminalCard() {
             <div className="pl-4">
               <span className="text-[var(--color-accent)]">&quot;ecpc&quot;</span>
               <span className="text-[var(--color-text-muted)]">: </span>
-              <span className="text-[var(--color-text-primary)]">&quot;4x contestant&quot;</span>,
+              <span className="text-[var(--color-text-primary)]">&quot;4× contestant&quot;</span>,
             </div>
             <div className="pl-4">
               <span className="text-[var(--color-accent)]">&quot;education&quot;</span>
@@ -322,7 +322,7 @@ function DeveloperTerminalCard() {
             <div className="pl-4">
               <span className="text-[var(--color-accent)]">&quot;location&quot;</span>
               <span className="text-[var(--color-text-muted)]">: </span>
-              <span className="text-[var(--color-text-primary)]">&quot;Cairo, Egypt&quot;</span>
+              <span className="text-[var(--color-text-primary)]">&quot;Port Said, Egypt&quot;</span>
             </div>
             <div className="text-[var(--color-text-muted)]">{"}"}</div>
           </div>
@@ -344,7 +344,7 @@ function DeveloperTerminalCard() {
               <span className="text-[var(--color-accent)]">languages</span>
               <span className="text-[var(--color-text-muted)]">: </span>
               <span className="text-[var(--color-text-primary)]">
-                [&quot;TypeScript&quot;, &quot;Go&quot;, &quot;Ruby&quot;, &quot;C++&quot;]
+                [&quot;TypeScript&quot;, &quot;JavaScript&quot;, &quot;Python&quot;, &quot;C++&quot;]
               </span>
               ,
             </div>
@@ -352,7 +352,7 @@ function DeveloperTerminalCard() {
               <span className="text-[var(--color-accent)]">backend</span>
               <span className="text-[var(--color-text-muted)]">: </span>
               <span className="text-[var(--color-text-primary)]">
-                [&quot;NestJS&quot;, &quot;Rails&quot;, &quot;PostgreSQL&quot;, &quot;Redis&quot;]
+                [&quot;Node.js&quot;, &quot;Express&quot;, &quot;FastAPI&quot;, &quot;MongoDB&quot;, &quot;SQL&quot;, &quot;Socket.IO&quot;, &quot;Docker&quot;]
               </span>
               ,
             </div>
@@ -391,7 +391,7 @@ function DeveloperTerminalCard() {
                   gitlab-org/gitlab — 37+ core MRs
                 </div>
                 <div className="text-[11px] text-[var(--color-text-muted)]">
-                  Backend Ruby services, Vue UI, GraphQL &amp; specs
+                  Vue UI standards, ESLint rules, CI configuration &amp; docs
                 </div>
               </div>
             </li>
@@ -414,7 +414,7 @@ function DeveloperTerminalCard() {
               </span>
               <div>
                 <div className="text-[var(--color-text-primary)] font-semibold">
-                  ecpc-finals — 4x Regional Finalist
+                  ecpc-finals — 4× Regional Finalist
                 </div>
                 <div className="text-[11px] text-[var(--color-text-muted)]">
                   2,500+ algorithmic problems solved · 200+ mentored
@@ -454,7 +454,7 @@ export default function HeroSection() {
           {/* Left Column: Crisp Typography & CTAs (Immediate opacity: 1 for LCP) */}
           <div className="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6">
             <p className="font-mono text-xs sm:text-sm tracking-wide text-[var(--color-text-muted)]">
-              Software Engineer · Cairo, Egypt
+               Software Engineer · Port Said, Egypt
             </p>
 
             <KineticHeroName name={name} />
