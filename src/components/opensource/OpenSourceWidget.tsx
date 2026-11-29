@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 import { GitLabMergeRequest } from "@/types";
 import { fallbackGitLabMRs } from "@/data/opensource";
 import { formatDate, stripMarkdown } from "@/lib/utils";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   GitMerge,
   CheckCircle2,
   XCircle,
-  ExternalLink,
+  ArrowUpRight,
   ShieldCheck,
   ChevronDown,
   ChevronUp,
@@ -65,7 +66,7 @@ export default function OpenSourceWidget() {
   return (
     <section
       id="opensource"
-      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+      className="relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <motion.div
@@ -75,28 +76,28 @@ export default function OpenSourceWidget() {
           transition={REVEAL_TRANSITION}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
         >
-          <div className="max-w-xl min-w-0">
-            <div className="section-label">
-              <FaGitlab size={13} role={undefined} aria-hidden="true" />
-              <span>Open Source</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-              GitLab Contributions
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2">
-              Merge requests authored for GitLab&apos;s core repository (
-              <code className="font-mono text-xs text-[var(--color-accent)]">
-                gitlab-org/gitlab
-              </code>
-              ), synced via the GitLab API.
-            </p>
-          </div>
+          <SectionHeader
+            index="05"
+            label="Open Source"
+            icon={FaGitlab}
+            title="GitLab Contributions"
+            description={
+              <>
+                Merge requests authored for GitLab&apos;s core repository (
+                <code className="font-mono text-xs text-[var(--color-accent)]">
+                  gitlab-org/gitlab
+                </code>
+                ), synced via the GitLab API.
+              </>
+            }
+            className="mb-0"
+          />
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setIsSectionCollapsed((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-xs font-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-xs font-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
             >
               <span>{isSectionCollapsed ? "Expand MRs" : "Collapse MRs"}</span>
               {isSectionCollapsed ? (
@@ -110,11 +111,16 @@ export default function OpenSourceWidget() {
               href="https://gitlab.com/mohammedhossam86"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors font-mono font-semibold text-xs"
+              aria-label="GitLab Profile"
+              className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors font-mono font-semibold text-xs"
             >
               <FaGitlab size={14} role={undefined} aria-hidden="true" className="text-[#C2410C] dark:text-orange-400" />
-              <span>GitLab Profile ({mrs.length} MRs)</span>
-              <ExternalLink size={12} aria-hidden="true" />
+              <span>GitLab Profile</span>
+              <ArrowUpRight
+                size={12}
+                aria-hidden="true"
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
             </a>
           </div>
         </motion.div>
@@ -278,7 +284,8 @@ export default function OpenSourceWidget() {
                       <button
                         type="button"
                         onClick={() => toggleMrDetails(mr.id)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-xs font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
+                        aria-expanded={isCardExpanded}
+                        className="px-2.5 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-xs font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
                       >
                         {isCardExpanded ? "Less" : "Details"}
                       </button>
@@ -287,10 +294,15 @@ export default function OpenSourceWidget() {
                         href={mr.webUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-xs font-mono text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
+                        aria-label={`View MR !${mr.iid || mr.id} — ${mr.title}`}
+                        className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-xs font-mono text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
                       >
                         <span>View MR</span>
-                        <ExternalLink size={11} aria-hidden="true" />
+                        <ArrowUpRight
+                          size={11}
+                          aria-hidden="true"
+                          className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        />
                       </a>
                     </div>
                   </div>

@@ -2,8 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, Terminal } from "lucide-react";
 import { heroData } from "@/data/hero";
+import { NumberTicker } from "@/components/ui/NumberTicker";
+import { useCommandPalette } from "@/components/providers/MotionProvider";
+
+type TerminalTab = "profile" | "stack" | "gitlog";
+
+const TERMINAL_TABS: { id: TerminalTab; label: string }[] = [
+  { id: "profile", label: "profile.json" },
+  { id: "stack", label: "stack.ts" },
+  { id: "gitlog", label: "git log" },
+];
 
 function RoleRotator({ roles }: { roles: string[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -41,62 +51,290 @@ function RoleRotator({ roles }: { roles: string[] }) {
   );
 }
 
+function DeveloperTerminalCard() {
+  const [activeTab, setActiveTab] = useState<TerminalTab>("profile");
+  const { open: openCommandPalette } = useCommandPalette();
+
+  return (
+    <div className="surface-card overflow-hidden">
+      {/* Terminal Top Bar */}
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-bg-tertiary)]">
+        <div className="flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)]">
+          <Terminal
+            size={13}
+            aria-hidden="true"
+            className="text-[var(--color-accent)]"
+          />
+          <span>~/mohammed-hossam</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          aria-label="Open command palette"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[11px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">⌘K</span>
+        </button>
+      </div>
+
+      {/* File Switcher Tabs */}
+      <div
+        role="tablist"
+        aria-label="Developer inspector files"
+        className="flex border-b border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 pt-1.5 gap-1 overflow-x-auto"
+      >
+        {TERMINAL_TABS.map((tab) => {
+          const isSelected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              id={`hero-tab-${tab.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              aria-controls={`hero-panel-${tab.id}`}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 py-1.5 font-mono text-xs rounded-t-md border border-b-0 transition-colors cursor-pointer shrink-0 ${
+                isSelected
+                  ? "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] border-[var(--color-border)] font-semibold"
+                  : "bg-transparent text-[var(--color-text-muted)] border-transparent hover:text-[var(--color-text-primary)]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Terminal Body */}
+      <div className="p-4 sm:p-5 min-h-[228px] font-mono text-xs sm:text-[13px] leading-relaxed bg-[var(--color-bg-secondary)]">
+        {activeTab === "profile" && (
+          <div
+            id="hero-panel-profile"
+            role="tabpanel"
+            aria-labelledby="hero-tab-profile"
+            className="space-y-1.5 text-[var(--color-text-secondary)]"
+          >
+            <div className="text-[var(--color-text-muted)]">{"{"}</div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;role&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                &quot;Backend &amp; AI Engineer&quot;
+              </span>
+              ,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;focus&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                [&quot;APIs&quot;, &quot;Distributed Systems&quot;, &quot;LLM Eval&quot;]
+              </span>
+              ,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;gitlab_mrs&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">&quot;37+&quot;</span>,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;ecpc&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">&quot;4x contestant&quot;</span>,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;education&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">&quot;CS Graduate &apos;26&quot;</span>,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">&quot;location&quot;</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">&quot;Cairo, Egypt&quot;</span>
+            </div>
+            <div className="text-[var(--color-text-muted)]">{"}"}</div>
+          </div>
+        )}
+
+        {activeTab === "stack" && (
+          <div
+            id="hero-panel-stack"
+            role="tabpanel"
+            aria-labelledby="hero-tab-stack"
+            className="space-y-1.5 text-[var(--color-text-secondary)]"
+          >
+            <div>
+              <span className="text-[var(--color-accent)]">export const</span>{" "}
+              <span className="text-[var(--color-text-primary)]">stack</span>{" "}
+              <span className="text-[var(--color-text-muted)]">= {"{"}</span>
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">languages</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                [&quot;TypeScript&quot;, &quot;Go&quot;, &quot;Ruby&quot;, &quot;C++&quot;]
+              </span>
+              ,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">backend</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                [&quot;NestJS&quot;, &quot;Rails&quot;, &quot;PostgreSQL&quot;, &quot;Redis&quot;]
+              </span>
+              ,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">frontend</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                [&quot;Next.js&quot;, &quot;React&quot;, &quot;Tailwind&quot;]
+              </span>
+              ,
+            </div>
+            <div className="pl-4">
+              <span className="text-[var(--color-accent)]">infra</span>
+              <span className="text-[var(--color-text-muted)]">: </span>
+              <span className="text-[var(--color-text-primary)]">
+                [&quot;Docker&quot;, &quot;Linux&quot;, &quot;GitLab CI&quot;]
+              </span>
+            </div>
+            <div className="text-[var(--color-text-muted)]">{"} as const;"}</div>
+          </div>
+        )}
+
+        {activeTab === "gitlog" && (
+          <ul
+            id="hero-panel-gitlog"
+            role="tabpanel"
+            aria-labelledby="hero-tab-gitlog"
+            className="space-y-2.5 text-[var(--color-text-secondary)]"
+          >
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="text-[var(--color-accent)] font-bold">
+                *
+              </span>
+              <div>
+                <div className="text-[var(--color-text-primary)] font-semibold">
+                  gitlab-org/gitlab — 37+ core MRs
+                </div>
+                <div className="text-[11px] text-[var(--color-text-muted)]">
+                  Backend Ruby services, Vue UI, GraphQL &amp; specs
+                </div>
+              </div>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="text-[var(--color-accent)] font-bold">
+                *
+              </span>
+              <div>
+                <div className="text-[var(--color-text-primary)] font-semibold">
+                  mindmate — Graduation flagship
+                </div>
+                <div className="text-[11px] text-[var(--color-text-muted)]">
+                  Multimodal Alzheimer&apos;s assistant · RAG &amp; telemetry
+                </div>
+              </div>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span aria-hidden="true" className="text-[var(--color-accent)] font-bold">
+                *
+              </span>
+              <div>
+                <div className="text-[var(--color-text-primary)] font-semibold">
+                  ecpc-finals — 4x Regional Finalist
+                </div>
+                <div className="text-[11px] text-[var(--color-text-muted)]">
+                  2,500+ algorithmic problems solved · 200+ mentored
+                </div>
+              </div>
+            </li>
+          </ul>
+        )}
+      </div>
+
+      {/* Terminal Footer Bar */}
+      <div className="px-4 py-2 border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] flex items-center justify-between text-[11px] font-mono text-[var(--color-text-muted)]">
+        <span>branch: main</span>
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          className="hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+        >
+          Quick jump (Ctrl+K)
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const { name, tagline, roles, stats, resumeUrl } = heroData;
 
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-[var(--color-border)]"
+      className="hero-dot-grid relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-[var(--color-border)]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-start gap-5 sm:gap-6">
-        <p className="font-mono text-xs sm:text-sm tracking-wide text-[var(--color-text-muted)]">
-          Software Engineer · Cairo, Egypt
-        </p>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Crisp Typography & CTAs (Immediate opacity: 1 for LCP) */}
+          <div className="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6">
+            <p className="font-mono text-xs sm:text-sm tracking-wide text-[var(--color-text-muted)]">
+              Software Engineer · Cairo, Egypt
+            </p>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[var(--color-text-primary)] leading-[1.08]">
-          {name}
-        </h1>
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[var(--color-text-primary)] leading-[1.08]">
+              {name}
+            </h1>
 
-        <RoleRotator roles={roles} />
+            <RoleRotator roles={roles} />
 
-        <p className="max-w-2xl text-[var(--color-text-secondary)] text-base sm:text-lg leading-relaxed">
-          {tagline}
-        </p>
+            <p className="max-w-xl text-[var(--color-text-secondary)] text-base sm:text-lg leading-relaxed">
+              {tagline}
+            </p>
 
-        {/* CTA Row */}
-        <div className="flex flex-col sm:flex-row gap-3 pt-1 w-full sm:w-auto">
-          <a
-            href="#projects"
-            className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
-          >
-            View Projects
-            <ArrowRight
-              size={15}
-              aria-hidden="true"
-              className="group-hover:translate-x-0.5 transition-transform"
-            />
-          </a>
+            <div className="flex flex-col sm:flex-row gap-3 pt-1 w-full sm:w-auto">
+              <a
+                href="#projects"
+                className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+              >
+                View Projects
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="group-hover:translate-x-0.5 transition-transform"
+                />
+              </a>
 
-          <a
-            href={resumeUrl}
-            download="Mohammed_Hossam_CV.pdf"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
-          >
-            <Download size={15} aria-hidden="true" />
-            Download CV
-          </a>
+              <a
+                href={resumeUrl}
+                download="Mohammed_Hossam_CV.pdf"
+                aria-label="Download CV"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
+              >
+                <Download size={15} aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Developer Status Terminal */}
+          <div className="lg:col-span-5 w-full">
+            <DeveloperTerminalCard />
+          </div>
         </div>
 
-        {/* Single Concise Metrics Row */}
-        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full pt-8 mt-4 border-t border-[var(--color-border)]">
+        {/* Full-Width Metrics Row with SSR Value + NumberTicker */}
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full pt-8 mt-10 sm:mt-12 border-t border-[var(--color-border)]">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-1">
               <dt className="text-xs font-mono text-[var(--color-text-muted)]">
                 {stat.label}
               </dt>
               <dd className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-[var(--color-text-primary)]">
-                {stat.value}
+                <NumberTicker value={stat.value} />
               </dd>
             </div>
           ))}

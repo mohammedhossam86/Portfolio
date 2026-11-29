@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   Mail,
@@ -27,7 +28,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-16 sm:py-24"
+      className="section-alt !border-b-0 relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -35,18 +36,15 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="max-w-2xl mx-auto text-center mb-10 sm:mb-12"
         >
-          <div className="section-label justify-center">
-            <Mail size={13} aria-hidden="true" />
-            <span>Contact</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-            Get in Touch
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2.5">
-            Open to backend engineering, distributed systems, and AI code evaluation roles. Reach out directly by email or connect via LinkedIn and GitHub.
-          </p>
+          <SectionHeader
+            index="08"
+            label="Contact"
+            icon={Mail}
+            title="Get in Touch"
+            description="Open to backend engineering, distributed systems, and AI code evaluation roles. Reach out directly by email or connect via LinkedIn and GitHub."
+            centered
+          />
         </motion.div>
 
         <motion.div
@@ -80,7 +78,7 @@ export default function ContactSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors border border-[var(--color-border)]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors border border-[var(--color-border)] cursor-pointer"
             >
               {copied ? (
                 <>
@@ -100,6 +98,7 @@ export default function ContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
             <a
               href={`mailto:${email}?subject=Engineering%20Inquiry`}
+              aria-label="Send Email"
               className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs sm:text-sm font-mono transition-colors"
             >
               <Send size={14} aria-hidden="true" />
@@ -108,6 +107,7 @@ export default function ContactSection() {
             <a
               href="/cv.pdf"
               download="Mohammed_Hossam_CV.pdf"
+              aria-label="Download CV"
               className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] font-semibold text-xs sm:text-sm font-mono transition-colors"
             >
               <Download size={14} aria-hidden="true" />
@@ -121,37 +121,41 @@ export default function ContactSection() {
               href="https://www.linkedin.com/in/mohammed-hossam-6705a1302/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
               className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
             >
               <FaLinkedinIn size={13} role={undefined} aria-hidden="true" />
-              LinkedIn
+              <span>LinkedIn</span>
             </a>
             <a
               href="https://github.com/mohammedhossam86"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub Profile"
               className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
             >
               <FaGithub size={13} role={undefined} aria-hidden="true" />
-              GitHub
+              <span>GitHub</span>
             </a>
             <a
               href="https://gitlab.com/mohammedhossam86"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitLab Profile"
               className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
             >
               <FaGitlab size={13} role={undefined} aria-hidden="true" />
-              GitLab
+              <span>GitLab</span>
             </a>
             <a
               href="https://leetcode.com/u/mohammedhossam86/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
               className="inline-flex items-center gap-1.5 hover:text-[var(--color-text-primary)] transition-colors"
             >
               <SiLeetcode size={13} role={undefined} aria-hidden="true" />
-              LeetCode
+              <span>LeetCode</span>
             </a>
           </div>
         </motion.div>

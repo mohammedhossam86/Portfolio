@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { journeyMilestones } from "@/data/journey";
 import { JourneyMilestone } from "@/types";
 import { DiscoveryAcademyIcon } from "@/components/ui/BrandIcons";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   Compass,
@@ -130,7 +132,7 @@ export default function JourneyTimeline() {
   return (
     <section
       id="journey"
-      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+      className="relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
         <motion.div
@@ -140,18 +142,14 @@ export default function JourneyTimeline() {
           transition={REVEAL_TRANSITION}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
-          <div className="max-w-2xl">
-            <div className="section-label">
-              <Compass size={13} aria-hidden="true" />
-              <span>Experience &amp; Milestones</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-              Experience &amp; Timeline
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2">
-              Work history, competitive programming milestones, and education. Switch to the interactive Rover view to browse milestones along a timeline.
-            </p>
-          </div>
+          <SectionHeader
+            index="03"
+            label="Experience & Milestones"
+            icon={Compass}
+            title="Experience & Timeline"
+            description="Work history, competitive programming milestones, and education. Switch to the interactive Rover view to browse milestones along a timeline."
+            className="mb-0"
+          />
 
           {/* View Mode Switcher */}
           <div className="inline-flex items-center gap-1 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] p-1 rounded-xl self-start md:self-auto">
@@ -233,88 +231,97 @@ export default function JourneyTimeline() {
         </div>
       ) : (
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div
+            className={`grid grid-cols-1 gap-5 ${
+              filteredMilestones.length <= 2
+                ? "md:grid-cols-2"
+                : "md:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
             {filteredMilestones.map((m, mIdx) => {
               const isAiTrainer = m.id === "ai-trainer";
               const isDiscovery = m.id === "discovery-academy";
-              const hasPhotos = Boolean(m.imageUrl);
 
               return (
-                <motion.div
+                <motion.article
                   key={m.id}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={REVEAL_VIEWPORT}
                   transition={{ ...REVEAL_TRANSITION, delay: Math.min(mIdx * 0.04, 0.16) }}
-                  onClick={() => {
-                    if (hasPhotos) openModal(m);
-                  }}
-                  className={`surface-card p-5 sm:p-6 flex flex-col justify-between ${
-                    hasPhotos ? "cursor-pointer" : ""
-                  }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="p-2 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] shrink-0">
-                          {getCategoryIcon(m.category)}
-                        </span>
-                        {isAiTrainer && (
-                          <span className="px-2 py-1 rounded-md bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[11px] font-mono font-medium text-[var(--color-text-secondary)] truncate">
-                            Outlier &amp; Alignerr
+                  <SpotlightCard
+                    className="h-full"
+                    innerClassName="p-5 sm:p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-4">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="p-2 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] shrink-0">
+                            {getCategoryIcon(m.category)}
                           </span>
-                        )}
-                        {isDiscovery && (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[11px] font-mono font-medium text-[var(--color-text-secondary)]">
-                            <DiscoveryAcademyIcon className="w-4 h-4" variant="round" />
-                            <span>Discovery</span>
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs font-mono font-semibold text-[var(--color-accent)] shrink-0">
-                        {m.date}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-[var(--color-text-primary)] mb-2">
-                      {m.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed line-clamp-3 mb-4">
-                      {m.description}
-                    </p>
-                  </div>
-
-                  {m.imageUrl ? (
-                    <div className="relative w-full h-40 rounded-lg overflow-hidden border border-[var(--color-border)] mt-2 bg-zinc-900/40 flex items-center justify-center">
-                      <Image
-                        src={m.imageUrl}
-                        alt={m.title}
-                        fill
-                        sizes="(max-width: 768px) 90vw, 380px"
-                        className={
-                          isDiscovery
-                            ? "object-contain p-3 bg-white"
-                            : "object-cover"
-                        }
-                      />
-                      {m.images && m.images.length > 1 && (
-                        <div className="absolute bottom-2 right-2 px-2 py-1 rounded-md bg-black/80 text-[11px] font-mono text-white flex items-center gap-1.5 border border-white/15">
-                          <Images size={12} aria-hidden="true" />
-                          <span>{m.images.length} photos</span>
+                          {isAiTrainer && (
+                            <span className="px-2 py-1 rounded-md bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[11px] font-mono font-medium text-[var(--color-text-secondary)] truncate">
+                              Outlier &amp; Alignerr
+                            </span>
+                          )}
+                          {isDiscovery && (
+                            <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-[11px] font-mono font-medium text-[var(--color-text-secondary)]">
+                              <DiscoveryAcademyIcon className="w-4 h-4" variant="round" />
+                              <span>Discovery</span>
+                            </span>
+                          )}
                         </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      {m.tags?.map((t, idx) => (
-                        <span key={idx} className="tech-chip">
-                          {t}
+                        <span className="text-xs font-mono font-semibold text-[var(--color-accent)] shrink-0">
+                          {m.date}
                         </span>
-                      ))}
+                      </div>
+
+                      <h3 className="text-base font-bold text-[var(--color-text-primary)] mb-2">
+                        {m.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed line-clamp-3 mb-4">
+                        {m.description}
+                      </p>
                     </div>
-                  )}
-                </motion.div>
+
+                    {m.imageUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => openModal(m)}
+                        aria-label={`Inspect photos for ${m.title}`}
+                        className="group relative w-full h-40 rounded-lg overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-border-hover)] mt-2 bg-zinc-900/40 flex items-center justify-center cursor-pointer transition-colors"
+                      >
+                        <Image
+                          src={m.imageUrl}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 90vw, 420px"
+                          className={
+                            isDiscovery
+                              ? "object-contain p-3 bg-white group-hover:scale-[1.02] transition-transform duration-300"
+                              : "object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          }
+                        />
+                        {m.images && m.images.length > 1 && (
+                          <span className="absolute bottom-2 right-2 px-2 py-1 rounded-md bg-black/80 text-[11px] font-mono text-white flex items-center gap-1.5 border border-white/15">
+                            <Images size={12} aria-hidden="true" />
+                            <span>{m.images.length} photos</span>
+                          </span>
+                        )}
+                      </button>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {m.tags?.map((t, idx) => (
+                          <span key={idx} className="tech-chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </SpotlightCard>
+                </motion.article>
               );
             })}
           </div>

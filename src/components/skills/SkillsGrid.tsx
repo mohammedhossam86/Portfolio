@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { skillGroups } from "@/data/skills";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   SiPython,
@@ -107,7 +108,7 @@ export default function SkillsGrid() {
   return (
     <section
       id="skills"
-      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+      className="section-alt relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -115,18 +116,14 @@ export default function SkillsGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="mb-10 sm:mb-12"
         >
-          <div className="section-label">
-            <Code2 size={13} aria-hidden="true" />
-            <span>Technical Stack</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-            Skills &amp; Technologies
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2 max-w-2xl">
-            Languages, backend frameworks, databases, and tooling used across production projects and evaluations.
-          </p>
+          <SectionHeader
+            index="02"
+            label="Technical Stack"
+            icon={Code2}
+            title="Skills & Technologies"
+            description="Languages, backend frameworks, databases, and tooling used across production projects and evaluations."
+          />
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">

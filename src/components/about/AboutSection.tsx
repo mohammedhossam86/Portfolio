@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { aboutData } from "@/data/about";
 import { DiscoveryAcademyIcon } from "@/components/ui/BrandIcons";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import { User, MapPin, Mail } from "lucide-react";
 
@@ -11,7 +12,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+      className="relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -19,18 +20,14 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="mb-10 sm:mb-12"
         >
-          <div className="section-label">
-            <User size={13} aria-hidden="true" />
-            <span>About</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-            Software &amp; Backend Engineer
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2 max-w-2xl">
-            Focused on reliable backend services, clean data models, and algorithmic problem solving.
-          </p>
+          <SectionHeader
+            index="01"
+            label="About"
+            icon={User}
+            title="Software & Backend Engineer"
+            description="Focused on reliable backend services, clean data models, and algorithmic problem solving."
+          />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -91,9 +88,9 @@ export default function AboutSection() {
             </div>
 
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)] mb-3">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)] mb-3">
                 Highlights
-              </h4>
+              </h3>
               <div className="flex flex-wrap gap-2">
                 {aboutData.pills.map((pill, idx) => {
                   const isDiscovery = pill.includes("Discovery Academy");

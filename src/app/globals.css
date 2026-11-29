@@ -15,6 +15,7 @@
   color-scheme: dark;
 
   --color-bg-primary: #09090b;     /* zinc-950 */
+  --color-bg-alt: #0d0d10;         /* subtle alternating section surface */
   --color-bg-secondary: #121215;   /* restrained dark card surface */
   --color-bg-tertiary: #18181b;    /* zinc-900 elevated chips/surfaces */
 
@@ -30,6 +31,11 @@
   --color-primary: #fb923c;
   --color-primary-light: #fdba74;
 
+  --color-dot-grid: rgba(255, 255, 255, 0.085);
+  --color-spotlight: rgba(251, 146, 60, 0.09);
+  --color-wordmark-base: rgba(244, 244, 245, 0.07);
+  --color-wordmark-lit: rgba(251, 146, 60, 0.55);
+
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
@@ -39,6 +45,7 @@ html.light {
   color-scheme: light;
 
   --color-bg-primary: #fafaf9;     /* stone-50 */
+  --color-bg-alt: #f4f4f2;         /* subtle alternating section surface */
   --color-bg-secondary: #ffffff;   /* pure white surface */
   --color-bg-tertiary: #f5f5f4;    /* stone-100 */
 
@@ -53,6 +60,11 @@ html.light {
   --color-accent-solid: #c2410c;   /* orange-700 (WCAG AA with white text) */
   --color-primary: #c2410c;
   --color-primary-light: #c2410c;
+
+  --color-dot-grid: rgba(28, 25, 23, 0.11);
+  --color-spotlight: rgba(194, 65, 12, 0.06);
+  --color-wordmark-base: rgba(28, 25, 23, 0.08);
+  --color-wordmark-lit: rgba(194, 65, 12, 0.55);
 }
 
 /* ─── Base Elements ─────────────────────────────────────────────────────────── */
@@ -71,22 +83,138 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-main {
-  background-color: transparent;
-}
-
 ::selection {
   background: var(--color-accent-solid);
   color: #ffffff;
 }
 
-/* ─── Shared Surface & Component Classes ────────────────────────────────────── */
+/* ─── Hero & Section Backdrop Rhythm (Zero extra DOM nodes) ─────────────────── */
+
+.hero-dot-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-dot-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.section-alt {
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ─── Shared Surface, Spotlight & Border Beam ───────────────────────────────── */
 
 .surface-card {
   background-color: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.spotlight-card {
+  position: relative;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--color-spotlight),
+    transparent 62%
+  );
+  transition: opacity 220ms ease;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    border-color: var(--color-border-hover);
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+/* GPU-composited border beam (strictly transform-only, no @property animation) */
+@keyframes beam-spin {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+  }
+}
+
+.featured-beam-rotor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(220%, 900px);
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 265deg,
+    var(--color-accent) 310deg,
+    transparent 355deg 360deg
+  );
+  animation: beam-spin 7s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ─── Footer Curtain Reveal & Cursor Wordmark ───────────────────────────────── */
+
+@media (min-width: 1024px) and (min-height: 680px) {
+  .footer-curtain {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+.wordmark-spotlight-lit {
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--wx, -999px) var(--wy, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    260px circle at var(--wx, -999px) var(--wy, -999px),
+    #000 0%,
+    transparent 100%
+  );
+}
+
+@media (hover: none), (pointer: coarse) {
+  .wordmark-spotlight-lit {
+    display: none;
+  }
 }
 
 .surface-card:hover {
@@ -175,5 +303,15 @@ main {
   }
   to {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-beam-rotor {
+    animation: none;
+    opacity: 0.35;
+  }
+  .animate-marquee {
+    animation: none;
   }
 }

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { teachingSessions } from "@/data/teaching";
 import { TeachingSession } from "@/types";
 import { getYouTubeThumbnail, getYouTubeEmbedUrl } from "@/lib/utils";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   GraduationCap,
@@ -33,7 +34,7 @@ export default function TeachingPlaylist() {
   return (
     <section
       id="teaching"
-      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+      className="relative py-16 sm:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -43,20 +44,16 @@ export default function TeachingPlaylist() {
           transition={REVEAL_TRANSITION}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12"
         >
-          <div>
-            <div className="section-label">
-              <GraduationCap size={13} aria-hidden="true" />
-              <span>Teaching &amp; Mentorship</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
-              Teaching Playlist
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2 max-w-xl">
-              Recorded problem-solving lectures covering arrays, loops, strings, and prefix sums.
-            </p>
-          </div>
+          <SectionHeader
+            index="07"
+            label="Teaching & Mentorship"
+            icon={GraduationCap}
+            title="Teaching Playlist"
+            description="Recorded problem-solving lectures covering arrays, loops, strings, and prefix sums."
+            className="mb-0"
+          />
 
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] bg-[var(--color-bg-secondary)] px-3.5 py-2 rounded-lg border border-[var(--color-border)] self-start md:self-auto">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] bg-[var(--color-bg-secondary)] px-3.5 py-2 rounded-lg border border-[var(--color-border)] self-start md:self-auto shrink-0">
             <BookOpen size={14} aria-hidden="true" className="text-[var(--color-accent)]" />
             <span>4 Sessions · 5.5+ Hours</span>
           </div>

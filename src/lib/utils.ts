@@ -65,8 +65,10 @@ export function stripMarkdown(input: string): string {
     .replace(/^\s*>\s?/gm, "")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/`/g, "")
-    .replace(/(\*\*|__)(.*?)\1/g, "$2")
-    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/\*\*([^*\n]+?)\*\*/g, "$1")
+    .replace(/(^|[^\w_])__([^_\n]+?)__(?=[^\w_]|$)/g, "$1$2")
+    .replace(/(^|[^\w*])\*([^*\n]+?)\*(?=[^\w*]|$)/g, "$1$2")
+    .replace(/(^|[^\w_])_([^_\n]+?)_(?=[^\w_]|$)/g, "$1$2")
     .replace(/\s+/g, " ")
     .trim();
 }

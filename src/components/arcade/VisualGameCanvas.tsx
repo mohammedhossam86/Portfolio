@@ -303,7 +303,12 @@ export default function VisualGameCanvas() {
       )}
 
       {/* Grid Board */}
-      <div className="w-full flex-1 p-4 sm:p-6 bg-[var(--color-bg-primary)] flex flex-col items-center justify-center select-none overflow-x-auto min-h-[280px] touch-pan-y">
+      <div
+        role="region"
+        aria-label="Pathfinding grid board"
+        tabIndex={0}
+        className="w-full flex-1 p-4 sm:p-6 bg-[var(--color-bg-primary)] flex flex-col items-center justify-center select-none overflow-x-auto min-h-[280px] touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+      >
         <div className="inline-block border border-[var(--color-border)] rounded-xl p-3 sm:p-4 bg-[var(--color-bg-secondary)]">
           <div className="flex flex-col gap-1.5 sm:gap-2">
             {grid.map((row, r) => (
