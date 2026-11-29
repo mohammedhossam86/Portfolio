@@ -14,6 +14,7 @@ interface SectionHeaderProps {
   title: string;
   description?: ReactNode;
   centered?: boolean;
+  noMargin?: boolean;
   rightSlot?: ReactNode;
   className?: string;
 }
@@ -25,13 +26,14 @@ export function SectionHeader({
   title,
   description,
   centered = false,
+  noMargin = false,
   rightSlot,
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-10 sm:mb-12",
+        !noMargin && "mb-10 sm:mb-12",
         centered && "text-center max-w-2xl mx-auto",
         rightSlot && "flex flex-col sm:flex-row sm:items-end justify-between gap-4",
         className

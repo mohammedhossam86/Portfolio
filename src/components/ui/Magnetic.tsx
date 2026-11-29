@@ -3,7 +3,6 @@
 import type { PointerEvent, ReactNode } from "react";
 import { useCallback } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { cn } from "@/lib/utils";
 
 interface MagneticProps {
   children: ReactNode;
@@ -13,7 +12,7 @@ interface MagneticProps {
 
 export function Magnetic({
   children,
-  className,
+  className = "inline-block",
   maxPull = 4,
 }: MagneticProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -55,7 +54,7 @@ export function Magnetic({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ x: springX, y: springY }}
-      className={cn("inline-block", className)}
+      className={className}
     >
       {children}
     </motion.div>

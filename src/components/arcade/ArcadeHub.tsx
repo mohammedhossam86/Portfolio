@@ -54,7 +54,7 @@ export default function ArcadeHub() {
                 in real time while escaping obstacles on a 2D grid.
               </>
             }
-            className="mb-0"
+            noMargin
           />
 
           <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] self-start md:self-auto shrink-0">

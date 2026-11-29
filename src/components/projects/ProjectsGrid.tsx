@@ -57,7 +57,7 @@ export default function ProjectsGrid() {
             icon={FolderKanban}
             title="Projects"
             description="Backend APIs, real-time collaborative tools, and applied algorithm projects."
-            className="mb-0"
+            noMargin
           />
 
           <LayoutGroup id="projects-categories">

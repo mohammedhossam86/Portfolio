@@ -371,7 +371,7 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1 w-full sm:w-auto">
-              <Magnetic className="w-full sm:w-auto">
+              <Magnetic className="block w-full sm:inline-block sm:w-auto">
                 <a
                   href="#projects"
                   className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
@@ -385,7 +385,7 @@ export default function HeroSection() {
                 </a>
               </Magnetic>
 
-              <Magnetic className="w-full sm:w-auto">
+              <Magnetic className="block w-full sm:inline-block sm:w-auto">
                 <a
                   href={resumeUrl}
                   download="Mohammed_Hossam_CV.pdf"

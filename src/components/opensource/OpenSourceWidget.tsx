@@ -21,7 +21,7 @@ import { FaGitlab } from "react-icons/fa";
 
 export default function OpenSourceWidget() {
   const [mrs, setMrs] = useState<GitLabMergeRequest[]>(fallbackGitLabMRs);
-  const [isSectionCollapsed, setIsSectionCollapsed] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
   const [filter, setFilter] = useState<"all" | "merged" | "closed">("merged");
   const [visibleCount, setVisibleCount] = useState(3);
   const [expandedMrId, setExpandedMrId] = useState<number | null>(null);
@@ -90,20 +90,20 @@ export default function OpenSourceWidget() {
                 ), synced via the GitLab API.
               </>
             }
-            className="mb-0"
+            noMargin
           />
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setIsSectionCollapsed((prev) => !prev)}
+              onClick={() => setIsExpanded((prev) => !prev)}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-xs font-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors cursor-pointer"
             >
-              <span>{isSectionCollapsed ? "Expand MRs" : "Collapse MRs"}</span>
-              {isSectionCollapsed ? (
-                <ChevronDown size={14} aria-hidden="true" />
-              ) : (
+              <span>{isExpanded ? "Collapse MRs" : "Expand MRs"}</span>
+              {isExpanded ? (
                 <ChevronUp size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
               )}
             </button>
 
@@ -173,7 +173,7 @@ export default function OpenSourceWidget() {
         </motion.div>
 
         {/* Filter Tabs */}
-        {!isSectionCollapsed && (
+        {isExpanded && (
           <LayoutGroup id="gitlab-filters">
             <div className="flex flex-wrap items-center gap-2 mb-6">
               <button
@@ -251,7 +251,7 @@ export default function OpenSourceWidget() {
         )}
 
         {/* Merge Requests List */}
-        {!isSectionCollapsed && (
+        {isExpanded && (
           <div className="space-y-3 w-full">
             {displayedMrs.map((mr, mrIdx) => {
               const isCardExpanded = expandedMrId === mr.id;
@@ -261,7 +261,7 @@ export default function OpenSourceWidget() {
               return (
                 <motion.div
                   key={mr.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={mrIdx < 3 ? false : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={REVEAL_VIEWPORT}
                   transition={{ ...REVEAL_TRANSITION, delay: Math.min((mrIdx % 6) * 0.03, 0.14) }}

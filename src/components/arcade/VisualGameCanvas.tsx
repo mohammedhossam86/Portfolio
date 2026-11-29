@@ -22,6 +22,12 @@ import {
   Network,
 } from "lucide-react";
 
+const ALGORITHM_LABELS: Record<PathfindingAlgorithm, string> = {
+  astar: "A* Search",
+  dijkstra: "Dijkstra",
+  bfs: "BFS",
+};
+
 export default function VisualGameCanvas() {
   const [level, setLevel] = useState<GameLevel>(0);
   const [algorithm, setAlgorithm] = useState<PathfindingAlgorithm>("astar");
@@ -354,7 +360,7 @@ export default function VisualGameCanvas() {
         </div>
 
         <p className="mt-4 text-xs text-[var(--color-text-muted)] text-center max-w-md">
-          Move Jerry to the Exit before Tom intercepts him. Tom recomputes routes each turn using {algorithm.toUpperCase()}.
+          Move Jerry to the Exit before Tom intercepts him. Tom recomputes routes each turn using {ALGORITHM_LABELS[algorithm]}.
         </p>
       </div>
 

@@ -50,7 +50,7 @@ export function DiscoveryAcademyIcon({
       : "/images/journey/discovery-academy.jpg";
 
   return (
-    <div
+    <span
       aria-hidden="true"
       className={`relative inline-block overflow-hidden rounded-full border border-stone-200 dark:border-zinc-700 bg-white shrink-0 ${className}`}
     >
@@ -61,6 +61,6 @@ export function DiscoveryAcademyIcon({
         sizes="32px"
         className="object-cover"
       />
-    </div>
+    </span>
   );
 }

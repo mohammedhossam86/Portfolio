@@ -148,7 +148,7 @@ export default function JourneyTimeline() {
             icon={Compass}
             title="Experience & Timeline"
             description="Work history, competitive programming milestones, and education. Switch to the interactive Rover view to browse milestones along a timeline."
-            className="mb-0"
+            noMargin
           />
 
           {/* View Mode Switcher */}

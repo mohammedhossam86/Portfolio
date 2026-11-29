@@ -3,7 +3,6 @@
 import {
   useCallback,
   useEffect,
-  useRef,
   useState,
   useSyncExternalStore,
   type PointerEvent,
@@ -49,7 +48,6 @@ export default function Footer() {
   );
   const [cairoTime, setCairoTime] = useState("--:--:-- EET");
   const { open: openCommandPalette } = useCommandPalette();
-  const wordmarkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateClock = () => {
@@ -65,30 +63,25 @@ export default function Footer() {
   }, []);
 
   const handleWordmarkPointerMove = useCallback(
-    (e: PointerEvent<HTMLElement>) => {
+    (e: PointerEvent<HTMLDivElement>) => {
       if (e.pointerType === "touch") return;
-      const el = wordmarkRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--wx", `${e.clientX - rect.left}px`);
-      el.style.setProperty("--wy", `${e.clientY - rect.top}px`);
+      const rect = e.currentTarget.getBoundingClientRect();
+      e.currentTarget.style.setProperty("--wx", `${e.clientX - rect.left}px`);
+      e.currentTarget.style.setProperty("--wy", `${e.clientY - rect.top}px`);
     },
     []
   );
 
-  const handleWordmarkPointerLeave = useCallback(() => {
-    const el = wordmarkRef.current;
-    if (!el) return;
-    el.style.setProperty("--wx", "-999px");
-    el.style.setProperty("--wy", "-999px");
-  }, []);
+  const handleWordmarkPointerLeave = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      e.currentTarget.style.setProperty("--wx", "-999px");
+      e.currentTarget.style.setProperty("--wy", "-999px");
+    },
+    []
+  );
 
   return (
-    <footer
-      onPointerMove={handleWordmarkPointerMove}
-      onPointerLeave={handleWordmarkPointerLeave}
-      className="footer-curtain border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] overflow-hidden"
-    >
+    <footer className="footer-curtain border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 sm:pt-14 pb-4">
         {/* Architectural 3-Column Hairline Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 border border-[var(--color-border)] rounded-xl overflow-hidden bg-[var(--color-bg-secondary)] divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
@@ -219,14 +212,15 @@ export default function Footer() {
 
         {/* Oversized Editorial Bottom Wordmark with Subtle Cursor Spotlight */}
         <div
-          ref={wordmarkRef}
           aria-hidden="true"
-          className="relative select-none pointer-events-none pt-1 pb-2 overflow-hidden"
+          onPointerMove={handleWordmarkPointerMove}
+          onPointerLeave={handleWordmarkPointerLeave}
+          className="relative select-none pt-1 pb-2 overflow-hidden"
         >
-          <div className="font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-base)]">
+          <div className="pointer-events-none font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-base)]">
             MOHAMMED HOSSAM
           </div>
-          <div className="wordmark-spotlight-lit absolute inset-x-0 top-1 pb-2 font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-lit)]">
+          <div className="wordmark-spotlight-lit pointer-events-none absolute inset-x-0 top-1 pb-2 font-sans font-black uppercase tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-center text-[clamp(1.8rem,7.2vw,6.2rem)] text-[var(--color-wordmark-lit)]">
             MOHAMMED HOSSAM
           </div>
         </div>

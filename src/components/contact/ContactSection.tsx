@@ -137,7 +137,7 @@ export default function ContactSection() {
 
           {/* Primary Actions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            <Magnetic className="w-full">
+            <Magnetic className="block w-full">
               <a
                 href={`mailto:${email}?subject=Engineering%20Inquiry`}
                 aria-label="Send Email"
@@ -147,7 +147,7 @@ export default function ContactSection() {
                 <span>Send Email</span>
               </a>
             </Magnetic>
-            <Magnetic className="w-full">
+            <Magnetic className="block w-full">
               <a
                 href="/cv.pdf"
                 download="Mohammed_Hossam_CV.pdf"

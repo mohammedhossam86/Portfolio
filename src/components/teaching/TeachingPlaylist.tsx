@@ -50,7 +50,7 @@ export default function TeachingPlaylist() {
             icon={GraduationCap}
             title="Teaching Playlist"
             description="Recorded problem-solving lectures covering arrays, loops, strings, and prefix sums."
-            className="mb-0"
+            noMargin
           />
 
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] bg-[var(--color-bg-secondary)] px-3.5 py-2 rounded-lg border border-[var(--color-border)] self-start md:self-auto shrink-0">
