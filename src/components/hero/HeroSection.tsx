@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState, type CSSProperties } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Download, Terminal } from "lucide-react";
 import { heroData } from "@/data/hero";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { ScrollHairline } from "@/components/ui/ScrollHairline";
 import { useCommandPalette } from "@/components/providers/MotionProvider";
 
 type TerminalTab = "profile" | "stack" | "gitlog";
@@ -14,6 +16,79 @@ const TERMINAL_TABS: { id: TerminalTab; label: string }[] = [
   { id: "stack", label: "stack.ts" },
   { id: "gitlog", label: "git log" },
 ];
+
+function KineticHeroName({ name }: { name: string }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const wordTokens = name.split(" ").map((word, wordIdx, allWords) => ({
+    word,
+    wordIdx,
+    startOffset: allWords
+      .slice(0, wordIdx)
+      .reduce((acc, w) => acc + w.length + 1, 0),
+  }));
+
+  return (
+    <div
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "touch") {
+          setIsHovered(true);
+        }
+      }}
+      onPointerLeave={() => setIsHovered(false)}
+      className="slot-roll-trigger relative inline-block cursor-default"
+    >
+      <AnimatePresence>
+        {isHovered && !shouldReduceMotion && (
+          <motion.span
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 6, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            className="pointer-events-none hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-secondary)] shadow-sm font-mono text-[11px] font-medium text-[var(--color-accent)] absolute right-0 -top-7 whitespace-nowrap"
+          >
+            @mohammedhossam86
+          </motion.span>
+        )}
+      </AnimatePresence>
+
+      <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[var(--color-text-primary)] leading-[1.1]">
+        <span className="sr-only">{name}</span>
+        <span aria-hidden="true">
+          {wordTokens.map(({ word, wordIdx, startOffset }) => (
+            <span key={wordIdx}>
+              {wordIdx > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(word).map((char, charIdx) => (
+                  <span
+                    key={charIdx}
+                    style={
+                      {
+                        "--char-delay": `${(startOffset + charIdx) * 15}ms`,
+                      } as CSSProperties
+                    }
+                    className="relative inline-block overflow-hidden align-top"
+                  >
+                    <span className="slot-roll-primary inline-block">
+                      {char}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="slot-roll-secondary absolute left-0 top-0 inline-block text-[var(--color-accent)]"
+                    >
+                      {char}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            </span>
+          ))}
+        </span>
+      </h1>
+    </div>
+  );
+}
 
 function RoleRotator({ roles }: { roles: string[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -68,14 +143,16 @@ function DeveloperTerminalCard() {
           <span>~/mohammed-hossam</span>
         </div>
 
-        <button
-          type="button"
-          onClick={openCommandPalette}
-          aria-label="Open command palette"
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[11px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
-        >
-          <span aria-hidden="true">⌘K</span>
-        </button>
+        <Magnetic>
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[11px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+          >
+            <span aria-hidden="true">⌘K</span>
+          </button>
+        </Magnetic>
       </div>
 
       {/* File Switcher Tabs */}
@@ -275,7 +352,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="hero-dot-grid relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-[var(--color-border)]"
+      className="hero-dot-grid relative pt-24 pb-16 sm:pt-32 sm:pb-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -285,9 +362,7 @@ export default function HeroSection() {
               Software Engineer · Cairo, Egypt
             </p>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[var(--color-text-primary)] leading-[1.08]">
-              {name}
-            </h1>
+            <KineticHeroName name={name} />
 
             <RoleRotator roles={roles} />
 
@@ -296,27 +371,31 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1 w-full sm:w-auto">
-              <a
-                href="#projects"
-                className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
-              >
-                View Projects
-                <ArrowRight
-                  size={15}
-                  aria-hidden="true"
-                  className="group-hover:translate-x-0.5 transition-transform"
-                />
-              </a>
+              <Magnetic className="w-full sm:w-auto">
+                <a
+                  href="#projects"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+                >
+                  <span>View Projects</span>
+                  <ArrowRight
+                    size={15}
+                    aria-hidden="true"
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
+                </a>
+              </Magnetic>
 
-              <a
-                href={resumeUrl}
-                download="Mohammed_Hossam_CV.pdf"
-                aria-label="Download CV"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
-              >
-                <Download size={15} aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
+              <Magnetic className="w-full sm:w-auto">
+                <a
+                  href={resumeUrl}
+                  download="Mohammed_Hossam_CV.pdf"
+                  aria-label="Download CV"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] transition-colors"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>Download CV</span>
+                </a>
+              </Magnetic>
             </div>
           </div>
 
@@ -340,6 +419,8 @@ export default function HeroSection() {
           ))}
         </dl>
       </div>
+
+      <ScrollHairline position="bottom" />
     </section>
   );
 }

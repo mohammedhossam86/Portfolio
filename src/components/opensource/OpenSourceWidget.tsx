@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { motion } from "framer-motion";
+import { LayoutGroup, motion } from "framer-motion";
 import { GitLabMergeRequest } from "@/types";
 import { fallbackGitLabMRs } from "@/data/opensource";
 import { formatDate, stripMarkdown } from "@/lib/utils";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ArrowSwapIcon, HairlineText } from "@/components/ui/MotionLinkParts";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   GitMerge,
   CheckCircle2,
   XCircle,
-  ArrowUpRight,
   ShieldCheck,
   ChevronDown,
   ChevronUp,
@@ -115,12 +115,8 @@ export default function OpenSourceWidget() {
               className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors font-mono font-semibold text-xs"
             >
               <FaGitlab size={14} role={undefined} aria-hidden="true" className="text-[#C2410C] dark:text-orange-400" />
-              <span>GitLab Profile</span>
-              <ArrowUpRight
-                size={12}
-                aria-hidden="true"
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-              />
+              <HairlineText>GitLab Profile</HairlineText>
+              <ArrowSwapIcon size={12} />
             </a>
           </div>
         </motion.div>
@@ -178,54 +174,80 @@ export default function OpenSourceWidget() {
 
         {/* Filter Tabs */}
         {!isSectionCollapsed && (
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <button
-              type="button"
-              onClick={() => {
-                setFilter("merged");
-                setVisibleCount(6);
-              }}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                filter === "merged"
-                  ? "bg-[#C2410C] text-white"
-                  : "bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
-              }`}
-            >
-              <CheckCircle2 size={12} aria-hidden="true" />
-              <span>Merged ({mergedCount})</span>
-            </button>
+          <LayoutGroup id="gitlab-filters">
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter("merged");
+                  setVisibleCount(6);
+                }}
+                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                  filter === "merged"
+                    ? "border-transparent text-white"
+                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                }`}
+              >
+                {filter === "merged" && (
+                  <motion.span
+                    layoutId="gitlab-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
+                  />
+                )}
+                <CheckCircle2 size={12} aria-hidden="true" className="relative z-10" />
+                <span className="relative z-10">Merged ({mergedCount})</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setFilter("all");
-                setVisibleCount(6);
-              }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                filter === "all"
-                  ? "bg-[#C2410C] text-white"
-                  : "bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
-              }`}
-            >
-              All MRs ({mrs.length})
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter("all");
+                  setVisibleCount(6);
+                }}
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                  filter === "all"
+                    ? "border-transparent text-white"
+                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                }`}
+              >
+                {filter === "all" && (
+                  <motion.span
+                    layoutId="gitlab-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
+                  />
+                )}
+                <span className="relative z-10">All MRs ({mrs.length})</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setFilter("closed");
-                setVisibleCount(6);
-              }}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                filter === "closed"
-                  ? "bg-[#C2410C] text-white"
-                  : "bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
-              }`}
-            >
-              <XCircle size={12} aria-hidden="true" />
-              <span>Closed ({closedCount})</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter("closed");
+                  setVisibleCount(6);
+                }}
+                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                  filter === "closed"
+                    ? "border-transparent text-white"
+                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                }`}
+              >
+                {filter === "closed" && (
+                  <motion.span
+                    layoutId="gitlab-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
+                  />
+                )}
+                <XCircle size={12} aria-hidden="true" className="relative z-10" />
+                <span className="relative z-10">Closed ({closedCount})</span>
+              </button>
+            </div>
+          </LayoutGroup>
         )}
 
         {/* Merge Requests List */}
@@ -297,12 +319,8 @@ export default function OpenSourceWidget() {
                         aria-label={`View MR !${mr.iid || mr.id} — ${mr.title}`}
                         className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-xs font-mono text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
                       >
-                        <span>View MR</span>
-                        <ArrowUpRight
-                          size={11}
-                          aria-hidden="true"
-                          className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                        />
+                        <HairlineText>View MR</HairlineText>
+                        <ArrowSwapIcon size={11} />
                       </a>
                     </div>
                   </div>

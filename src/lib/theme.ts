@@ -1,6 +1,13 @@
 export type PortfolioTheme = "dark" | "light";
 
-export function toggleDocumentTheme(currentTheme: PortfolioTheme): PortfolioTheme {
+interface ViewTransitionLike {
+  ready: Promise<void>;
+}
+
+export function toggleDocumentTheme(
+  currentTheme: PortfolioTheme,
+  origin?: { x: number; y: number }
+): PortfolioTheme {
   const nextTheme: PortfolioTheme = currentTheme === "dark" ? "light" : "dark";
 
   const applyTheme = () => {
@@ -18,10 +25,49 @@ export function toggleDocumentTheme(currentTheme: PortfolioTheme): PortfolioThem
     }
   };
 
-  if (typeof document !== "undefined" && "startViewTransition" in document) {
-    (
-      document as unknown as { startViewTransition: (cb: () => void) => void }
-    ).startViewTransition(applyTheme);
+  if (typeof document === "undefined" || typeof window === "undefined") {
+    return nextTheme;
+  }
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => ViewTransitionLike;
+  };
+
+  if (!prefersReducedMotion && typeof doc.startViewTransition === "function") {
+    const x = origin?.x ?? window.innerWidth / 2;
+    const y = origin?.y ?? 28;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = doc.startViewTransition(applyTheme);
+    if (
+      transition?.ready &&
+      typeof document.documentElement.animate === "function"
+    ) {
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 450,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
+    }
   } else {
     applyTheme();
   }

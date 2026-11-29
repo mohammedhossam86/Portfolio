@@ -12,10 +12,12 @@ import { navItems, socialLinks } from "@/data/site";
 import { SocialLink, SocialPlatform } from "@/types";
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
-import { Mail, FileDown, ArrowUp, ArrowUpRight, Clock } from "lucide-react";
+import { Mail, FileDown, ArrowUp, Clock } from "lucide-react";
 import { type IconType } from "react-icons";
 import { type LucideIcon } from "lucide-react";
 import { useCommandPalette } from "@/components/providers/MotionProvider";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { ArrowSwapIcon, HairlineText } from "@/components/ui/MotionLinkParts";
 import { scrollToSection } from "@/lib/theme";
 
 const platformIconMap: Record<SocialPlatform, IconType | LucideIcon> = {
@@ -106,20 +108,22 @@ export default function Footer() {
               <p className="font-mono text-xs text-[var(--color-text-muted)]">
                 Open to backend &amp; software engineering roles
               </p>
-              <button
-                type="button"
-                onClick={openCommandPalette}
-                aria-label="Open command palette"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:border-[var(--color-border-hover)] font-mono text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
-              >
-                <span aria-hidden="true">Command palette</span>
-                <kbd
-                  aria-hidden="true"
-                  className="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-[11px] text-[var(--color-text-primary)]"
+              <Magnetic>
+                <button
+                  type="button"
+                  onClick={openCommandPalette}
+                  aria-label="Open command palette"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:border-[var(--color-border-hover)] font-mono text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
                 >
-                  ⌘K
-                </kbd>
-              </button>
+                  <span aria-hidden="true">Command palette</span>
+                  <kbd
+                    aria-hidden="true"
+                    className="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg-tertiary)] text-[11px] text-[var(--color-text-primary)]"
+                  >
+                    ⌘K
+                  </kbd>
+                </button>
+              </Magnetic>
             </div>
           </div>
 
@@ -143,7 +147,7 @@ export default function Footer() {
                       <span aria-hidden="true" className="text-[var(--color-text-muted)]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span>{item.label}</span>
+                      <HairlineText>{item.label}</HairlineText>
                     </a>
                   </li>
                 ))}
@@ -174,11 +178,12 @@ export default function Footer() {
                         className="group inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                       >
                         <Icon size={13} role={undefined} aria-hidden="true" />
-                        <span>{link.label.replace(" Profile", "").replace("Send Email", "Email")}</span>
-                        <ArrowUpRight
+                        <HairlineText>
+                          {link.label.replace(" Profile", "").replace("Send Email", "Email")}
+                        </HairlineText>
+                        <ArrowSwapIcon
                           size={11}
-                          aria-hidden="true"
-                          className="text-[var(--color-text-muted)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                          className="text-[var(--color-text-muted)] group-hover:text-[var(--color-text-primary)]"
                         />
                       </a>
                     </li>
@@ -203,7 +208,7 @@ export default function Footer() {
             onClick={() => scrollToSection("#hero")}
             className="group inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
           >
-            <span>Back to top</span>
+            <HairlineText>Back to top</HairlineText>
             <ArrowUp
               size={13}
               aria-hidden="true"

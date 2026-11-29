@@ -32,6 +32,7 @@ import {
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useCurrentTheme } from "@/hooks/useCurrentTheme";
+import { useToast } from "@/components/providers/MotionProvider";
 import { scrollToSection, toggleDocumentTheme } from "@/lib/theme";
 import { socialLinks } from "@/data/site";
 
@@ -55,6 +56,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [emailCopied, setEmailCopied] = useState(false);
   const theme = useCurrentTheme();
+  const { showToast } = useToast();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -200,7 +202,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         onSelect: () => {
           navigator.clipboard?.writeText("mohammedhossam343@gmail.com").catch(() => {});
           setEmailCopied(true);
-          window.setTimeout(() => onClose(), 450);
+          showToast("Copied to clipboard");
+          onClose();
         },
       },
       {
@@ -269,7 +272,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         },
       },
     ];
-  }, [theme, emailCopied, onClose, router]);
+  }, [theme, emailCopied, onClose, router, showToast]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

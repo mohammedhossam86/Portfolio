@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { ScrollHairline } from "@/components/ui/ScrollHairline";
+import {
+  REVEAL_VIEWPORT,
+  REVEAL_TRANSITION,
+  useToast,
+} from "@/components/providers/MotionProvider";
 import {
   Mail,
   Copy,
@@ -17,19 +23,38 @@ import { SiLeetcode } from "react-icons/si";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const { showToast } = useToast();
   const email = "mohammedhossam343@gmail.com";
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard?.writeText(email).catch(() => {});
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    showToast("Copied to clipboard");
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (
     <section
       id="contact"
-      className="section-alt !border-b-0 relative py-16 sm:py-24"
+      className="section-alt relative py-16 sm:py-24"
     >
+      <ScrollHairline position="top" />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -78,41 +103,61 @@ export default function ContactSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors border border-[var(--color-border)] cursor-pointer"
+              className="w-full sm:w-auto sm:min-w-[96px] flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors border border-[var(--color-border)] cursor-pointer"
             >
-              {copied ? (
-                <>
-                  <Check size={14} aria-hidden="true" className="text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={14} aria-hidden="true" />
-                  <span>Copy</span>
-                </>
-              )}
+              <AnimatePresence mode="wait" initial={false}>
+                {copied ? (
+                  <motion.span
+                    key="copied"
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400"
+                  >
+                    <Check size={14} aria-hidden="true" />
+                    <span>Copied</span>
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="copy"
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    <Copy size={14} aria-hidden="true" />
+                    <span>Copy</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
 
           {/* Primary Actions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            <a
-              href={`mailto:${email}?subject=Engineering%20Inquiry`}
-              aria-label="Send Email"
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs sm:text-sm font-mono transition-colors"
-            >
-              <Send size={14} aria-hidden="true" />
-              <span>Send Email</span>
-            </a>
-            <a
-              href="/cv.pdf"
-              download="Mohammed_Hossam_CV.pdf"
-              aria-label="Download CV"
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] font-semibold text-xs sm:text-sm font-mono transition-colors"
-            >
-              <Download size={14} aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
+            <Magnetic className="w-full">
+              <a
+                href={`mailto:${email}?subject=Engineering%20Inquiry`}
+                aria-label="Send Email"
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs sm:text-sm font-mono transition-colors"
+              >
+                <Send size={14} aria-hidden="true" />
+                <span>Send Email</span>
+              </a>
+            </Magnetic>
+            <Magnetic className="w-full">
+              <a
+                href="/cv.pdf"
+                download="Mohammed_Hossam_CV.pdf"
+                aria-label="Download CV"
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] font-semibold text-xs sm:text-sm font-mono transition-colors"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+            </Magnetic>
           </div>
 
           {/* Social Links */}

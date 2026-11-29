@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { journeyMilestones } from "@/data/journey";
 import { JourneyMilestone } from "@/types";
 import { DiscoveryAcademyIcon } from "@/components/ui/BrandIcons";
@@ -152,72 +152,100 @@ export default function JourneyTimeline() {
           />
 
           {/* View Mode Switcher */}
-          <div className="inline-flex items-center gap-1 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] p-1 rounded-xl self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => setViewMode("cards")}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                viewMode === "cards"
-                  ? "bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
-              }`}
-            >
-              <LayoutGrid size={14} aria-hidden="true" />
-              <span>Cards ({journeyMilestones.length})</span>
-            </button>
+          <LayoutGroup id="journey-view-mode">
+            <div className="inline-flex items-center gap-1 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] p-1 rounded-xl self-start md:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => setViewMode("cards")}
+                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  viewMode === "cards"
+                    ? "text-white dark:text-zinc-950"
+                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                }`}
+              >
+                {viewMode === "cards" && (
+                  <motion.span
+                    layoutId="journey-view-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                  />
+                )}
+                <LayoutGrid size={14} aria-hidden="true" className="relative z-10" />
+                <span className="relative z-10">Cards ({journeyMilestones.length})</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setViewMode("drive")}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                viewMode === "drive"
-                  ? "bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
-              }`}
-            >
-              <Car size={14} aria-hidden="true" />
-              <span>Rover View</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setViewMode("drive")}
+                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  viewMode === "drive"
+                    ? "text-white dark:text-zinc-950"
+                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                }`}
+              >
+                {viewMode === "drive" && (
+                  <motion.span
+                    layoutId="journey-view-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                  />
+                )}
+                <Car size={14} aria-hidden="true" className="relative z-10" />
+                <span className="relative z-10">Rover View</span>
+              </button>
+            </div>
+          </LayoutGroup>
         </motion.div>
 
         {/* Category Filter Tabs */}
         {viewMode === "cards" && (
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-4">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              const count =
-                cat.id === "all"
-                  ? journeyMilestones.length
-                  : journeyMilestones.filter((m) => m.category === cat.id).length;
-              const isSelected = selectedCategory === cat.id;
+          <LayoutGroup id="journey-categories">
+            <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-4">
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+                const count =
+                  cat.id === "all"
+                    ? journeyMilestones.length
+                    : journeyMilestones.filter((m) => m.category === cat.id).length;
+                const isSelected = selectedCategory === cat.id;
 
-              return (
-                <button
-                  type="button"
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors ${
-                    isSelected
-                      ? "bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950"
-                      : "bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
-                  }`}
-                >
-                  <Icon size={13} aria-hidden="true" />
-                  <span>{cat.label}</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] ${
+                return (
+                  <button
+                    type="button"
+                    key={cat.id}
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
-                        : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]"
+                        ? "border-transparent text-white dark:text-zinc-950"
+                        : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
                     }`}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    {isSelected && (
+                      <motion.span
+                        layoutId="journey-category-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        aria-hidden="true"
+                        className="absolute -inset-px rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                      />
+                    )}
+                    <Icon size={13} aria-hidden="true" className="relative z-10" />
+                    <span className="relative z-10">{cat.label}</span>
+                    <span
+                      className={`relative z-10 px-1.5 py-0.5 rounded text-[10px] ${
+                        isSelected
+                          ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
+                          : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         )}
       </div>
 

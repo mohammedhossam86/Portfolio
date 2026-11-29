@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Gamepad2, Bot } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ScrollHairline } from "@/components/ui/ScrollHairline";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 
 const VisualGameCanvas = dynamic(() => import("./VisualGameCanvas"), {
@@ -21,6 +22,8 @@ export default function ArcadeHub() {
       id="arcade"
       className="section-alt relative py-16 sm:py-24"
     >
+      <ScrollHairline position="top" />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -70,6 +73,8 @@ export default function ArcadeHub() {
           <VisualGameCanvas />
         </motion.div>
       </div>
+
+      <ScrollHairline position="bottom" />
     </section>
   );
 }

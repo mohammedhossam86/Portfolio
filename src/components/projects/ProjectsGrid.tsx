@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { LayoutGroup, motion } from "framer-motion";
 import { projects } from "@/data/projects";
 import { Project } from "@/types";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { ScrollHairline } from "@/components/ui/ScrollHairline";
+import { ArrowSwapIcon, HairlineText } from "@/components/ui/MotionLinkParts";
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   FolderKanban,
-  ArrowUpRight,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -40,6 +41,8 @@ export default function ProjectsGrid() {
       id="projects"
       className="section-alt relative py-16 sm:py-24"
     >
+      <ScrollHairline position="top" />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -57,25 +60,38 @@ export default function ProjectsGrid() {
             className="mb-0"
           />
 
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                type="button"
-                key={cat.id}
-                onClick={() => {
-                  setSelectedCategory(cat.id);
-                  setShowAllProjects(false);
-                }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? "bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950"
-                    : "bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          <LayoutGroup id="projects-categories">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                return (
+                  <button
+                    type="button"
+                    key={cat.id}
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                      setShowAllProjects(false);
+                    }}
+                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                      isSelected
+                        ? "border-transparent text-white dark:text-zinc-950"
+                        : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="projects-filter-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        aria-hidden="true"
+                        className="absolute -inset-px rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </motion.div>
 
         <div className="space-y-6">
@@ -113,6 +129,8 @@ export default function ProjectsGrid() {
           )}
         </div>
       </div>
+
+      <ScrollHairline position="bottom" />
     </section>
   );
 }
@@ -178,12 +196,8 @@ function ProjectCard({ project, isFeatured = false, index = 0 }: ProjectCardProp
                 aria-label={`Live Demo — ${project.title}`}
                 className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold font-mono transition-colors"
               >
-                <span>Live Demo</span>
-                <ArrowUpRight
-                  size={12}
-                  aria-hidden="true"
-                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                />
+                <HairlineText>Live Demo</HairlineText>
+                <ArrowSwapIcon size={12} />
               </a>
             )}
             {project.repoUrl && (
@@ -195,7 +209,8 @@ function ProjectCard({ project, isFeatured = false, index = 0 }: ProjectCardProp
                 className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] text-xs font-semibold font-mono transition-colors"
               >
                 <FaGithub size={12} role={undefined} aria-hidden="true" />
-                <span>Source Code</span>
+                <HairlineText>Source Code</HairlineText>
+                <ArrowSwapIcon size={11} />
               </a>
             )}
           </div>

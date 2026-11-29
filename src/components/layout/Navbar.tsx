@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { navItems } from "@/data/site";
 import { NavItem } from "@/types";
 import { useCurrentTheme } from "@/hooks/useCurrentTheme";
 import { useCommandPalette } from "@/components/providers/MotionProvider";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { scrollToSection, toggleDocumentTheme } from "@/lib/theme";
 import { Menu, X, Sun, Moon, Download, Mail, Search } from "lucide-react";
 import { FaGithub, FaGitlab, FaLinkedinIn } from "react-icons/fa";
@@ -76,8 +77,12 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleToggleTheme = () => {
-    toggleDocumentTheme(theme);
+  const handleToggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const isKeyboard = e.clientX === 0 && e.clientY === 0;
+    const x = isKeyboard ? rect.left + rect.width / 2 : e.clientX;
+    const y = isKeyboard ? rect.top + rect.height / 2 : e.clientY;
+    toggleDocumentTheme(theme, { x, y });
   };
 
   useEffect(() => {
@@ -101,7 +106,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.replace("#", ""));
+    const sectionIds = ["hero", ...navItems.map((item) => item.href.replace("#", ""))];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -165,48 +170,62 @@ export default function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
-            {navItems.map((item: NavItem) => {
-              const isActive = activeSection === item.href;
+          <LayoutGroup id="navbar-nav">
+            <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
+              {navItems.map((item: NavItem) => {
+                const isActive = activeSection === item.href;
 
-              return (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`block px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-mono transition-colors duration-150 ${
-                      isActive
-                        ? "text-stone-900 dark:text-white font-semibold bg-stone-100 dark:bg-zinc-800"
-                        : "text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-zinc-100"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item.href)}
+                      className={`relative block px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-mono transition-colors duration-150 ${
+                        isActive
+                          ? "text-stone-900 dark:text-white font-semibold"
+                          : "text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-zinc-100"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-active-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-stone-100 dark:bg-zinc-800 -z-10"
+                        />
+                      )}
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </LayoutGroup>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              aria-label="Open command palette"
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 hover:border-stone-300 dark:hover:border-zinc-600 hover:text-stone-900 dark:hover:text-white font-mono text-[11px] font-medium transition-colors cursor-pointer"
-            >
-              <Search size={11} aria-hidden="true" />
-              <span aria-hidden="true">⌘K</span>
-            </button>
+            <Magnetic className="hidden sm:inline-block">
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                aria-label="Open command palette"
+                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-900 text-stone-700 dark:text-zinc-300 hover:border-stone-300 dark:hover:border-zinc-600 hover:text-stone-900 dark:hover:text-white font-mono text-[11px] font-medium transition-colors cursor-pointer"
+              >
+                <Search size={11} aria-hidden="true" />
+                <span aria-hidden="true">⌘K</span>
+              </button>
+            </Magnetic>
 
-            <a
-              href="/cv.pdf"
-              download="Mohammed_Hossam_CV.pdf"
-              aria-label="Download CV"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-mono text-xs font-semibold transition-colors"
-            >
-              <Download size={12} aria-hidden="true" />
-              <span>CV</span>
-            </a>
+            <Magnetic className="hidden sm:inline-block">
+              <a
+                href="/cv.pdf"
+                download="Mohammed_Hossam_CV.pdf"
+                aria-label="Download CV"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-mono text-xs font-semibold transition-colors"
+              >
+                <Download size={12} aria-hidden="true" />
+                <span>CV</span>
+              </a>
+            </Magnetic>
 
             <button
               type="button"
