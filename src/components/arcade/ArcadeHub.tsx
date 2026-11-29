@@ -1,83 +1,59 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { Gamepad2, Sparkles, Cpu, Code2, Bot } from "lucide-react";
-import VisualGameCanvas from "./VisualGameCanvas";
+import { Gamepad2, Bot } from "lucide-react";
+import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 
-// =============================================================================
-// Arcade Hub — Mohammed Hossam's A* Pathfinding Arena (Visual 2D)
-// =============================================================================
+const VisualGameCanvas = dynamic(() => import("./VisualGameCanvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="surface-card h-[460px] flex items-center justify-center font-mono text-xs text-[var(--color-text-muted)]">
+      Loading interactive pathfinding board...
+    </div>
+  ),
+});
 
 export default function ArcadeHub() {
   return (
-    <section id="arcade" className="relative py-12 sm:py-28 overflow-hidden border-t border-[var(--color-border)]/50">
-      {/* ── Background Glow ── */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full pointer-events-none opacity-20"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, var(--color-accent), var(--color-primary), transparent 70%)",
-          filter: "blur(100px)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6">
-        {/* ── Header ── */}
+    <section
+      id="arcade"
+      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12"
+          viewport={REVEAL_VIEWPORT}
+          transition={REVEAL_TRANSITION}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/30 text-[var(--color-primary-light)] text-xs font-mono uppercase tracking-wider mb-2">
-              <Gamepad2 size={14} />
-              Interactive Pathfinding Arena
+            <div className="section-label">
+              <Gamepad2 size={13} aria-hidden="true" />
+              <span>Interactive Simulation</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--color-text-primary)]">
-              Tom &amp; Jerry <span className="text-gradient">BFS · Dijkstra · A* Arena</span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
+              Tom &amp; Jerry Pathfinding Arena
             </h2>
             <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2">
-              Play directly in the browser and compare <strong className="text-[var(--color-text-primary)] font-bold">A* Search</strong>, <strong className="text-[var(--color-text-primary)] font-bold">Dijkstra</strong>, and <strong className="text-[var(--color-text-primary)] font-bold">BFS</strong> in real-time to visualize how heuristic pathfinding avoids obstacle traps and solves shortest routes.
+              Compare <strong className="text-[var(--color-text-primary)] font-semibold">A* Search</strong>,{" "}
+              <strong className="text-[var(--color-text-primary)] font-semibold">Dijkstra</strong>, and{" "}
+              <strong className="text-[var(--color-text-primary)] font-semibold">BFS</strong> in real time while escaping obstacles on a 2D grid.
             </p>
           </div>
 
-          {/* Quick Metrics Badge */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] shadow-xs">
-            <Bot size={15} className="text-emerald-500" />
-            <span>Interactive 2D Board • WASD / Arrow Keys</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] self-start md:self-auto">
+            <Bot size={14} aria-hidden="true" className="text-emerald-600 dark:text-emerald-400" />
+            <span>WASD / Arrow Keys</span>
           </div>
         </motion.div>
 
-        {/* ── Key Highlights Pill Row ── */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.45, delay: 0.1 }}
-          className="flex flex-wrap items-center gap-2.5 mb-8"
-        >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] shadow-xs">
-            <Bot size={13} className="text-emerald-500" />
-            A* Search Manhattan Heuristic
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] shadow-xs">
-            <Cpu size={13} className="text-cyan-500" />
-            Dynamic Obstacle Generation
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] shadow-xs">
-            <Code2 size={13} className="text-amber-500" />
-            TypeScript Simulation Engine
-          </span>
-        </motion.div>
-
-        {/* ── Interactive Game View ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewport={REVEAL_VIEWPORT}
+          transition={REVEAL_TRANSITION}
           className="w-full"
         >
           <VisualGameCanvas />

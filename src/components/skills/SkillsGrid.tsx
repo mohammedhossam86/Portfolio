@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { skillGroups } from "@/data/skills";
+import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from "@/components/providers/MotionProvider";
 import {
   SiPython,
   SiCplusplus,
@@ -43,19 +44,19 @@ import {
   TbBrandVscode,
 } from "react-icons/tb";
 import {
-  Bot,
-  Sparkles,
+  Terminal,
+  Zap,
   ShieldCheck,
-  Network,
-  Cpu,
+  GitBranch,
+  Activity,
   Trophy,
   ChevronDown,
   ChevronUp,
+  Code2,
   type LucideIcon,
 } from "lucide-react";
 import { type IconType } from "react-icons";
 
-// Icon lookup dictionary
 const iconDictionary: Record<string, IconType | LucideIcon> = {
   SiPython,
   SiCplusplus,
@@ -92,118 +93,82 @@ const iconDictionary: Record<string, IconType | LucideIcon> = {
   TbCpu,
   TbGauge,
   TbBrandVscode,
-  Bot,
-  Sparkles,
+  Bot: Terminal,
+  BrainCircuit: Zap,
   ShieldCheck,
-  Network,
-  Cpu,
+  Network: GitBranch,
+  Cpu: Activity,
   Trophy,
 };
 
 export default function SkillsGrid() {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 640);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  // On mobile, show top 4 cards by default so scrolling is compact, or all if expanded
-  const visibleGroups = isMobile && !isExpanded ? skillGroups.slice(0, 4) : skillGroups;
 
   return (
     <section
       id="skills"
-      className="relative py-12 sm:py-28 overflow-hidden border-t border-[var(--color-border)]/50"
+      className="relative py-16 sm:py-24 border-b border-[var(--color-border)]"
     >
-      {/* ── Background Aura ── */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] rounded-full pointer-events-none opacity-15"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, var(--color-accent), var(--color-primary), transparent 70%)",
-          filter: "blur(120px)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        {/* ── Section Title ── */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="flex flex-col items-center text-center mb-12 sm:mb-16"
+          viewport={REVEAL_VIEWPORT}
+          transition={REVEAL_TRANSITION}
+          className="mb-10 sm:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--color-text-primary)] tracking-tight">
+          <div className="section-label">
+            <Code2 size={13} aria-hidden="true" />
+            <span>Technical Stack</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text-primary)]">
             Skills &amp; Technologies
           </h2>
-          {/* Subtle Accent Line */}
-          <div className="w-12 h-1 rounded-full bg-[var(--color-primary)] mt-2.5 mb-3 shadow-sm" />
-          <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] font-mono tracking-wide">
-            The programming languages, frameworks, databases, and DevOps systems I engineer with.
+          <p className="text-sm sm:text-base text-[var(--color-text-secondary)] mt-2 max-w-2xl">
+            Languages, backend frameworks, databases, and tooling used across production projects and evaluations.
           </p>
         </motion.div>
 
-        {/* ── Bento Grid of Categorized Skill Cards (Modular blocks docking into place) ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start">
-          {visibleGroups.map((group, groupIdx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+          {skillGroups.map((group, groupIdx) => (
             <motion.div
               key={group.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{
-                duration: 0.35,
-                delay: Math.min(groupIdx * 0.04, 0.2),
-                ease: "easeOut",
-              }}
-              className="relative rounded-3xl border border-orange-200/80 dark:border-zinc-800/90 bg-white/90 dark:bg-[#0c0c10] backdrop-blur-xl p-5 sm:p-6 shadow-sm hover:border-orange-400 dark:hover:border-zinc-600 hover:shadow-xl transition-all duration-300 flex flex-col justify-start group/card"
+              viewport={REVEAL_VIEWPORT}
+              transition={{ ...REVEAL_TRANSITION, delay: Math.min(groupIdx * 0.03, 0.15) }}
+              className={`surface-card p-5 flex-col justify-start ${
+                !isExpanded && groupIdx >= 4 ? "hidden sm:flex" : "flex"
+              }`}
             >
-              {/* Category Header with colored bullet */}
-              <div className="flex items-center gap-2.5 mb-5 select-none">
+              <div className="flex items-center gap-2 mb-4">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
-                  style={{
-                    backgroundColor: group.dotColor,
-                    boxShadow: `0 0 10px ${group.dotColor}`,
-                  }}
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: group.dotColor }}
                 />
-                <h3 className="text-xs font-mono font-bold tracking-widest text-stone-800 dark:text-zinc-200 uppercase">
+                <h3 className="text-xs font-mono font-semibold tracking-wider text-[var(--color-text-primary)] uppercase">
                   {group.title}
                 </h3>
               </div>
 
-              {/* Skills 4-Column Grid */}
-              <div className="grid grid-cols-4 gap-y-4 gap-x-2 sm:gap-x-3 items-start justify-items-center w-full">
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((skill) => {
-                  const IconComponent =
-                    iconDictionary[skill.iconName] || Cpu;
+                  const IconComponent = iconDictionary[skill.iconName] || Terminal;
 
                   return (
-                    <div
+                    <span
                       key={skill.name}
-                      className="group/item flex flex-col items-center justify-start gap-1.5 w-full max-w-[72px] cursor-default"
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)]"
                     >
-                      {/* Icon Container */}
-                      <div className="w-12 h-12 rounded-2xl bg-orange-50/80 dark:bg-zinc-900/80 border border-orange-200/60 dark:border-zinc-800 flex items-center justify-center text-stone-600 dark:text-zinc-300 transition-all duration-200 group-hover/item:scale-110 group-hover/item:border-orange-400 dark:group-hover/item:border-zinc-500 group-hover/item:bg-white dark:group-hover/item:bg-zinc-800 shadow-xs">
-                        <IconComponent
-                          size={22}
-                          className="group-hover/item:scale-105 transition-transform"
-                          style={{
-                            color: skill.color,
-                          }}
-                        />
-                      </div>
-
-                      {/* Skill Name */}
-                      <span className="text-[10px] sm:text-[11px] font-mono text-stone-600 dark:text-zinc-400 group-hover/item:text-stone-900 dark:group-hover/item:text-zinc-100 text-center tracking-tight truncate w-full transition-colors mt-0.5">
-                        {skill.name}
-                      </span>
-                    </div>
+                      <IconComponent
+                        size={14}
+                        role={undefined}
+                        aria-hidden="true"
+                        style={skill.color ? { color: skill.color } : undefined}
+                      />
+                      {skill.name}
+                    </span>
                   );
                 })}
               </div>
@@ -211,22 +176,22 @@ export default function SkillsGrid() {
           ))}
         </div>
 
-        {/* ── Mobile Expand/Collapse Toggle ── */}
-        {isMobile && skillGroups.length > 4 && (
+        {skillGroups.length > 4 && (
           <div className="mt-6 flex justify-center sm:hidden">
             <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-50 dark:bg-zinc-900 border border-orange-200 dark:border-zinc-800 text-xs font-mono font-semibold text-stone-700 dark:text-zinc-300 hover:text-stone-900 dark:hover:text-white transition-colors shadow-xs"
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-bg-secondary)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-primary)]"
             >
               {isExpanded ? (
                 <>
                   <span>Show Less</span>
-                  <ChevronUp size={14} />
+                  <ChevronUp size={14} aria-hidden="true" />
                 </>
               ) : (
                 <>
                   <span>Show All Categories ({skillGroups.length})</span>
-                  <ChevronDown size={14} />
+                  <ChevronDown size={14} aria-hidden="true" />
                 </>
               )}
             </button>

@@ -1,8 +1,6 @@
 import { JourneyMilestone } from "@/types";
 
 // ─── Journey Milestones (Chronological) ──────────────────────────────────────
-// Each milestone = a station where the car stops on the timeline.
-// Milestones with multiple images can be clicked to open the interactive gallery modal.
 
 export const journeyMilestones: JourneyMilestone[] = [
   {
@@ -10,25 +8,25 @@ export const journeyMilestones: JourneyMilestone[] = [
     date: "2022-09",
     title: "Started Computer Science Degree",
     description:
-      "First day at university — the beginning of an incredible journey into software engineering, algorithms, and deep backend systems.",
+      "Began undergraduate studies in Computer Science, focusing on data structures, algorithms, operating systems, and backend engineering.",
     category: "education",
-    tags: ["University", "CS", "Beginnings"],
+    tags: ["University", "CS", "Foundations"],
   },
   {
     id: "ai-trainer",
     date: "2023-02 - Present",
-    title: "AI Trainer & Evaluator — Outlier & Alignerr",
+    title: "AI Trainer & Code Evaluator — Outlier & Alignerr",
     description:
-      "Working as a Freelance AI Trainer and Evaluator helping train and fine-tune frontier Large Language Models (LLMs) via RLHF. Designing complex algorithmic coding tasks in Python and C++, evaluating model reasoning steps, and assessing software correctness.",
+      "Design and benchmark complex algorithmic tasks in Python and C++ for LLM training and RLHF. Audit generated code for edge-case correctness, complexity, and reasoning accuracy.",
     category: "work",
-    tags: ["Outlier", "Alignerr", "AI Training", "RLHF", "Code Quality"],
+    tags: ["Outlier", "Alignerr", "RLHF", "Code Evaluation"],
   },
   {
     id: "ecpc-qual-2023",
     date: "2023-10",
     title: "ECPC Qualifications 2023",
     description:
-      "First competitive programming contest — ECPC Qualifications. Got hooked on problem solving, data structures, and competitive programming.",
+      "First Egyptian Collegiate Programming Contest qualification round, competing on timed data structures and problem-solving sets.",
     category: "achievement",
     imageUrl: "/images/journey/ECPCQ2023.jpeg",
     images: ["/images/journey/ECPCQ2023.jpeg"],
@@ -39,7 +37,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     date: "2024-10",
     title: "ECPC Qualifications 2024",
     description:
-      "Returned for the second year of ECPC Qualifications with sharper algorithmic intuition, tackling complex graphs and dynamic programming problems.",
+      "Returned for a second year at ECPC Qualifications, solving graph theory and dynamic programming problems under contest time constraints.",
     category: "achievement",
     imageUrl: "/images/journey/ECPCQ2024.jpeg",
     images: ["/images/journey/ECPCQ2024.jpeg"],
@@ -50,7 +48,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     date: "2025-10",
     title: "ECPC Qualifications 2025",
     description:
-      "Third year competing at ECPC Qualifications. Strong problem solving performance qualified the team to the Egyptian national finals.",
+      "Third year at ECPC Qualifications; team performance qualified us for the Egyptian national finals.",
     category: "achievement",
     imageUrl: "/images/journey/ECPCQ2025.jpeg",
     images: ["/images/journey/ECPCQ2025.jpeg"],
@@ -61,7 +59,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     date: "2025-11",
     title: "ECPC 2025 Finals",
     description:
-      "Reached the prestigious ECPC Egyptian Collegiate Programming Contest Finals! Competed alongside the top university teams in Egypt under coach mentorship.",
+      "Competed in the ECPC National Finals alongside top university programming teams across Egypt.",
     category: "achievement",
     imageUrl: "/images/journey/ECPC2025.jpeg",
     images: [
@@ -73,9 +71,9 @@ export const journeyMilestones: JourneyMilestone[] = [
   {
     id: "graduation",
     date: "2026-06",
-    title: "Graduated! 🎓",
+    title: "B.Sc. in Computer Science — Graduated",
     description:
-      "Graduated with a Computer Science degree. Four years of grinding, building real-world systems, AI healthcare projects, and competitive programming.",
+      "Graduated with a Computer Science degree (Class of 2026) after delivering MindMate (AI + IoT healthcare platform) and four years of competitive programming.",
     category: "education",
     imageUrl: "/images/journey/gradiuation.jpeg",
     images: [
@@ -84,23 +82,14 @@ export const journeyMilestones: JourneyMilestone[] = [
       "/images/journey/gradiuation2.jpeg",
       "/images/journey/gradiuation3.jpeg",
     ],
-    tags: ["Graduation", "Milestone", "CS Degree"],
-  },
-  {
-    id: "current-role",
-    date: "2026-08",
-    title: "Software Engineer",
-    description:
-      "Started my professional career as a Software Engineer, building robust backend architectures, distributed services, and open source tools.",
-    category: "work",
-    tags: ["Career", "Software Engineering"],
+    tags: ["Graduation", "CS Degree"],
   },
   {
     id: "discovery-academy",
     date: "2026-10 - Present",
-    title: "Discovery Academy for Science & Technology",
+    title: "STEM & Robotics Instructor — Discovery Academy",
     description:
-      "STEM & Robotics Instructor at Discovery Academy for Science and Technology. Mentored and instructed students in algorithmic problem solving and robotics, guided technical graduation projects, and coached competitive student teams to tournament rankings.",
+      "Teach algorithms, software fundamentals, and robotics at Discovery Academy for Science and Technology. Supervise graduation projects and coach competitive student teams.",
     category: "work",
     imageUrl: "/images/journey/discovery-academy.jpg",
     images: [
@@ -109,14 +98,14 @@ export const journeyMilestones: JourneyMilestone[] = [
       "/images/journey/3rdplacechampionscoachcodechalleng1.jpeg",
       "/images/journey/3rdplacechampionscoachcodechalleng2.jpeg",
     ],
-    tags: ["Discovery Academy", "STEM", "Robotics", "Graduation Projects", "Instructor"],
+    tags: ["Discovery Academy", "STEM", "Robotics", "Instructor"],
   },
   {
     id: "champions-coach",
     date: "2026-10",
-    title: "3rd Place — Champions Coach Code Challenge 🏆",
+    title: "3rd Place — Champions Coach Code Challenge",
     description:
-      "Honored as a Coach for kids and young students in the Champions Coach Code Challenge! Mentored and guided young brilliant minds through algorithmic problem solving and coding challenges, proudly leading the team to 3rd Place!",
+      "Coached student competitors through algorithmic problem-solving preparation, leading the team to a 3rd Place finish.",
     category: "achievement",
     imageUrl: "/images/journey/3rdplacechampionscoachcodechalleng.jpeg",
     images: [
@@ -124,6 +113,6 @@ export const journeyMilestones: JourneyMilestone[] = [
       "/images/journey/3rdplacechampionscoachcodechalleng1.jpeg",
       "/images/journey/3rdplacechampionscoachcodechalleng2.jpeg",
     ],
-    tags: ["Kids Coach", "Mentorship", "Award", "3rd Place", "Code Challenge"],
+    tags: ["Coaching", "Algorithms", "3rd Place"],
   },
 ];

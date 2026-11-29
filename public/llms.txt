@@ -1,0 +1,44 @@
+# Mohammed Hossam
+
+> Software Engineer specializing in backend architecture, distributed systems, competitive programming, and LLM code evaluation. Computer Science graduate (Class of 2026) based in Cairo, Egypt.
+
+## Summary
+
+- **Role:** Backend & AI Software Engineer
+- **Location:** Cairo, Egypt
+- **Education:** B.Sc. in Computer Science (Class of 2026)
+- **Focus Areas:** Node.js, TypeScript, Python, C++, Go, REST APIs, Microservices, PostgreSQL, MongoDB, Docker, CI/CD, and RLHF/Code Evaluation
+
+## Experience
+
+- **AI Trainer & Code Evaluator — Outlier & Alignerr (2023 – Present):** Design and benchmark algorithmic tasks in Python and C++, evaluate LLM code generation edge cases, and review reasoning correctness.
+- **STEM & Robotics Instructor — Discovery Academy for Science & Technology (2026 – Present):** Teach algorithms and robotics, supervise graduation projects, and coached student teams to 3rd Place in the Champions Coach Code Challenge.
+
+## Selected Projects
+
+- **MindMate — Alzheimer AI & IoT Healthcare Platform:** Full-stack platform linking a Node.js REST API, FastAPI face-recognition service (RetinaFace + ResNet50), Socket.IO alerts, MongoDB, Docker, and ESP32 hardware. ([GitHub](https://github.com/MindMate-Project))
+- **Online Shop — Enterprise Backend System:** 3-tier RBAC backend in Node.js, Express, and MongoDB with JWT authentication, order lifecycle management, and server-side price validation. ([GitHub](https://github.com/mohammedhossam86/Online-Shop))
+- **CodeSync — Real-Time Collaborative Workspace:** Bidirectional WebSockets workspace in TypeScript, Node.js, Socket.IO, and Joi payload validation. ([GitHub](https://github.com/mohammedhossam86/CodeSync))
+- **Tom & Jerry — Pathfinding Arena:** Interactive 2D comparison of A*, Dijkstra, and BFS with dynamic obstacle generation and real-time route metrics. ([GitHub](https://github.com/mohammedhossam86/Tom-Jerry))
+
+## Open Source (GitLab)
+
+- Active contributor to `gitlab-org/gitlab` with 37+ merge requests covering Vue component standards, ESLint rules, CI configuration, and technical documentation.
+- Profile: https://gitlab.com/mohammedhossam86
+
+## Competitive Programming & Teaching
+
+- 4x ECPC Contestant (2023–2025 Qualifications and 2025 National Finals)
+- 2,500+ algorithmic problems solved across Codeforces and LeetCode
+- 200+ students mentored across recorded problem-solving sessions (Loops, Arrays, Strings, Prefix Sums)
+
+## Links
+
+- Portfolio: https://mohammedhossam.dev
+- Resume / CV: https://mohammedhossam.dev/cv.pdf
+- GitHub: https://github.com/mohammedhossam86
+- GitLab: https://gitlab.com/mohammedhossam86
+- LinkedIn: https://www.linkedin.com/in/mohammed-hossam-6705a1302/
+- LeetCode: https://leetcode.com/u/mohammedhossam86/
+- Email: mohammedhossam343@gmail.com
+

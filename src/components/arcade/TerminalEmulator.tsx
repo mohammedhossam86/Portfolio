@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { TomAndJerryGame, GameLevel, manhattanDistance } from "./tomJerryEngine";
 import {
-  Terminal as TerminalIcon,
   RefreshCw,
   Maximize2,
   Minimize2,
@@ -12,18 +11,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Bot,
-  Play,
-  RotateCcw,
-  Sparkles,
 } from "lucide-react";
 
 export default function TerminalEmulator() {
   const [level, setLevel] = useState<GameLevel>(0);
+  const [game, setGame] = useState<TomAndJerryGame>(() => new TomAndJerryGame(0, false));
   const gameRef = useRef<TomAndJerryGame | null>(null);
-  if (!gameRef.current) {
-    gameRef.current = new TomAndJerryGame(0, false);
-  }
-  const [gameState, setGameState] = useState(() => gameRef.current!.getState());
+  useEffect(() => {
+    gameRef.current = game;
+  }, [game]);
+  const [gameState, setGameState] = useState(() => game.getState());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [commandInput, setCommandInput] = useState("");
   const [history, setHistory] = useState<string[]>([
@@ -37,6 +34,7 @@ export default function TerminalEmulator() {
   const resetGame = useCallback((lvl: GameLevel) => {
     const newGame = new TomAndJerryGame(lvl, true);
     gameRef.current = newGame;
+    setGame(newGame);
     setLevel(lvl);
     setGameState(newGame.getState());
     setHistory((prev) => [

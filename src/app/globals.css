@@ -2,231 +2,121 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* =============================================================================
+   Design Tokens — High-Contrast Engineering Palette
+   ============================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  --color-bg-primary: #09090b;     /* zinc-950 */
+  --color-bg-secondary: #121215;   /* restrained dark card surface */
+  --color-bg-tertiary: #18181b;    /* zinc-900 elevated chips/surfaces */
+
+  --color-text-primary: #f4f4f5;   /* zinc-100 */
+  --color-text-secondary: #a1a1aa; /* zinc-400 */
+  --color-text-muted: #9ca3af;     /* gray-400 (>= 6.5:1 on #121215) */
+
+  --color-border: rgba(39, 39, 42, 0.8); /* zinc-800/80 */
+  --color-border-hover: #52525b;         /* zinc-600 */
+
+  --color-accent: #fb923c;         /* orange-400 (high contrast on dark) */
+  --color-accent-solid: #c2410c;   /* orange-700 (WCAG AA with white text) */
+  --color-primary: #fb923c;
+  --color-primary-light: #fdba74;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+html.light {
+  color-scheme: light;
+
+  --color-bg-primary: #fafaf9;     /* stone-50 */
+  --color-bg-secondary: #ffffff;   /* pure white surface */
+  --color-bg-tertiary: #f5f5f4;    /* stone-100 */
+
+  --color-text-primary: #1c1917;   /* stone-900 */
+  --color-text-secondary: #44403c; /* stone-700 */
+  --color-text-muted: #57534e;     /* stone-600 (>= 7:1 on white) */
+
+  --color-border: #e7e5e4;         /* stone-200 */
+  --color-border-hover: #d6d3d1;   /* stone-300 */
+
+  --color-accent: #c2410c;         /* orange-700 (>= 5.1:1 on white/stone-50) */
+  --color-accent-solid: #c2410c;   /* orange-700 (WCAG AA with white text) */
+  --color-primary: #c2410c;
+  --color-primary-light: #c2410c;
+}
+
+/* ─── Base Elements ─────────────────────────────────────────────────────────── */
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
 
-/* =============================================================================
-   Global Styles — Dark Theme Portfolio
-   ============================================================================= */
-
-/* ─── CSS Custom Properties (Design Tokens) ─────────────────────────────────── */
-
-:root {
-  /* ── Futuristic AI Monochrome Design Tokens (Calm Obsidian & Titanium) ── */
-  --color-primary: #f4f4f5;        /* Zinc-100 / Pure Crisp Titanium */
-  --color-primary-light: #ffffff;  /* Pure White */
-  --color-primary-dark: #a1a1aa;   /* Zinc-400 */
-  --color-accent: #71717a;         /* Zinc-500 / Steel */
-  --color-accent-light: #d4d4d8;   /* Zinc-300 / Silver */
-
-  /* Neural AI Indicator */
-  --color-neural: #10b981;         /* Emerald micro status dot */
-
-  /* Dark theme backgrounds (Calm Obsidian & Charcoal) */
-  --color-bg-primary: #050507;     /* Pure Obsidian Deep Black */
-  --color-bg-secondary: #0c0c10;   /* Charcoal / Dark Slate Card Background */
-  --color-bg-tertiary: #141419;    /* Elevated Micro Surfaces */
-
-  /* Text — Ultra-legible contrast */
-  --color-text-primary: #f4f4f5;   /* Crisp Zinc-100 */
-  --color-text-secondary: #a1a1aa; /* Calm Zinc-400 */
-  --color-text-muted: #71717a;     /* Muted Zinc-500 */
-
-  /* Borders — Hairline Precision AI aesthetic */
-  --color-border: #1f1f26;         /* Subtle dark zinc hairline */
-  --color-border-hover: #3f3f46;   /* Zinc-700 on hover */
-
-  /* Status colors */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-
-  /* Gradients — Liquid Silver / Titanium Monochrome */
-  --gradient-primary: linear-gradient(135deg, #ffffff 0%, #e4e4e7 40%, #a1a1aa 100%);
-  --gradient-bg: radial-gradient(ellipse at top, #111116 0%, #050507 80%);
-
-  /* Top-down sports car livery colors (Dark Mode: Cyber Stealth Black & Titanium) */
-  --car-body-1: #0a0a0d;        /* Carbon fiber core */
-  --car-body-2: #18181b;        /* Matte graphite */
-  --car-body-3: #27272a;        /* Dark titanium */
-  --car-body-4: #e4e4e7;        /* Brushed aluminum highlight */
-  --car-stripe: #ffffff;        /* Pure white racing stripes */
-  --car-underglow: rgba(255, 255, 255, 0.12); /* Subtle silver underglow */
-  --car-beam: rgba(255, 255, 255, 0.65);       /* High-beam crisp white xenon */
-  --car-beam-conic: rgba(255, 255, 255, 0.15);
-}
-
-/* ─── Light Mode Overrides (Warm Orange & White Aesthetic) ───────────────── */
-
-html.light {
-  color-scheme: light;
-
-  /* Brand Colors: Vibrant Orange & Warm Amber */
-  --color-primary: #ea580c;        /* Orange-600 */
-  --color-primary-light: #f97316;  /* Orange-500 */
-  --color-primary-dark: #c2410c;   /* Orange-700 */
-  --color-accent: #f59e0b;         /* Amber-500 */
-  --color-accent-light: #fb923c;   /* Orange-400 */
-
-  /* Light Theme Backgrounds: Crisp White & Warm Orange Tint */
-  --color-bg-primary: #fffaf5;     /* Warm white / light orange glow */
-  --color-bg-secondary: #ffffff;   /* Pure white cards */
-  --color-bg-tertiary: #fff7ed;    /* Warm orange surface (orange-50) */
-
-  /* Text: Deep Rich Charcoal for maximum readability */
-  --color-text-primary: #1c1917;   /* Stone-900 */
-  --color-text-secondary: #44403c; /* Stone-700 */
-  --color-text-muted: #78716c;     /* Stone-500 */
-
-  /* Borders: Soft Warm Orange Accents */
-  --color-border: #fed7aa;         /* Orange-200 */
-  --color-border-hover: #f97316;   /* Orange-500 */
-
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #f59e0b 100%);
-  --gradient-bg: radial-gradient(ellipse at top, #fff7ed 0%, #fffaf5 70%);
-
-  /* Top-down sports car livery colors (Light Mode: Racing Orange & Pearl White) */
-  --car-body-1: #9a3412;        /* Rich burnt orange */
-  --car-body-2: #c2410c;        /* Deep racing orange */
-  --car-body-3: #ea580c;        /* Vibrant orange */
-  --car-body-4: #fed7aa;        /* Pearl light orange highlight */
-  --car-stripe: #ffffff;        /* Bold white racing stripes */
-  --car-underglow: #f97316;     /* Warm orange neon underglow */
-  --car-beam: rgba(249, 115, 22, 0.65); /* High-beam golden-orange headlights */
-  --car-beam-conic: rgba(251, 146, 60, 0.3);
-}
-
-/* ─── Light Mode Global Element Overrides ─────────────────────────────────── */
-
-html.light body {
-  background-color: #fffaf5 !important;
-  background-image: 
-    radial-gradient(rgba(234, 88, 12, 0.16) 1px, transparent 1px),
-    radial-gradient(rgba(245, 158, 11, 0.1) 1.5px, transparent 1.5px) !important;
-  background-size: 40px 40px, 80px 80px !important;
-  background-position: 0 0, 20px 20px !important;
-  background-attachment: fixed !important;
-  color: #1c1917 !important;
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 main {
-  background-color: transparent !important;
-  background: transparent !important;
+  background-color: transparent;
 }
 
-/* Transform Dark Cards to Crisp White & Warm Orange Cards */
-html.light .bg-\[\#0b0e18\],
-html.light .bg-\[\#0b0e18\]\/90,
-html.light .bg-\[\#0b0e18\]\/95,
-html.light .bg-\[\#0a0d18\],
-html.light .bg-\[\#0a0d16\],
-html.light .bg-\[\#0a0d16\]\/95,
-html.light .bg-\[\#070912\],
-html.light .bg-\[\#0b0e1a\],
-html.light .bg-\[\#0b0e1a\]\/85,
-html.light .bg-\[\#0b0e1a\]\/90,
-html.light .bg-\[\#0b0e1a\]\/95,
-html.light .bg-\[\#0d1220\],
-html.light .bg-\[\#06080e\],
-html.light .bg-\[\#06080e\]\/95,
-html.light .bg-\[\#0d111a\],
-html.light .bg-\[\#0c101a\],
-html.light .bg-\[\#0c101a\]\/80,
-html.light .bg-\[\#0c101d\],
-html.light .bg-slate-900,
-html.light .bg-slate-900\/80,
-html.light .bg-slate-900\/90,
-html.light .bg-slate-900\/95,
-html.light .bg-slate-950 {
-  background-color: #ffffff !important;
-  border-color: #fed7aa !important;
-  box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03) !important;
+::selection {
+  background: var(--color-accent-solid);
+  color: #ffffff;
 }
 
-/* Secondary Pills & Inner Buttons */
-html.light .bg-slate-800,
-html.light .bg-slate-800\/70,
-html.light .bg-slate-800\/80,
-html.light .bg-slate-800\/90 {
-  background-color: #fff7ed !important;
-  border-color: #fed7aa !important;
-  color: #9a3412 !important;
+/* ─── Shared Surface & Component Classes ────────────────────────────────────── */
+
+.surface-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
-/* Borders in Light Mode */
-html.light .border-slate-800,
-html.light .border-slate-800\/80,
-html.light .border-slate-800\/90,
-html.light .border-slate-700,
-html.light .border-slate-700\/60,
-html.light .border-slate-700\/80 {
-  border-color: #fed7aa !important;
+.surface-card:hover {
+  border-color: var(--color-border-hover);
 }
 
-/* Text Gradient in Light Mode (Warm Orange to Amber) */
-html.light .text-gradient {
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 60%, #f59e0b 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
 }
 
-/* Journey Highway Section in Light Mode */
-html.light #journey {
-  background: linear-gradient(to bottom, #fffaf5, #fff7ed, #fffaf5) !important;
+.tech-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.375rem;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
-html.light .bg-\[\#05070f\] {
-  background-color: #fffaf5 !important;
-}
-
-html.light .from-\[\#05070f\] {
-  --tw-gradient-from: #fffaf5 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgba(255, 250, 245, 0) var(--tw-gradient-to-position) !important;
-}
-
-html.light .bg-\[\#090d18\] {
-  background-color: #f8fafc !important;
-  border-top-color: #f97316 !important;
-}
-
-html.light .text-slate-700\/80 {
-  color: #ea580c !important;
-}
-
-html.light ::selection {
-  background: #ea580c;
-  color: white;
-}
-
-/* ─── Base Styles ─────────────────────────────────────────────────────────── */
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-/* Lunar Space Starry Dotted Canvas Across the entire website */
-body {
-  transition: background-color 700ms cubic-bezier(0.4, 0, 0.2, 1), color 700ms cubic-bezier(0.4, 0, 0.2, 1);
-  background-color: var(--color-bg-primary);
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(250, 204, 21, 0.12) 1px, transparent 1px);
-  background-size: 40px 40px, 80px 80px, 160px 160px;
-  background-position: 0 0, 20px 20px, 60px 60px;
-  background-attachment: fixed;
-  color: var(--color-text-primary);
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* ─── Custom Scrollbar ────────────────────────────────────────────────────── */
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────────── */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -237,29 +127,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: var(--color-border-hover);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border-hover);
-}
-
-/* ─── Selection ───────────────────────────────────────────────────────────── */
-
-::selection {
-  background: var(--color-primary);
-  color: white;
-}
-
-/* ─── Smooth Marquee Animation (for Achievements Gallery) ─────────────────── */
+/* ─── Marquee (GPU-composited) ──────────────────────────────────────────────── */
 
 @keyframes marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -271,286 +150,30 @@ body {
   animation-play-state: paused;
 }
 
-/* ─── Gradient Text ───────────────────────────────────────────────────────── */
+/* ─── View Transitions (Composited opacity only) ────────────────────────────── */
 
-.text-gradient {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── Glass Card Effect ───────────────────────────────────────────────────── */
-
-.glass {
-  background: rgba(12, 12, 16, 0.8);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-}
-
-html.light .glass {
-  background: rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(16px) !important;
-  border-color: #fed7aa !important;
-  box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03) !important;
-}
-
-/* ─── Dark Mode Card & Surface Overrides (Pure Obsidian & Charcoal) ────── */
-
-html.dark .bg-\[\#0b0e18\],
-html.dark .bg-\[\#0b0e18\]\/90,
-html.dark .bg-\[\#0b0e18\]\/95,
-html.dark .bg-\[\#0a0d18\],
-html.dark .bg-\[\#0a0d16\],
-html.dark .bg-\[\#0a0d16\]\/95,
-html.dark .bg-\[\#070912\],
-html.dark .bg-\[\#0b0e1a\],
-html.dark .bg-\[\#0b0e1a\]\/85,
-html.dark .bg-\[\#0b0e1a\]\/90,
-html.dark .bg-\[\#0b0e1a\]\/95,
-html.dark .bg-\[\#0d1220\],
-html.dark .bg-\[\#06080e\],
-html.dark .bg-\[\#06080e\]\/95,
-html.dark .bg-\[\#0d111a\],
-html.dark .bg-\[\#0c101a\],
-html.dark .bg-\[\#0c101a\]\/80,
-html.dark .bg-\[\#0c101d\],
-html.dark .bg-slate-900,
-html.dark .bg-slate-900\/80,
-html.dark .bg-slate-900\/90,
-html.dark .bg-slate-900\/95,
-html.dark .bg-slate-950 {
-  background-color: #0c0c10 !important;
-  border-color: #1f1f26 !important;
-}
-
-html.dark .bg-slate-800,
-html.dark .bg-slate-800\/70,
-html.dark .bg-slate-800\/80,
-html.dark .bg-slate-800\/90 {
-  background-color: #141419 !important;
-  border-color: #27272e !important;
-}
-
-/* ─── Glow Effect (Calm Silver/White Neural Glow) ────────────────────────── */
-
-.glow {
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
-}
-
-.glow-text {
-  text-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
-}
-
-/* ─── Sunrise / Sunset Gradual Lighting Transition ─────────────────────── */
 ::view-transition-old(root) {
-  animation: 750ms cubic-bezier(0.4, 0, 0.2, 1) both sunrise-fade-out;
-  mix-blend-mode: normal;
+  animation: 250ms ease both theme-fade-out;
 }
 
 ::view-transition-new(root) {
-  animation: 750ms cubic-bezier(0.4, 0, 0.2, 1) both sunrise-fade-in;
-  mix-blend-mode: normal;
+  animation: 250ms ease both theme-fade-in;
 }
 
-@keyframes sunrise-fade-out {
-  0% {
-    opacity: 1;
-    filter: brightness(1);
-  }
-  100% {
-    opacity: 0;
-    filter: brightness(1.15);
-  }
-}
-
-@keyframes sunrise-fade-in {
-  0% {
-    opacity: 0;
-    filter: brightness(0.85);
-  }
-  100% {
-    opacity: 1;
-    filter: brightness(1);
-  }
-}
-
-/* ─── Celestial World Animations (Stars, Shooting Stars & Clouds) ────────── */
-
-@keyframes celestial-twinkle {
-  0%, 100% {
-    opacity: 0.2;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25);
-  }
-}
-
-.celestial-twinkle {
-  animation: celestial-twinkle infinite ease-in-out;
-}
-
-@keyframes celestial-cloud-drift {
-  0% {
-    transform: translate3d(-100%, 0, 0);
-  }
-  100% {
-    transform: translate3d(calc(100vw + 100%), 0, 0);
-  }
-}
-
-.celestial-cloud-drift-slow {
-  animation: celestial-cloud-drift 90s linear infinite;
-  will-change: transform;
-}
-
-.celestial-cloud-drift-mid {
-  animation: celestial-cloud-drift 65s linear infinite;
-  animation-delay: -25s;
-  will-change: transform;
-}
-
-.celestial-cloud-drift-fast {
-  animation: celestial-cloud-drift 45s linear infinite;
-  animation-delay: -10s;
-  will-change: transform;
-}
-
-.celestial-cloud-drift-slowest {
-  animation: celestial-cloud-drift 120s linear infinite;
-  animation-delay: -50s;
-  will-change: transform;
-}
-
-@keyframes shooting-star {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0);
-    opacity: 0;
-  }
-  10% {
-    transform: translate3d(-50px, 40px, 0) rotate(-35deg) scaleX(1);
+@keyframes theme-fade-out {
+  from {
     opacity: 1;
   }
-  28% {
-    transform: translate3d(-240px, 190px, 0) rotate(-35deg) scaleX(1.4);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(-320px, 250px, 0) rotate(-35deg) scaleX(0);
+  to {
     opacity: 0;
   }
 }
 
-.shooting-star {
-  position: absolute;
-  height: 2px;
-  background: linear-gradient(90deg, #ffffff, rgba(255, 255, 255, 0));
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: drop-shadow(0 0 6px #ffffff);
-  opacity: 0;
-}
-
-.shooting-star-1 {
-  top: 15%;
-  right: 18%;
-  width: 120px;
-  animation: shooting-star 11s infinite ease-in-out;
-  animation-delay: 2s;
-}
-
-.shooting-star-2 {
-  top: 42%;
-  right: 32%;
-  width: 90px;
-  animation: shooting-star 16s infinite ease-in-out;
-  animation-delay: 7s;
-}
-
-.shooting-star-3 {
-  top: 72%;
-  right: 14%;
-  width: 110px;
-  animation: shooting-star 14s infinite ease-in-out;
-  animation-delay: 12s;
-}
-
-/* ─── Daytime Golden Shooting Flares (Solar Streaks in Light Mode) ─────── */
-
-@keyframes solar-shooting-flare {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0);
+@keyframes theme-fade-in {
+  from {
     opacity: 0;
   }
-  12% {
-    transform: translate3d(-70px, 50px, 0) rotate(-35deg) scaleX(1);
+  to {
     opacity: 1;
   }
-  28% {
-    transform: translate3d(-280px, 200px, 0) rotate(-35deg) scaleX(1.4);
-    opacity: 0.9;
-  }
-  45% {
-    transform: translate3d(-420px, 300px, 0) rotate(-35deg) scaleX(1);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(-450px, 320px, 0) rotate(-35deg) scaleX(0);
-    opacity: 0;
-  }
 }
-
-.solar-shooting-flare {
-  position: absolute;
-  height: 3px;
-  background: linear-gradient(90deg, #ffffff 0%, #fbbf24 35%, #ea580c 80%, transparent 100%);
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: drop-shadow(0 0 10px #f59e0b) drop-shadow(0 0 20px rgba(234, 88, 12, 0.8));
-  opacity: 0;
-  z-index: 2;
-}
-
-.solar-shooting-flare-1 {
-  top: 14%;
-  right: 12%;
-  width: 170px;
-  animation: solar-shooting-flare 9s infinite ease-out;
-  animation-delay: 1.5s;
-}
-
-.solar-shooting-flare-2 {
-  top: 38%;
-  right: 26%;
-  width: 140px;
-  animation: solar-shooting-flare 13s infinite ease-out;
-  animation-delay: 5.5s;
-}
-
-.solar-shooting-flare-3 {
-  top: 68%;
-  right: 16%;
-  width: 160px;
-  animation: solar-shooting-flare 11s infinite ease-out;
-  animation-delay: 9s;
-}
-
-@keyframes solar-dust-rise {
-  0% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-35px) translateX(12px);
-  }
-  100% {
-    transform: translateY(-70px) translateX(-8px);
-  }
-}
-
-.solar-dust-rise {
-  animation: solar-dust-rise infinite ease-in-out alternate;
-  will-change: transform;
-}
-

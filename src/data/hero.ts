@@ -2,12 +2,12 @@ import { HeroData } from "@/types";
 
 export const heroData: HeroData = {
   name: "Mohammed Hossam",
-  headline: "Backend Engineer & AI Engineer",
+  headline: "Backend Engineer & AI Evaluator",
   tagline:
-    "Building scalable distributed backend architectures, high-concurrency microservices, and evaluating frontier AI models. Active GitLab Core Contributor and 4× ECPC Contestant.",
+    "Software engineer building scalable backend services, low-latency APIs, and code evaluation benchmarks for LLMs. GitLab core contributor and 4x ECPC contestant.",
   roles: [
     "Backend Engineer",
-    "AI & RLHF Evaluator",
+    "AI & RLHF Code Evaluator",
     "GitLab Core Contributor",
     "Competitive Programmer (ECPC)",
     "STEM & Robotics Instructor",
@@ -16,7 +16,7 @@ export const heroData: HeroData = {
     { label: "Problems Solved", value: "2,500+", icon: "Code2" },
     { label: "GitLab Core MRs", value: "37+", icon: "GitMerge" },
     { label: "Students Mentored", value: "200+", icon: "Users" },
-    { label: "Production Projects", value: "15+", icon: "Rocket" },
+    { label: "Projects Built", value: "15+", icon: "FolderGit2" },
   ],
   resumeUrl: "/cv.pdf",
   avatarUrl: "/images/profile.jpg",

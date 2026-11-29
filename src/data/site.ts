@@ -5,9 +5,9 @@ import { SiteMetadata, NavItem, SocialLink } from "@/types";
 export const siteMetadata: SiteMetadata = {
   title: "Mohammed Hossam — Backend & AI Engineer",
   description:
-    "Backend Engineer & AI Specialist specializing in high-performance distributed systems, microservices, 37+ GitLab Core MRs, and RLHF AI Model Evaluation. 4× ECPC Contestant.",
+    "Software Engineer specializing in backend architecture, distributed systems, algorithmic problem solving, and LLM code evaluation. GitLab core contributor and 4x ECPC contestant.",
   url: "https://mohammedhossam.dev",
-  ogImage: "/images/og-image.png",
+  ogImage: "/images/profile.jpg",
   author: "Mohammed Hossam",
 };
 
@@ -24,7 +24,7 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "#contact", icon: "Mail" },
 ];
 
-// ─── Social Links (Floating Dock) ────────────────────────────────────────────
+// ─── Social Links (Footer) ───────────────────────────────────────────────────
 
 export const socialLinks: SocialLink[] = [
   {
@@ -44,17 +44,12 @@ export const socialLinks: SocialLink[] = [
   },
   {
     platform: "leetcode",
-    url: "https://leetcode.com/u/mohammedhossam86/", // LeetCode profile
+    url: "https://leetcode.com/u/mohammedhossam86/",
     label: "LeetCode Profile",
   },
   {
     platform: "email",
     url: "mailto:mohammedhossam343@gmail.com",
     label: "Send Email",
-  },
-  {
-    platform: "cv",
-    url: "/cv.pdf",
-    label: "Download CV",
   },
 ];

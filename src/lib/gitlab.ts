@@ -24,7 +24,7 @@ const REVALIDATE_SECONDS = 3600; // re-fetch every 1 hour (ISR)
 export async function fetchGitLabMergeRequests(): Promise<
   GitLabMergeRequest[]
 > {
-  const { baseUrl, username, accessToken, maxResults } = gitlabConfig;
+  const { baseUrl, username, accessToken } = gitlabConfig;
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",

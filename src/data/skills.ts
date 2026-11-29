@@ -24,7 +24,7 @@ export const skillGroups: SkillGroup[] = [
     dotColor: "#a855f7", // Purple
     items: [
       { name: "Node.js", iconName: "SiNodedotjs", color: "#339933" },
-      { name: "Express", iconName: "SiExpress", color: "#ffffff" },
+      { name: "Express", iconName: "SiExpress" },
       { name: "NestJS", iconName: "SiNestjs", color: "#E0234E" },
       { name: "REST APIs", iconName: "TbApi", color: "#38bdf8" },
       { name: "Microservices", iconName: "TbTopologyComplex", color: "#a855f7" },
@@ -51,7 +51,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "A* Search", iconName: "Bot", color: "#22d3ee" },
       { name: "Dijkstra", iconName: "Cpu", color: "#38bdf8" },
       { name: "BFS Search", iconName: "Network", color: "#4ade80" },
-      { name: "RLHF / LLMs", iconName: "Sparkles", color: "#f59e0b" },
+      { name: "RLHF / LLMs", iconName: "BrainCircuit", color: "#f59e0b" },
       { name: "Model Eval", iconName: "ShieldCheck", color: "#10b981" },
       { name: "Graph Theory", iconName: "Network", color: "#a855f7" },
       { name: "Dynamic Prog", iconName: "Cpu", color: "#c084fc" },
@@ -75,10 +75,10 @@ export const skillGroups: SkillGroup[] = [
     title: "FRAMEWORKS",
     dotColor: "#10b981", // Emerald
     items: [
-      { name: "Next.js", iconName: "SiNextdotjs", color: "#ffffff" },
+      { name: "Next.js", iconName: "SiNextdotjs" },
       { name: "React", iconName: "SiReact", color: "#61DAFB" },
       { name: "FastAPI", iconName: "SiFastapi", color: "#009688" },
-      { name: "Django", iconName: "SiDjango", color: "#092E20" },
+      { name: "Django", iconName: "SiDjango", color: "#15803d" },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const skillGroups: SkillGroup[] = [
     dotColor: "#f97316", // Orange
     items: [
       { name: "Git", iconName: "SiGit", color: "#F05032" },
-      { name: "GitHub", iconName: "SiGithub", color: "#ffffff" },
+      { name: "GitHub", iconName: "SiGithub" },
       { name: "GitLab", iconName: "SiGitlab", color: "#FC6D26" },
       { name: "Postman", iconName: "SiPostman", color: "#FF6C37" },
       { name: "VS Code", iconName: "TbBrandVscode", color: "#007ACC" },

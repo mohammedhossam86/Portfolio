@@ -2,27 +2,21 @@ import { AboutData } from "@/types";
 
 export const aboutData: AboutData = {
   name: "Mohammed Hossam",
-  title: "Backend Engineer & AI Evaluator",
+  title: "Backend & AI Software Engineer",
   location: "Cairo, Egypt",
   avatarUrl: "/images/profile.jpg",
   bio: [
-    "I am a Software Engineer focused on Backend Systems and Problem Solving, with a deep background in Competitive Programming. I study Computer Science, specializing in robust backend architecture, scalable microservices, and high-performance APIs.",
-    "Since early 2023, I have been working as a freelance AI Trainer & Code Evaluator with platforms like Outlier and Alignerr. In this role, I write and benchmark complex algorithmic problems in Python and C++, review code generation edge cases, and evaluate model reasoning.",
-    "I am an active Open Source contributor with 37+ verified merge requests to GitLab's core enterprise repository (gitlab-org/gitlab). I also mentor and teach STEM, algorithms, and robotics at Discovery Academy for Science and Technology, where I guided student graduation projects to 3rd Place in the Champions Coach Code Challenge.",
+    "I am a Computer Science graduate (Class of 2026) focused on backend engineering, distributed systems, and algorithmic problem solving. My core work centers on Node.js, TypeScript, Python, and C++ services designed for reliability and clean API contracts.",
+    "Since early 2023, I have worked as a freelance AI Trainer and Code Evaluator with Outlier and Alignerr—authoring algorithmic benchmarks in Python and C++, auditing code-generation edge cases, and evaluating model reasoning.",
+    "Outside client work, I have authored 37+ merge requests to GitLab's core repository (gitlab-org/gitlab) and teach algorithms and robotics at Discovery Academy, where I coached student teams to 3rd Place in the Champions Coach Code Challenge.",
   ],
   pills: [
     "Backend & Distributed Systems",
-    "Computer Science (Class of 2026)",
-    "Outlier & Alignerr AI Trainer",
+    "Computer Science Graduate (Class of 2026)",
+    "Outlier & Alignerr AI Evaluator",
     "GitLab Core Contributor (37+ MRs)",
-    "4× ECPC Contestant",
-    "STEM Instructor — Discovery Academy",
+    "4x ECPC Contestant",
+    "STEM & Robotics Instructor — Discovery Academy",
     "2,500+ Problems Solved",
-  ],
-  stats: [
-    { label: "Problems Solved", value: "2,500+" },
-    { label: "ECPC Participations", value: "4 Years" },
-    { label: "Code Evaluation", value: "3+ Years" },
-    { label: "Students Mentored", value: "200+" },
   ],
 };

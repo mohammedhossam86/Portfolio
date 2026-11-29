@@ -219,7 +219,7 @@ export interface AboutData {
   avatarUrl: string;
   bio: string[];
   pills: string[];
-  stats: {
+  stats?: {
     label: string;
     value: string;
   }[];

@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const mrs = await fetchGitLabMergeRequests();
     return NextResponse.json(mrs);
-  } catch (error) {
+  } catch {
     return NextResponse.json([], { status: 500 });
   }
 }
