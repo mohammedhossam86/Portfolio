@@ -125,7 +125,7 @@ export default function MotionProvider({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="fixed bottom-5 right-5 z-[110] inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--color-border-hover)] bg-[var(--color-bg-secondary)] shadow-lg font-mono text-xs font-medium text-[var(--color-text-primary)] pointer-events-none"
+                className="fixed bottom-5 right-5 z-[110] inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--color-border-hover)] bg-[var(--color-bg-secondary)] font-mono text-xs font-medium text-[var(--color-text-primary)] pointer-events-none"
               >
                 <Check
                   size={14}

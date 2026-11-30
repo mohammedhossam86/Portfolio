@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { achievementPhotos } from "@/data/gallery";
@@ -50,6 +50,58 @@ export default function AchievementsGallery() {
   const activePhoto =
     selectedPhotoIndex !== null ? filteredPhotos[selectedPhotoIndex] : null;
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const isDialogOpen = selectedPhotoIndex !== null;
+
+  useEffect(() => {
+    if (!isDialogOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    restoreFocusRef.current = previouslyFocused;
+
+    const focusFrame = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setSelectedPhotoIndex(null);
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown, true);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", handleKeyDown, true);
+      restoreFocusRef.current?.focus?.();
+    };
+  }, [isDialogOpen]);
+
   return (
     <section id="gallery" className="relative py-16 sm:py-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
@@ -75,7 +127,7 @@ export default function AchievementsGallery() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                   selectedCategory === cat.id
-                    ? "bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950"
+                    ? "bg-[var(--color-accent-solid)] text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] border border-[var(--color-border)] hover:text-[var(--color-text-primary)]"
                 }`}
               >
@@ -108,6 +160,10 @@ export default function AchievementsGallery() {
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/85"
           >
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${activePhoto.caption || activePhoto.alt} — photo ${selectedPhotoIndex! + 1} of ${filteredPhotos.length}`}
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
@@ -132,7 +188,7 @@ export default function AchievementsGallery() {
                     type="button"
                     onClick={prevPhoto}
                     aria-label="Previous photo"
-                    className="p-1.5 rounded-lg border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                    className="inline-flex items-center justify-center w-11 h-11 -m-2 rounded-lg border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                   >
                     <ChevronLeft size={18} aria-hidden="true" />
                   </button>
@@ -140,15 +196,16 @@ export default function AchievementsGallery() {
                     type="button"
                     onClick={nextPhoto}
                     aria-label="Next photo"
-                    className="p-1.5 rounded-lg border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                    className="inline-flex items-center justify-center w-11 h-11 -m-2 rounded-lg border border-[var(--color-border)] hover:border-[var(--color-border-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                   >
                     <ChevronRight size={18} aria-hidden="true" />
                   </button>
                   <button
+                    ref={closeBtnRef}
                     type="button"
                     onClick={closeModal}
                     aria-label="Close modal"
-                    className="p-1.5 rounded-lg border border-[var(--color-border)] hover:border-red-500/50 text-[var(--color-text-secondary)] hover:text-red-400 transition-colors ml-2"
+                    className="inline-flex items-center justify-center w-11 h-11 -m-2 rounded-lg border border-[var(--color-border)] hover:border-red-500/50 text-[var(--color-text-secondary)] hover:text-red-400 transition-colors ml-2"
                   >
                     <X size={18} aria-hidden="true" />
                   </button>
@@ -206,10 +263,12 @@ function MarqueeRow({ photos, onPhotoClick, direction = "left" }: MarqueeRowProp
         }}
       >
         {repeated.map((photo, i) => (
-          <div
+          <button
+            type="button"
             key={`${photo.id}-${i}`}
             onClick={() => onPhotoClick(photo)}
-            className="group relative h-56 sm:h-64 w-72 sm:w-80 shrink-0 rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-secondary)] cursor-pointer transition-colors hover:border-[var(--color-border-hover)]"
+            aria-label={`View ${photo.caption || photo.alt}`}
+            className="group relative h-56 sm:h-64 w-72 sm:w-80 shrink-0 rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-secondary)] cursor-pointer transition-colors hover:border-[var(--color-border-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-primary)] text-left"
           >
             <Image
               src={photo.src}
@@ -231,11 +290,11 @@ function MarqueeRow({ photos, onPhotoClick, direction = "left" }: MarqueeRowProp
                   {formatDate(photo.date)}
                 </span>
               )}
-              <h3 className="text-sm font-bold text-white line-clamp-1">
+              <span className="text-sm font-bold text-white line-clamp-1 block">
                 {photo.caption || photo.alt}
-              </h3>
+              </span>
             </div>
-          </div>
+          </button>
         ))}
       </motion.div>
     </div>

@@ -178,7 +178,7 @@ export default function TerminalEmulator() {
 
   return (
     <div
-      className={`relative flex flex-col rounded-3xl border border-orange-200/80 dark:border-slate-800 bg-white dark:bg-[#07090e] shadow-2xl transition-all duration-300 font-mono ${
+      className={`relative flex flex-col rounded-3xl border border-orange-200/80 dark:border-slate-800 bg-white dark:bg-[#07090e] transition-all duration-300 font-mono ${
         isFullscreen
           ? "fixed inset-4 z-50 rounded-2xl h-[calc(100vh-32px)]"
           : "w-full overflow-hidden"
@@ -267,7 +267,7 @@ export default function TerminalEmulator() {
         </div>
 
         {/* Algorithm Switcher in Terminal HUD */}
-        <div className="flex items-center gap-1.5 rounded-lg bg-orange-100/60 dark:bg-slate-900 border border-orange-200/80 dark:border-slate-800 p-0.5 text-[10px]">
+        <div className="flex items-center gap-1.5 rounded-lg bg-orange-100/60 dark:bg-slate-900 border border-orange-200/80 dark:border-slate-800 p-0.5 text-[11px]">
           <button
             onClick={() => {
               gameRef.current?.setAlgorithm("astar");
@@ -420,7 +420,7 @@ export default function TerminalEmulator() {
           <button
             onClick={() => handleMove("up")}
             aria-label="Up"
-            className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
           >
             <ArrowUp size={16} />
           </button>
@@ -428,21 +428,21 @@ export default function TerminalEmulator() {
           <button
             onClick={() => handleMove("left")}
             aria-label="Left"
-            className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
           >
             <ArrowLeft size={16} />
           </button>
           <button
             onClick={() => handleMove("down")}
             aria-label="Down"
-            className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
           >
             <ArrowDown size={16} />
           </button>
           <button
             onClick={() => handleMove("right")}
             aria-label="Right"
-            className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-slate-700 active:scale-95 text-stone-800 dark:text-slate-200 flex items-center justify-center transition-all border border-orange-200 dark:border-slate-700 shadow-sm"
           >
             <ArrowRight size={16} />
           </button>

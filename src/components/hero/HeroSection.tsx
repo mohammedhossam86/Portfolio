@@ -94,7 +94,7 @@ function KineticHeroName({ name }: { name: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 28 }}
-            className="pointer-events-none hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-secondary)] shadow-sm font-mono text-[11px] font-medium text-[var(--color-accent)] absolute right-0 -top-7 whitespace-nowrap"
+             className="pointer-events-none hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-secondary)] font-mono text-[11px] font-medium text-[var(--color-accent)] absolute right-0 -top-7 whitespace-nowrap"
           >
             @mohammedhossam86
           </motion.span>
@@ -279,7 +279,7 @@ function DeveloperTerminalCard() {
       </div>
 
       {/* Terminal Body */}
-      <div className="p-4 sm:p-5 min-h-[228px] font-mono text-xs sm:text-[13px] leading-relaxed bg-[var(--color-bg-secondary)]">
+      <div className="p-4 sm:p-5 min-h-[228px] font-mono text-xs sm:text-sm leading-relaxed bg-[var(--color-bg-secondary)]">
         {activeTab === "profile" && (
           <div
             id="hero-panel-profile"
@@ -469,7 +469,7 @@ export default function HeroSection() {
               <Magnetic className="block w-full sm:inline-block sm:w-auto">
                 <a
                   href="#projects"
-                  className="tactile-press group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+                  className="tactile-press group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs sm:text-sm font-semibold bg-[var(--color-accent-solid)] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
                 >
                   <span>View Projects</span>
                   <ArrowRight

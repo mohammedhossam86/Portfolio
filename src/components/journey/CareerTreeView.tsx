@@ -124,8 +124,8 @@ const BRANCH_STYLES: Record<
 > = {
   root: {
     strokeClass: "stroke-[var(--color-accent)]",
-    fillClass: "fill-[#c2410c] dark:fill-orange-400",
-    softFillClass: "fill-[#c2410c]/15 dark:fill-orange-400/15",
+    fillClass: "fill-[var(--color-accent-solid)] dark:fill-orange-400",
+    softFillClass: "fill-[var(--color-accent-solid)]/15 dark:fill-orange-400/15",
     textClass: "text-[var(--color-accent)]",
     badgeBgClass: "bg-orange-500/10 text-[#9a3412] dark:text-orange-300 border-orange-500/30",
   },
@@ -137,9 +137,9 @@ const BRANCH_STYLES: Record<
     badgeBgClass: "bg-sky-500/10 text-sky-900 dark:text-sky-300 border-sky-500/30",
   },
   work: {
-    strokeClass: "stroke-[#c2410c] dark:stroke-orange-400",
-    fillClass: "fill-[#c2410c] dark:fill-orange-400",
-    softFillClass: "fill-[#c2410c]/15 dark:fill-orange-400/15",
+    strokeClass: "stroke-[var(--color-accent-solid)] dark:stroke-orange-400",
+    fillClass: "fill-[var(--color-accent-solid)] dark:fill-orange-400",
+    softFillClass: "fill-[var(--color-accent-solid)]/15 dark:fill-orange-400/15",
     textClass: "text-[#9a3412] dark:text-orange-400",
     badgeBgClass: "bg-orange-500/10 text-[#9a3412] dark:text-orange-300 border-orange-500/30",
   },
@@ -758,12 +758,12 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                           layoutId="tree-mode-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-md bg-[#c2410c] dark:bg-zinc-100"
+                          className="absolute inset-0 rounded-md bg-[var(--color-accent-solid)] dark:bg-zinc-100"
                         />
                       )}
                       <span className="relative z-10">{item.label}</span>
                       <span
-                        className={`relative z-10 hidden sm:inline ml-1 text-[10px] font-normal ${
+                        className={`relative z-10 hidden sm:inline ml-1 text-[11px] font-normal ${
                           isActive
                             ? "text-white dark:text-zinc-800"
                             : "text-[var(--color-text-muted)]"
@@ -785,7 +785,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                 aria-label={isTraversing ? "Pause tree traversal" : "Traverse tree nodes automatically"}
                 className={`tactile-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
                   isTraversing
-                    ? "bg-[#c2410c] dark:bg-zinc-100 border-transparent text-white dark:text-zinc-950"
+                    ? "bg-[var(--color-accent-solid)] dark:bg-zinc-100 border-transparent text-white dark:text-zinc-950"
                     : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
                 }`}
               >
@@ -852,7 +852,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                           layoutId="tree-year-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-md bg-[#c2410c] dark:bg-zinc-100"
+                          className="absolute inset-0 rounded-md bg-[var(--color-accent-solid)] dark:bg-zinc-100"
                         />
                       )}
                       <span className="relative z-10">{yr.label}</span>
@@ -1172,7 +1172,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
               <GitFork size={13} aria-hidden="true" className="text-[var(--color-accent)] shrink-0" />
               <span className="truncate">root · Mohammed Hossam</span>
             </span>
-            <span className="text-[10px] text-[var(--color-text-muted)] shrink-0">
+            <span className="text-[11px] text-[var(--color-text-muted)] shrink-0">
               #{orderIndexMap.get("root")} · 2022–2026
             </span>
           </button>
@@ -1207,7 +1207,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                   <span className={`font-semibold ${style.textClass}`}>
                     {branchNode.shortLabel}
                   </span>
-                  <span className="text-[10px] text-[var(--color-text-muted)]">
+                  <span className="text-[11px] text-[var(--color-text-muted)]">
                     #{orderIndexMap.get(branchId)} · {branchNode.badgeDate}
                   </span>
                 </button>
@@ -1227,21 +1227,21 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                         onClick={() => selectNode(leafId, true)}
                         className={`tactile-press w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg border font-mono text-xs text-left transition-all cursor-pointer ${
                           isLeafSelected
-                            ? "border-[var(--color-accent)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] font-semibold shadow-sm"
+                            ? "border-[var(--color-accent)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] font-semibold"
                             : "border-[var(--color-border)] bg-[var(--color-bg-secondary)]/50 text-[var(--color-text-secondary)]"
                         } ${!isLeafMatched ? "opacity-30" : ""}`}
                       >
                         <span className="inline-flex items-center gap-2 min-w-0">
                           {orderNum && (
                             <span
-                              className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] border shrink-0 ${style.badgeBgClass}`}
+                              className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] border shrink-0 ${style.badgeBgClass}`}
                             >
                               #{orderNum}
                             </span>
                           )}
                           <span className="truncate">{leaf.shortLabel}</span>
                         </span>
-                        <span className="text-[10px] text-[var(--color-text-muted)] shrink-0">
+                        <span className="text-[11px] text-[var(--color-text-muted)] shrink-0">
                           {leaf.badgeDate}
                         </span>
                       </button>
@@ -1296,7 +1296,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     {orderIndexMap.get(selectedNode.id) && (
-                      <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#c2410c] text-white dark:bg-zinc-100 dark:text-zinc-950 tabular-nums">
+                      <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[var(--color-accent-solid)] text-white dark:bg-zinc-100 dark:text-zinc-950 tabular-nums">
                         #{orderIndexMap.get(selectedNode.id)}
                       </span>
                     )}
@@ -1368,7 +1368,7 @@ export default function CareerTreeView({ onInspectMilestone }: CareerTreeViewPro
           <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
             Arrows: move · Space: open/close node · Esc: close
           </span>
-          <div className="flex items-center gap-3 font-mono text-[10px]" aria-hidden="true">
+          <div className="flex items-center gap-3 font-mono text-[11px]" aria-hidden="true">
             <span className={BRANCH_STYLES.edu.textClass}>edu/</span>
             <span className={BRANCH_STYLES.work.textClass}>work/</span>
             <span className={BRANCH_STYLES.cp.textClass}>cp/</span>

@@ -95,7 +95,7 @@ export default function TeachingPlaylist() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
 
                   <div className="relative z-10 flex flex-col items-center gap-3">
-                    <span className="w-16 h-16 rounded-full bg-[#c2410c] text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                    <span className="w-16 h-16 rounded-full bg-[var(--color-accent-solid)] text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                       <Play size={26} aria-hidden="true" className="ml-0.5 fill-white" />
                     </span>
                     <span className="text-xs sm:text-sm font-semibold text-white font-mono">

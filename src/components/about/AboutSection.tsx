@@ -10,11 +10,10 @@ import { User, MapPin, Mail, Trophy } from "lucide-react";
 
 export default function AboutSection() {
   return (
-    <section
-      id="about"
-      className="relative py-16 sm:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="about" className="section-alt relative py-16 sm:py-24">
+      <div aria-hidden="true" className="about-band-rule" />
+      <div aria-hidden="true" className="about-band-fade" />
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

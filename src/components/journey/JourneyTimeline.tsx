@@ -111,7 +111,7 @@ export default function JourneyTimeline() {
       case "achievement":
         return <Trophy size={15} aria-hidden="true" className="text-amber-600 dark:text-amber-400" />;
       case "work":
-        return <Briefcase size={15} aria-hidden="true" className="text-[#c2410c] dark:text-orange-400" />;
+        return <Briefcase size={15} aria-hidden="true" className="text-[var(--color-accent-solid)] dark:text-orange-400" />;
       default:
         return <Compass size={15} aria-hidden="true" className="text-emerald-600 dark:text-emerald-400" />;
     }
@@ -168,7 +168,7 @@ export default function JourneyTimeline() {
                     layoutId="journey-view-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                    className="absolute inset-0 rounded-lg bg-[var(--color-accent-solid)] dark:bg-zinc-100"
                   />
                 )}
                 <LayoutGrid size={14} aria-hidden="true" className="relative z-10" />
@@ -189,7 +189,7 @@ export default function JourneyTimeline() {
                     layoutId="journey-view-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                    className="absolute inset-0 rounded-lg bg-[var(--color-accent-solid)] dark:bg-zinc-100"
                   />
                 )}
                 <GitFork size={14} aria-hidden="true" className="relative z-10" />
@@ -216,26 +216,18 @@ export default function JourneyTimeline() {
                     type="button"
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`tactile-press shrink-0 snap-start relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                    className={`journey-filter tactile-press shrink-0 snap-start inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-mono font-semibold transition-colors cursor-pointer ${
                       isSelected
-                        ? "border-transparent text-white dark:text-zinc-950"
-                        : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+                        ? "is-active border-transparent"
+                        : "text-[var(--color-text-secondary)] border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
                     }`}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="journey-category-pill"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        aria-hidden="true"
-                        className="absolute -inset-px rounded-lg bg-[#c2410c] dark:bg-zinc-100"
-                      />
-                    )}
                     <Icon size={13} aria-hidden="true" className="relative z-10" />
                     <span className="relative z-10">{cat.label}</span>
                     <span
-                      className={`relative z-10 px-1.5 py-0.5 rounded text-[10px] ${
+                      className={`journey-count relative z-10 px-1.5 py-0.5 rounded text-[11px] ${
                         isSelected
-                          ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
+                          ? ""
                           : "bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]"
                       }`}
                     >

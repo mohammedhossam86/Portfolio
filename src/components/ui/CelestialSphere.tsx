@@ -133,7 +133,7 @@ function SunSphereSVG() {
   return (
     <motion.svg
       viewBox="0 0 200 200"
-      className="w-full h-full relative z-10 drop-shadow-2xl"
+      className="w-full h-full relative z-10"
       animate={{ y: [-3, 3, -3] }}
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >
@@ -225,7 +225,7 @@ function MoonSphereSVG() {
   return (
     <motion.svg
       viewBox="0 0 200 200"
-      className="w-full h-full relative z-10 drop-shadow-2xl"
+      className="w-full h-full relative z-10"
       animate={{ y: [-3, 3, -3] }}
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >

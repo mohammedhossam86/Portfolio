@@ -238,7 +238,7 @@ export default function VisualGameCanvas() {
             title="Toggle Path Trail"
             className={`p-1.5 rounded-lg border transition-colors flex items-center justify-center ${
               showPathTrail
-                ? "bg-[#c2410c] text-white border-[#c2410c]"
+                ? "bg-[var(--color-accent-solid)] text-white border-[var(--color-accent-solid)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
             }`}
           >
@@ -271,7 +271,7 @@ export default function VisualGameCanvas() {
               onClick={() => handleAlgorithmChange("astar")}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
                 algorithm === "astar"
-                  ? "bg-[#c2410c] text-white font-semibold"
+                  ? "bg-[var(--color-accent-solid)] text-white font-semibold"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
               }`}
             >
@@ -283,7 +283,7 @@ export default function VisualGameCanvas() {
               onClick={() => handleAlgorithmChange("dijkstra")}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
                 algorithm === "dijkstra"
-                  ? "bg-[#c2410c] text-white font-semibold"
+                  ? "bg-[var(--color-accent-solid)] text-white font-semibold"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
               }`}
             >
@@ -295,7 +295,7 @@ export default function VisualGameCanvas() {
               onClick={() => handleAlgorithmChange("bfs")}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors ${
                 algorithm === "bfs"
-                  ? "bg-[#c2410c] text-white font-semibold"
+                  ? "bg-[var(--color-accent-solid)] text-white font-semibold"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
               }`}
             >
@@ -437,7 +437,7 @@ export default function VisualGameCanvas() {
               Pathfinding algorithm benchmark: nodes visited, path steps, and execution time
             </caption>
             <thead>
-              <tr className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
+              <tr className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
                 <th scope="col" className="py-1 pr-4 font-semibold">Algorithm</th>
                 <th scope="col" className="py-1 pr-4 font-semibold text-right">Nodes Visited</th>
                 <th scope="col" className="py-1 pr-4 font-semibold text-right">Path Steps</th>
@@ -462,7 +462,7 @@ export default function VisualGameCanvas() {
                         <span className="inline-flex items-center gap-1.5">
                           {b.label}
                           {isBest && (
-                            <span className="px-1 py-px rounded bg-emerald-700 text-white dark:bg-emerald-400 dark:text-zinc-950 text-[9px] font-bold">
+                            <span className="px-1 py-px rounded bg-emerald-700 text-white dark:bg-emerald-400 dark:text-zinc-950 text-[11px] font-bold">
                               MOST EFFICIENT
                             </span>
                           )}
@@ -496,7 +496,7 @@ export default function VisualGameCanvas() {
             type="button"
             onClick={() => move("up")}
             aria-label="Move Jerry up"
-            className="w-9 h-9 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
+            className="w-11 h-11 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
           >
             <ArrowUp size={15} aria-hidden="true" />
           </button>
@@ -505,7 +505,7 @@ export default function VisualGameCanvas() {
             type="button"
             onClick={() => move("left")}
             aria-label="Move Jerry left"
-            className="w-9 h-9 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
+            className="w-11 h-11 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
           >
             <ArrowLeft size={15} aria-hidden="true" />
           </button>
@@ -513,7 +513,7 @@ export default function VisualGameCanvas() {
             type="button"
             onClick={() => move("down")}
             aria-label="Move Jerry down"
-            className="w-9 h-9 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
+            className="w-11 h-11 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
           >
             <ArrowDown size={15} aria-hidden="true" />
           </button>
@@ -521,7 +521,7 @@ export default function VisualGameCanvas() {
             type="button"
             onClick={() => move("right")}
             aria-label="Move Jerry right"
-            className="w-9 h-9 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
+            className="w-11 h-11 rounded-lg bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-hover)] text-[var(--color-text-primary)] flex items-center justify-center border border-[var(--color-border)]"
           >
             <ArrowRight size={15} aria-hidden="true" />
           </button>

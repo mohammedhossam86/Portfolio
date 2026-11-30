@@ -142,7 +142,7 @@ export default function ContactSection() {
               <a
                 href={`mailto:${email}?subject=Engineering%20Inquiry`}
                 aria-label="Send Email"
-                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs sm:text-sm font-mono transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[var(--color-accent-solid)] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs sm:text-sm font-mono transition-colors"
               >
                 <Send size={14} aria-hidden="true" />
                 <span>Send Email</span>

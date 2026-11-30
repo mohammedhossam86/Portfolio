@@ -42,3 +42,7 @@ next-env.d.ts
 
 # raw local assets
 /journey/
+
+# local tooling / agent state (machine-specific, never committed)
+.impeccable/
+.gemini/

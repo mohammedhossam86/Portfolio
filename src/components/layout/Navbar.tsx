@@ -185,7 +185,7 @@ export default function Navbar() {
             onClick={(e) => handleNavClick(e, "#hero")}
             onMouseEnter={startScramble}
             onMouseLeave={stopScramble}
-            className="font-mono text-xs sm:text-sm font-bold tracking-tight text-stone-900 dark:text-zinc-100 hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors shrink-0"
+            className="font-mono text-xs sm:text-sm font-bold tracking-tight text-stone-900 dark:text-zinc-100 hover:text-[var(--color-accent-solid)] dark:hover:text-orange-400 transition-colors shrink-0"
           >
             <span aria-hidden="true" className="inline lg:hidden">
               M. Hossam
@@ -245,7 +245,7 @@ export default function Navbar() {
                 href="/cv.pdf"
                 download="Mohammed_Hossam_CV.pdf"
                 aria-label="Download CV"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-mono text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-solid)] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-mono text-xs font-semibold transition-colors"
               >
                 <Download size={12} aria-hidden="true" />
                 <span>CV</span>
@@ -261,7 +261,7 @@ export default function Navbar() {
               {theme === "dark" ? (
                 <Sun size={14} aria-hidden="true" className="text-amber-400" />
               ) : (
-                <Moon size={14} aria-hidden="true" className="text-[#c2410c]" />
+                <Moon size={14} aria-hidden="true" className="text-[var(--color-accent-solid)]" />
               )}
             </button>
 
@@ -437,7 +437,7 @@ export default function Navbar() {
                     download="Mohammed_Hossam_CV.pdf"
                     aria-label="Download CV"
                     onClick={() => setIsBottomSheetOpen(false)}
-                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 font-mono text-xs font-semibold transition-colors"
+                    className="tactile-press flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[var(--color-accent-solid)] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 font-mono text-xs font-semibold transition-colors"
                   >
                     <Download size={13} aria-hidden="true" />
                     <span>Download CV</span>
@@ -454,7 +454,7 @@ export default function Navbar() {
                       </>
                     ) : (
                       <>
-                        <Moon size={13} aria-hidden="true" className="text-[#c2410c]" />
+                        <Moon size={13} aria-hidden="true" className="text-[var(--color-accent-solid)]" />
                         <span>Dark Mode</span>
                       </>
                     )}
@@ -485,7 +485,7 @@ export default function Navbar() {
                   href="https://gitlab.com/mohammedhossam86"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-press p-2 rounded-lg hover:text-[#c2410c] dark:hover:text-orange-400 transition-colors"
+                  className="tactile-press p-2 rounded-lg hover:text-[var(--color-accent-solid)] dark:hover:text-orange-400 transition-colors"
                   aria-label="GitLab Profile"
                 >
                   <FaGitlab size={16} role={undefined} aria-hidden="true" />

@@ -83,7 +83,7 @@ export default function ProjectsGrid() {
                         layoutId="projects-filter-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         aria-hidden="true"
-                        className="absolute -inset-px rounded-lg bg-[#c2410c] dark:bg-zinc-100"
+                        className="absolute -inset-px rounded-lg bg-[var(--color-accent-solid)] dark:bg-zinc-100"
                       />
                     )}
                     <span className="relative z-10">{cat.label}</span>
@@ -257,7 +257,7 @@ function ProjectCardBody({ project, isFeatured = false, hideRepoLink = false }: 
 
         {project.id === "mindmate-alzheimer" && (
           <div className="mb-5">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
               System flow
             </div>
             <div className="bg-[var(--color-bg-tertiary)] border border-[var(--color-border)] rounded-lg px-3 py-2 overflow-x-auto text-[11px] font-mono text-[var(--color-text-secondary)] whitespace-nowrap">
@@ -289,7 +289,7 @@ function ProjectCardBody({ project, isFeatured = false, hideRepoLink = false }: 
               target={project.liveUrl.startsWith("#") ? "_self" : "_blank"}
               rel={project.liveUrl.startsWith("#") ? undefined : "noopener noreferrer"}
               aria-label={`Live Demo — ${project.title}`}
-              className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold font-mono transition-colors"
+              className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-accent-solid)] hover:bg-[#9a3412] text-white dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold font-mono transition-colors"
             >
               <HairlineText>Live Demo</HairlineText>
               <ArrowSwapIcon size={12} />

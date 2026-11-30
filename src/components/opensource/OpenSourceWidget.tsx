@@ -244,27 +244,17 @@ export default function OpenSourceWidget() {
         {/* Filter Tabs */}
         {isExpanded && (
           <LayoutGroup id="gitlab-filters">
-            <div className="flex flex-wrap items-center gap-2 mb-6">
+            <div className="gitlab-filter-row flex flex-wrap items-center gap-2 mb-6 pb-3">
               <button
                 type="button"
                 onClick={() => {
                   setFilter("merged");
                   setVisibleCount(6);
                 }}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                  filter === "merged"
-                    ? "border-transparent text-white"
-                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                className={`gitlab-filter inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  filter === "merged" ? "is-active" : ""
                 }`}
               >
-                {filter === "merged" && (
-                  <motion.span
-                    layoutId="gitlab-filter-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    aria-hidden="true"
-                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
-                  />
-                )}
                 <CheckCircle2 size={12} aria-hidden="true" className="relative z-10" />
                 <span className="relative z-10">Merged ({mergedCount})</span>
               </button>
@@ -275,20 +265,10 @@ export default function OpenSourceWidget() {
                   setFilter("all");
                   setVisibleCount(6);
                 }}
-                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                  filter === "all"
-                    ? "border-transparent text-white"
-                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                className={`gitlab-filter px-3 py-1.5 text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  filter === "all" ? "is-active" : ""
                 }`}
               >
-                {filter === "all" && (
-                  <motion.span
-                    layoutId="gitlab-filter-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    aria-hidden="true"
-                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
-                  />
-                )}
                 <span className="relative z-10">All MRs ({mrs.length})</span>
               </button>
 
@@ -298,20 +278,10 @@ export default function OpenSourceWidget() {
                   setFilter("closed");
                   setVisibleCount(6);
                 }}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                  filter === "closed"
-                    ? "border-transparent text-white"
-                    : "bg-[var(--color-bg-secondary)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                className={`gitlab-filter inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold transition-colors cursor-pointer ${
+                  filter === "closed" ? "is-active" : ""
                 }`}
               >
-                {filter === "closed" && (
-                  <motion.span
-                    layoutId="gitlab-filter-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    aria-hidden="true"
-                    className="absolute -inset-px rounded-lg bg-[#C2410C]"
-                  />
-                )}
                 <XCircle size={12} aria-hidden="true" className="relative z-10" />
                 <span className="relative z-10">Closed ({closedCount})</span>
               </button>
